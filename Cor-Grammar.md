@@ -17,4 +17,4 @@ Below is a minimal and almost certainly incorrect grammar as a starting point fo
     IDENTIFIER  ::= [:alpha:] {[:alnum:]}
     VERSION     ::= 'v' DIGIT '.' DIGIT {DIGIT}
     DIGIT       ::= [0-9]
-    BLOCK       ::= # Work in progress. Described below
+    BLOCK       ::= # Work in progress.
