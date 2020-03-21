@@ -14,3 +14,9 @@ This is a placeholder and more will be added later.
 You can read the [original discussion here](https://gist.github.com/Ovid/68b33259cb81c01f9a51612c7a294ede).
 
 Catch us on irc.perl.org, #cor.
+
+# Authors
+
+Cor is the product of Ovid's deranged mind, but he largely stole a bunch of ideas from Stevan Little, who's [working on a prototype](https://github.com/stevan/Cor). Sawyer X asked great questions and gave a few good ideas to make it even better. If this goes into the core, Sawyer is the person who will likely guide that effort.
+
+Also, Paul Evans is also playing with some of these ideas. See [Object::Pad](https://metacpan.org/pod/Object::Pad).
