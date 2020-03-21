@@ -67,7 +67,7 @@ has 'birthdate' => (
 
 That's *much* nicer and offers a bit of type safety. It is not, however, in the core. Worse, telling developers to install something from the CPAN to get decent OO then becomes a huge hurdle to just _playing_ with the language due to them needing to come up to speed with installing CPAN modules. `Moo` makes this slightly easier (much less stuff to install), but it suffers from the same issue. 
 
-Further, Moo/se has performance issues. It also conflates instance data with accessors with object construction. And we _still_ are stuck unrolling the `@_` array and I'm going to scream if I have to, again, explain my `my $foo = @_;` doesn't work!
+Further, Moo/se has performance issues. It also conflates instance data with accessors with object construction. And we _still_ are stuck unrolling the `@_` array and I'm going to scream if I have to explain, once again, why `my $foo = @_;` doesn't work!
 
 Enter `Cor`
 
