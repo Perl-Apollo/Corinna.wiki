@@ -6,6 +6,7 @@ core, but to _leapfrog_ the capabilities of most OO languages today.
 This is a placeholder and more will be added later.
 
 * [Initial discussion](https://gist.github.com/Ovid/68b33259cb81c01f9a51612c7a294ede)
+* [Rationale](https://github.com/Ovid/Cor/wiki/Rationale)
 * [Grammar](https://github.com/Ovid/Cor/wiki/Cor-Grammar)
 * [Attributes](https://gist.github.com/Ovid/0c0e69ea66df7d9709aab9dcd7d72271)
 * [Video of first presentation](https://www.video.uni-erlangen.de/clip/id/12886)
