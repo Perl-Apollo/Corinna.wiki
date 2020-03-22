@@ -49,7 +49,7 @@ Nothing is set in stone. In particular, I don't like the `BUILDARGS` or `BUILD` 
 5. Unknown attributes passed to the constructor are fatal unless a `BUILDARGS` method is supplied
 6. _Before_ the constructor is called, we call an implicit `BUILDARGS` method from the `UNIVERSAL::Cor` class. This disables explicit calling of the `NEW` method.
 7. _After_ the constructor is called, we call an implicit `BUILD` method from the `UNIVERSAL::Cor` class
-8. Every `BUILDARGS` and `BUILD` method has an implicit `$self->next::method(%args)` as the first line
+8. Every `BUILDARGS` and `BUILD` method has an implicit `$self->next::method(%args)` as the first line (and yes, Damian, it's C3) :)
 9. The `:new(...)` attributes are are ignored if a `BUILDARGS` method is called, unless `$class->NEW(%args)` is explicitly called.
 
 Regarding point 2 above, if we allow the hashref syntax, we coerce to a list to avoid having the poor object implementer writing unholy incantations such as this one that I commonly invoke, knowing full well that it's wrong:
