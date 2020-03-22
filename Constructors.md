@@ -13,7 +13,9 @@ class Box {
     has ($width, $height, $depth) :new :reader :isa(Num);
     has $volume :reader = $width * $height * $depth;
 
-    Box (Num $length) {
+    Box ($length) {
+        # no need to declare $length :isa(Num) because the slot assignment
+        # will check that
         $width = $height = $depth = $length;
     }
 }
@@ -156,7 +158,7 @@ class Box {
     has ($width, $height, $depth) :new :reader :isa(Num);
     has $volume :reader = $width * $height * $depth;
 
-    Box (Num $length) {
+    Box ($length) {
         $width = $height = $depth = $length;
     }
 }
