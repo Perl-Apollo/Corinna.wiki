@@ -159,7 +159,7 @@ class Box {
     has ($width, $height, $depth) :new :reader :isa(Num);
     has $volume :reader = $width * $height * $depth;
 
-    Box ($length) {
+    Box (Num $length) {
         $width = $height = $depth = $length;
     }
 }
