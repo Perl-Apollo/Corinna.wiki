@@ -152,7 +152,7 @@ class method new_cube ($length) {
 }
 ```
 
-Also, reread my desired syntax and compare to the above. If this was possible, we might be able to do away with `BUILDARGS` and `BUILD` entirely, but we'd probably need multimethod dispatch and types signatures.
+Also, reread my desired syntax and compare to the above. If this was possible, we might be able to do away with `BUILDARGS` and `BUILD` entirely, but we'd probably need multimethod dispatch and signatures with types.
 
 ```perl
 class Box {
