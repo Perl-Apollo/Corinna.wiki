@@ -10,7 +10,7 @@ This is a placeholder and more will be added later.
 * [Rationale](https://github.com/Ovid/Cor/wiki/Rationale)
 * [Grammar](https://github.com/Ovid/Cor/wiki/Cor-Grammar)
 * [Attributes](https://github.com/Ovid/Cor/wiki/Slot-Attributes)
-* [Constructor proposal](https://github.com/Ovid/Cor/wiki/Constructors)
+* [Constructor](https://github.com/Ovid/Cor/wiki/Constructors)
 
 # Miscellaneous
 
