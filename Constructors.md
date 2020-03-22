@@ -76,6 +76,7 @@ Internally, Cor says "we don't have a `BUILD` method, so we call the `&UNIVERSAL
 
 ```
 # note: there are probably seriously missing corner cases here
+# and I'm sure this is wrong. Please throw stones.
 
 method BUILDARGS (%args) {
     if ( called directly and not from a child's BUILDARGS method ) {
