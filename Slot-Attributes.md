@@ -40,7 +40,7 @@ Absent a `:new(...)` attribute, the attribute must not be passed to the construc
 | `:reader`, `:reader($name)` | Creates a read-only public method for the data | N/A |
 | `:writer`, `:writer($name)` | Creates a public method for modifying the data | This is frequently a code smell |
 | `:predicate`, `:predicate($name)` | Creates a `has_$name` boolean predicate | What's the difference between uninitialized and `undef`? |
-| `:handles(@list\|kv_pairs) | Delegates the methods to the object in this slot | Requires an object! |
+| `:handles(@list\|%kv_pairs) | Delegates the methods to the object in this slot | Requires an object! |
 
 ## Data Modification
 
