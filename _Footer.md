@@ -1,0 +1,1 @@
+Cor—Bringing Modern OO to Perl
