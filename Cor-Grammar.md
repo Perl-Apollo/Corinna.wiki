@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/2).
+
 # TRIAL GRAMMAR
 
 Below is a minimal and almost certainly incorrect grammar as a starting point for discussion.
