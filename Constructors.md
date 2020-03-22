@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/1).
+
 # The Constructor
 
 This is a first pass at declaring how constructors work, taking into consideration the [deconstructing constructors](https://github.com/Ovid/Cor/wiki/Deconstructing-Constructors) page listing current limitations with the attributes. Specifically:
