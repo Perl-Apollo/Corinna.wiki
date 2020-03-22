@@ -158,7 +158,7 @@ First, let's look at the cache declaration:
     has $cache :private :handles(get) = Hash::Ordered->new;
 ```
 
-`has $cache` is similar to `my $cache`, except that it declares an _instance_ variable an is only valid inside of a Cor block. The `:private` attribute says "this is private and you may not pass it via the constructor" (we'll have a separate page about why this is problematic, and about constructor woes). The `:handles(get)` attribute says "if someone calls `->get` on this this class, attempt to delegate it to whatever we have in this slot. In this case, that's the `= Hash::Ordered->new;`. That is the default value for this slot. Default values, whether declared via the `= ...` syntax or via `:builder` are _lazy_ by default.
+`has $cache` is similar to `my $cache`, except that it declares an _instance_ variable and is only valid inside of a Cor block. The `:private` attribute says "this is private and you may not pass it via the constructor" (we'll have a separate page about why this is problematic, and about constructor woes). The `:handles(get)` attribute says "if someone calls `->get` on this this class, attempt to delegate it to whatever we have in this slot. In this case, that's the `= Hash::Ordered->new;`. That is the default value for this slot. Default values, whether declared via the `= ...` syntax or via `:builder` are _lazy_ by default.
 
 But what if a default value mustn't be lazy? You can supply the `:immediate` attribute to have its value calculated immediately upon object construction:
 
