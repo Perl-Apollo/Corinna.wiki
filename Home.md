@@ -14,7 +14,7 @@ This is a placeholder and more will be added later.
 
 # Miscellaneous
 
-* [Deconstructing Constructors](https://github.com/Ovid/Cor/wiki/Deconstructing-Constructors) (we desperately need suggestions)
+* [Deconstructing Constructors](https://github.com/Ovid/Cor/wiki/Deconstructing-Constructors)
 * [Video of first presentation](https://www.video.uni-erlangen.de/clip/id/12886)
 * [Original discussion here](https://gist.github.com/Ovid/68b33259cb81c01f9a51612c7a294ede).
 
