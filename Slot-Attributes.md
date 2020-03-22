@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/4).
+
 # Slots
 
 Instance data for classes are in "slots." Slots are declare by: `has $var;`.
