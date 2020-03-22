@@ -1,4 +1,6 @@
-# Side Note
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/3).
+
+# The Name
 
 The name "Cor" is short for "Corinna", a woman the poet Ovid wrote about in [Amores](https://en.wikipedia.org/wiki/Amores_(Ovid)). The fact that it sounds like "core" is a happy coincidence.
 
