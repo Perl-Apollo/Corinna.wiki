@@ -88,11 +88,33 @@ For example, if I want to inherit from [HTML::TokeParser::Simple](https://metacp
 
 ```perl
 class HTML::TokeParser::Cor isa HTML::TokeParser::Simple does UNIVERSAL::Role::Cor {
-    ...
+    method CONSTRUCT (%args) {
+        if ( called directly and not from a child's CONSTRUCT method ) {
+            $self->NEW(%args);
+        }
+    }
+
+    # base method does nothing, but it means it's always safe to call next::method
+    method ADJUST () {}
+
+    method NEW (%args) {
+        foreach my $key (%args) {
+            # validated against :new
+            # throw exception if slot for $key doesn't have :new or :new(optional)
+            # assign $args{$key} to a slot. Any slot assignment checks :isa
+        }
+        foreach $attr (:new required attributes) {
+            # throw exception if missing
+        }
+    }
 }
 ```
 
 That allows me to inherit from a non-Cor class, but still have all of the power of Cor.
+
+**Note**: I don't know that the `CONSTRUCT`, `ADJUST`, or `NEW` (see [Constructors](https://github.com/Ovid/Cor/wiki/Constructors)) should necessarily be in the base class because that means inheriting from non-Cor classes will break.
+
+But if we put them in the `UNIVERSAL::Role::Cor`, they get flattened into your class and you can't override them. This is a major problem to be considered.
 
 # `UNIVERSAL::Role::Cor`
 
