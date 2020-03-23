@@ -1,5 +1,11 @@
 [Click here to provide feedback](https://github.com/Ovid/Cor/issues/1).
 
+# Version 2
+
+* `BUILDARGS` and `BUILD` have been renamed to `CONSTRUCT` and `ADJUST`, respectively, because their semantics don't entirely match either Moo/se or Raku.
+* Removed references to method overloading
+* Removed references to positional constructor arguments
+
 # The Constructor
 
 This is a first pass at declaring how constructors work, taking into consideration the [deconstructing constructors](https://github.com/Ovid/Cor/wiki/Deconstructing-Constructors) page listing current limitations with the attributes. Specifically:
@@ -23,7 +29,7 @@ Not passing any of these to the constructor is the same as `:new(forbidden)`, bu
 
 # Constructor Behavior
 
-Nothing is set in stone. In particular, I don't like the `CONSTRUCT` or `BUILD` names, but they're common in Moose and generally understood.
+Nothing is set in stone.
 
 1. All Cor constructors take a list of named arguments.
 2. A single argument hashref, as allowed in Moose, is _not_ allowed unless internally, Cor deliberately coerces that to a list.
@@ -31,8 +37,8 @@ Nothing is set in stone. In particular, I don't like the `CONSTRUCT` or `BUILD` 
 4. Slots (instance variables) are assigned values from constructor arguments according to their corresponding `:new(...)` attributes. This is done internally via the `NEW` method.
 5. Unknown attributes passed to the constructor are fatal unless a `CONSTRUCT` method is supplied
 6. _Before_ the constructor is called, we call an implicit `CONSTRUCT` method from the `UNIVERSAL::Cor` class. This disables explicit calling of the `NEW` method.
-7. _After_ the constructor is called, we call an implicit `BUILD` method from the `UNIVERSAL::Cor` class
-8. Every `CONSTRUCT` and `BUILD` method has an implicit `$self->next::method(%args)` as the first line (and yes, Damian, it's C3) :)
+7. _After_ the constructor is called, we call an implicit `ADJUST` method from the `UNIVERSAL::Cor` class
+8. Every `CONSTRUCT` and `ADJUST` method has an implicit `$self->next::method(%args)` as the first line (and yes, Damian, it's C3) :)
 9. The `:new(...)` attributes are are ignored if a `CONSTRUCT` method is called, unless `$class->NEW(%args)` is explicitly called.
 
 Regarding point 2 above, if we allow the hashref syntax, we coerce to a list to avoid having the poor object implementer writing unholy incantations such as this one that I commonly invoke, knowing full well that it's wrong:
@@ -55,7 +61,7 @@ my $box = Box->new(height => 7, width => 7, depth => 7);
 say $box->volume;   # 343
 ```
 
-Internally, Cor says "we don't have a `BUILD` method, so we call the `&UNIVERSAL::Cor::CONSTRUCT` method which might look like this pseudo-code(it will be magic):
+Internally, Cor says "we don't have a `ADJUST` method, so we call the `&UNIVERSAL::Cor::CONSTRUCT` method which might look like this pseudo-code(it will be magic):
 
 ```
 # note: there are probably seriously missing corner cases here
