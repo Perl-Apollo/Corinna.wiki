@@ -16,7 +16,7 @@ DECLARATION ::= { PARENTS | ROLES } | { ROLES | PARENTS }
 PARENTS     ::= 'isa' NAMESPACE  { ',' NAMESPACE }
 ROLES       ::= 'does' NAMESPACE { ',' NAMESPACE }
 IDENTIFIER  ::= [:alpha:] {[:alnum:]}
-VERSION     ::= 'v' DIGIT '.' DIGIT {DIGIT}
+VERSION     ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}
 DIGIT       ::= [0-9]
 BLOCK       ::= # Perl +/- Extras
 ```
