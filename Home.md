@@ -9,6 +9,7 @@ This is a placeholder and more will be added later.
 
 * [Rationale](https://github.com/Ovid/Cor/wiki/Rationale)
 * [Grammar](https://github.com/Ovid/Cor/wiki/Cor-Grammar)
+* [Classes](https://github.com/Ovid/Cor/wiki/Classes)
 * [Attributes](https://github.com/Ovid/Cor/wiki/Slot-Attributes)
 * [Constructor](https://github.com/Ovid/Cor/wiki/Constructors)
 
