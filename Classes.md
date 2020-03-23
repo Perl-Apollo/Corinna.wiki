@@ -38,7 +38,7 @@ class CLASSNAME VERSION isa LIST,OF,PARENTS does LIST,OF,ROLES {
 So, nothing too radical. A `Customer` class which inherits from `Person` and implements `Serliazable::JSON` might look like this:
 
 ```perl
-class Customer v1.31 isa Person does Serializable::JSON v0.03 {
+class Customer v1.31.0 isa Person does Serializable::JSON v0.03 {
     use DBI;
 
     has $customer_id :reader :builder;
