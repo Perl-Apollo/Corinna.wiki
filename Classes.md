@@ -41,7 +41,7 @@ So, nothing too radical. A `Customer` class which inherits from `Person` and imp
 class Customer v1.31 isa Person does Serializable::JSON v0.03 {
     use DBI;
 
-    has $customer_id => :reader :builder;
+    has $customer_id :reader :builder;
     has $dbh = DBI->connect(...);
 
     method _build_customer_id {
