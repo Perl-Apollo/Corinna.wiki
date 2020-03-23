@@ -6,12 +6,12 @@ Below is a minimal and almost certainly incorrect grammar as a starting point fo
 
 ```
 Cor         ::= CLASS | ROLE
-CLASS       ::= DESCRIPTOR? 'class' NAMESPACE VERSION? 
+CLASS       ::= DESCRIPTOR? 'class' NAMESPACE
                 DECLARATION BLOCK
 DESCRIPTOR  ::= 'abstract'
-ROLE        ::= 'role' NAMESPACE VERSION?
+ROLE        ::= 'role' NAMESPACE
                 DECLARATION BLOCK
-NAMESPACE   ::= IDENTIFIER { '::' IDENTIFIER }
+NAMESPACE   ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
 DECLARATION ::= { PARENTS | ROLES } | { ROLES | PARENTS }
 PARENTS     ::= 'isa' NAMESPACE  { ',' NAMESPACE }
 ROLES       ::= 'does' NAMESPACE { ',' NAMESPACE }
