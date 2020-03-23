@@ -47,6 +47,10 @@ Or you can program in Cor, silently override that `auth` method and the code won
 
 **Note**: The reason for this difference is that, in the "Composable" paper, the was clear, explicit discussion of classes overriding role methods automatically. However, the authors were working with a specially modified Smalltalk browser that highlighted if a class method was overriding a role method. Thus, there was no silent change of behavior. In correspondence with the authors, they stated that if your language doesn't provide the tooling support to alert the developer of this case, that roles would be unusable if they _silently_ allowed their behavior to be overridden.
 
+# Method Modifiers
+
+It is not yet clear if Cor will provide method modifiers. However, if it does, Stevan and I are in agreement that they won't be allowed for role methods. This is because they break commutative and associative contracts.
+
 # Aliasing and Excluding
 
 TBD. Maybe we don't allow this in the first version?
