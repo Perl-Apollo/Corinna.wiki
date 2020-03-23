@@ -1,3 +1,7 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/5).
+
+**Note**: this is very rough and written in a pre-coffee morning haze while enjoying the luxury of coronavirus (which I don't have) confinement in southern France. Be gentle!
+
 # Classes
 
 Based off of [our grammar](https://github.com/Ovid/Cor/wiki/Cor-Grammar), declaring a Cor class can be as simple as:
