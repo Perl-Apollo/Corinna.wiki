@@ -56,7 +56,7 @@ We are considering allowing a "descriptor" before the class keyword. Currently, 
 
 In the class declaration (the first line), the every namespace listed is allowed to have a version number after it. For the class declaration, this is the version of the class. For the parents or roles, this is the minimum version of the class which is required.
 
-Versions in Cor are defined as `VERSION ::= 'v' DIGIT '.' DIGIT {DIGIT}`. This raises some questions.
+Versions in Cor are defined as `VERSION ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}`. This raises some questions.
 
 * What if we inherit from a non-Cor class which uses a different version scheme?
 * Same question for roles if we allow consumption of non-Cor roles.
