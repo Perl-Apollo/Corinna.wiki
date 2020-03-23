@@ -13,7 +13,7 @@ Thanks to Damian Conway for pointing out some problems with the first constructo
 This is a first pass at declaring how constructors work, taking into consideration the [deconstructing constructors](https://github.com/Ovid/Cor/wiki/Deconstructing-Constructors) page listing current limitations with the attributes. Specifically:
 
 1. You cannot declare constructor arguments unless they have a corresponding slot.
-2. Constructor attributes are not composable.
+2. Constructor attributes ~are~ were not composable.
 3. We don't have first-class constructors in Perl.
 
 # Constructor attributes
