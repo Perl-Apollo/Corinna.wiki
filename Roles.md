@@ -1,4 +1,4 @@
-This page is a work in progress.
+This page is a work in progress. Thus, there is no feedback link yet.
 
 # History
 
