@@ -2,6 +2,8 @@
 
 # Version 2
 
+Thanks to Damian Conway for pointing out some problems with the first constructor approach.
+
 * `BUILDARGS` and `BUILD` have been renamed to `CONSTRUCT` and `ADJUST`, respectively, because their semantics don't entirely match either Moo/se or Raku.
 * Removed references to method overloading
 * Removed references to positional constructor arguments
