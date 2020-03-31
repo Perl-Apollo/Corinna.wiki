@@ -77,4 +77,4 @@ Classes in Cor have the following behaviors:
 
 # `UNIVERSAL::Cor`
 
-The Cor base class. Moved to [Univeral::Cor](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).
+The Cor base class. Moved to [UNIVERSAL::Cor](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).
