@@ -38,7 +38,7 @@ Done
 
 Note that `Parent` is not printed because the parent constructor is not called. Thus, you need to call `$self->next::method` at the end of every `DESTROY`.
 
-Moose has sane object destruction via [DEMOLISH](https://metacpan.org/pod/Moose::Manual::Construction#OBJECT-DESTRUCTION), but Cor ain't Moose. Moose has `BUILD` and `DEMOLISH` for construction/destruction, so Cor should have `CONSTRUCT` and `DESTRUCT` for its object costruction/destruction.
+Moose has sane object destruction via [DEMOLISH](https://metacpan.org/pod/Moose::Manual::Construction#OBJECT-DESTRUCTION), but Cor ain't Moose. Moose has `BUILD` and `DEMOLISH` for construction/destruction, so Cor should have `CONSTRUCT` and `DESTRUCT` for its object construction/destruction.
 
 Most of the time you won't need a `DESTRUCT` method.
 
