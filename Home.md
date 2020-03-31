@@ -12,6 +12,7 @@ This is a placeholder and more will be added later.
 * [Classes](https://github.com/Ovid/Cor/wiki/Classes)
 * [Attributes](https://github.com/Ovid/Cor/wiki/Slot-Attributes)
 * [Constructors](https://github.com/Ovid/Cor/wiki/Constructors)
+* [Destructors](https://github.com/Ovid/Cor/wiki/Destructors)
 * Roles (WIP)
 
 # Miscellaneous
