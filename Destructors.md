@@ -54,3 +54,5 @@ method DESTRUCT ($is_global_destruction) {
     }
 }
 ```
+
+The only difference I envision between this and Moose behavior is that we might want to pass a `Cor::Destruction` object to `DESTRUCT` so that we can extend this with more information than just the global destruction boolean.
