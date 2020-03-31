@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/7).
+
 (Hat tip to Damian for prompting me on this. I had been meaning to get around to it, but he was kind enough to provide me with the background. Heck, I could have just cut-n-pasted his email)
 
 Just as we have [constructors](https://github.com/Ovid/Cor/wiki/Constructors), we also need destructors. These are special methods called during object destruction to ensure that everything that needs to be cleaned up/finalized, is cleaned up/finalized.
