@@ -13,6 +13,7 @@ This is a placeholder and more will be added later.
 * [Attributes](https://github.com/Ovid/Cor/wiki/Slot-Attributes)
 * [Constructors](https://github.com/Ovid/Cor/wiki/Constructors)
 * [Destructors](https://github.com/Ovid/Cor/wiki/Destructors)
+* [UNIVERSAL::Cor base class](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor)
 * Roles (WIP)
 
 # Miscellaneous
