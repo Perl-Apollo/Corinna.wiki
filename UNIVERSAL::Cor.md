@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/8).
+
 # `UNIVERSAL::Cor`
 
 All classes in Cor should inherit from `UNIVERSAL::Cor`. This class, in turn, inherits from `UNIVERSAL`. Any _additional_ behavior it provides is via `UNIVERSAL::Role::Cor`. This is to allow backwards-compatibility with inheritance from non-Cor OO code. This might be the entire implementation:
