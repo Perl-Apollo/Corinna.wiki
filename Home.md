@@ -3,7 +3,7 @@
 Cor is nothing less than an attempt to not only bring modern OO to the Perl
 core, but to _leapfrog_ the capabilities of most OO languages today.
 
-This is a placeholder and more will be added later.
+Read [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html) to get a sense of why this is so important.
 
 # The Proposal
 
