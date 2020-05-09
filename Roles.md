@@ -39,7 +39,7 @@ And now `MyClass` will have the `foo` and `bar` methods _flattened_ into it, jus
 6. Barring aliasing or exclusion, any methods with duplicate names will generate an exception
 7. If you class provides a method with the same name as one of the role methods, an exception will be generated
 
-Points 3 and 4 are extremely important and sometimes overlooked. They help to avoid one of the key issues with inheritance; specifically, that order matters. Rather than get distracted by this, I'll write up a separate page if it's controversial.
+The commutative and associative properties are extremely important and sometimes overlooked. They help to avoid one of the key issues with inheritance; specifically, that order matters. Rather than get distracted by this, I'll write up a separate page if it's controversial.
 
 Point 6, however, is a bit controversial. The intent is to ensure that "big systems" are safe to manage. For example, if you're working on a million line codebase, it's easy enough for a new developer to add a `auth` method to a class, not realizing they just silently overrode the `Role::Security` role's `auth` method. And hey, you have 32% code coverage, so your tests don't catch it either and it gets rolled (role(d)?) into production and everything blows up.
 
