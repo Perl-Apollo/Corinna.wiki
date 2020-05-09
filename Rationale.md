@@ -79,8 +79,8 @@ This Cor class does what the Moose and raw Perl does:
 
 ```perl
 class Customer {
-    has $name      :isa(Str)      :required :reader :writer;
-    has $birthdate :isa(DateTime) :required :reader :writer;
+    has $name      :isa(Str)      :new :reader :writer;
+    has $birthdate :isa(DateTime) :new :reader :writer;
 }
 ```
 
@@ -90,9 +90,9 @@ It has numerous advantages over core Perl and Moo/se, but let's implement a naï
 class Cache::LRU {
     use Hash::Ordered;
     
-    has $cache    :private  :handles(get)             = Hash::Ordered->new;
-    has $created  :private  :reader :immediate        = time;
-    has $max_size :optional :reader :isa(PositiveInt) = 20;
+    has $cache    :handles(get)                            = Hash::Ordered->new;
+    has $created  :reader :immediate                       = time;
+    has $max_size :new(optional) :reader :isa(PositiveInt) = 20;
 
     method set ( $key, $value ) {
         if ( $cache->exists($key) ) {
@@ -157,15 +157,19 @@ _Note: every example of a class that I've written in Cor has been shorter and ea
 First, let's look at the cache declaration:
 
 ```perl
-    has $cache :private :handles(get) = Hash::Ordered->new;
+    has $cache :handles(get) = Hash::Ordered->new;
 ```
 
-`has $cache` is similar to `my $cache`, except that it declares an _instance_ variable and is only valid inside of a Cor block. The `:private` attribute says "this is private and you may not pass it via the constructor" (we'll have a separate page about why this is problematic, and about constructor woes). The `:handles(get)` attribute says "if someone calls `->get` on this this class, attempt to delegate it to whatever we have in this slot. In this case, that's the `= Hash::Ordered->new;`. That is the default value for this slot. Default values, whether declared via the `= ...` syntax or via `:builder` are _lazy_ by default.
+`has $cache` is similar to `my $cache`, except that it declares an _instance_ variable and is only valid inside of a Cor block.
+
+Because there is no variant of a `:new` attribute, this says "this is private and you may not pass it via the constructor". You can optionally be explicit and write `:new(forbidden)`.
+
+The `:handles(get)` attribute says "if someone calls `->get` on this this class, attempt to delegate it to whatever we have in this slot. In this case, that's the `= Hash::Ordered->new;`. That is the default value for this slot. Default values, whether declared via the `= ...` syntax or via `:builder` are _lazy_ by default.
 
 But what if a default value mustn't be lazy? You can supply the `:immediate` attribute to have its value calculated immediately upon object construction:
 
 ```perl
-    has $created :private :reader :immediate = time;
+    has $created :reader :immediate = time;
 ```
 
 In the above, we have a new `:reader` attribute which says "create a read-only method name `created` to read this value. But if you want a different method name, that's fine: `:reader(get_created)`.
@@ -173,7 +177,7 @@ In the above, we have a new `:reader` attribute which says "create a read-only m
 We also have a value we can optionally pass to the contructor:
 
 ```perl
-    has $max_size :optional :reader :isa(PositiveInt) = 20;
+    has $max_size :new(optional) :reader :isa(PositiveInt) = 20;
 ```
 
 We have a type, `:isa(PositiveInt)`, because we don't want someone passing -3 or "foo" for this value. The others omitted types because we were going to control them internally and I wanted to show you that you don't have to use them if you don't want to.
