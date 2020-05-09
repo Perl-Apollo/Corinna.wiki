@@ -51,6 +51,8 @@ Or you can program in Cor, silently override that `auth` method and the code won
 
 It is not yet clear if Cor will provide method modifiers. However, if it does, Stevan and I are in agreement that they won't be allowed for role methods. This is because they break commutative and associative contracts.
 
+For example, if a method returns a number and has two modifiers applied to it. One modifier adds a percentage and another adds a fixed amount. The final result depends on the order in which those modifiers get applied.
+
 # Aliasing and Excluding
 
 TBD. Maybe we don't allow this in the first version?
