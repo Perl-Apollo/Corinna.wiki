@@ -71,9 +71,16 @@ Versions in Cor are defined as `VERSION ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} 
 Classes in Cor have the following behaviors:
 
 * Inherits by default from `UNIVERSAL::Cor`
-* Can inherit from non-Cor classes
+* Cannot inherit from non-Cor classes
 * Use [C3 method resolution](https://en.wikipedia.org/wiki/C3_linearization)
 * Allows multiple inheritance (reluctantly)
+
+**Note**: originally we wrote that Cor should be allowed to inherit from non-Cor classes. However, this caused so many design problems that it's probably a very bad idea. Instead, if you want to fake inheritance, use an attribute and delegate (this syntax:
+
+```perl
+has $file   :new :isa(FileName);
+has $parser handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
+```
 
 # `UNIVERSAL::Cor`
 
