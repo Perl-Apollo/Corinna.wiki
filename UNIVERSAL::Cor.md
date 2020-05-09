@@ -2,76 +2,49 @@
 
 # `UNIVERSAL::Cor`
 
-All classes in Cor should inherit from `UNIVERSAL::Cor`. This class, in turn, inherits from `UNIVERSAL`. Any _additional_ behavior it provides is via `UNIVERSAL::Role::Cor`. This is to allow backwards-compatibility with inheritance from non-Cor OO code. This might be the entire implementation:
+All classes in Cor inherit implicitly from `UNIVERSAL::Cor`. This class, in turn, inherits from `UNIVERSAL`. This is to ensure Cor OO does not break non-Cor OO.
 
 ```perl
-abstract class UNIVERSAL::Cor isa UNIVERSAL does UNIVERSAL::Role::Cor {}
+abstract class UNIVERSAL::Cor isa UNIVERSAL {...}
 ```
 
-For example, if I want to inherit from [HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple) to provide a better interface, I might want to do this:
-
+But this might mean that I can't inherit from non-Cor classes. If I want a Cor class to inherit from [HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple) to provide a better interface, I can't, but I can fake it via delegation:
 
 ```perl
-class HTML::TokeParser::Cor isa HTML::TokeParser::Simple does UNIVERSAL::Role::Cor {
-    method CONSTRUCT (%args) {
-        if ( called directly and not from a child's CONSTRUCT method ) {
-            $self->NEW(%args);
-        }
-    }
-
-    # base method does nothing, but it means it's always safe to call next::method
-    method ADJUST () {}
-
-    method NEW (%args) {
-        foreach my $key (%args) {
-            # validated against :new
-            # throw exception if slot for $key doesn't have :new or :new(optional)
-            # assign $args{$key} to a slot. Any slot assignment checks :isa
-        }
-        foreach $attr (:new required attributes) {
-            # throw exception if missing
-        }
-    }
-}
+has $file   :new :isa(FileName);
+has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
 ```
 
-That allows me to inherit from a non-Cor class, but still have all of the power of Cor.
-
-# `UNIVERSAL::Role::Cor`
+# `UNIVERSAL::Cor`
 
 This is a first-pass suggestion of the Cor object behavior. It does provide a lot of behavior, but hopefully with sensible defaults that are easy to override. In particular, it might be nice to have the `to_string` be automatically called when the object is stringified. No more manual string overloading!
 
 ```perl
-role UNIVERSAL::Role::Cor v.01 {
-    method new(%args)   { ... }    # should be in `UNIVERSAL::Cor`?
-    method can ()       { ... }    # with no args, returns list of methods (with sigs?)
-    method does ()      { ... }    # with no args, returns list of consumed roles
-    method isa ()       { ... }    # with no args, returns linearized ISA
+abstract class UNIVERSAL::Cor v0.01 {
+    method new(%args)   { ... }
+    method can (@method_names) { ... }  # Returns true if invocant provides all listed methods
+    method does (@role_names)  { ... }  # Returns true if invocant consumes all listed roles
+    method isa (@class_names)  { ... }  # Returns true if invocant inherits all listed classes
+
+    # these might be better fetched from the MOP
+    method methods ()          { ... }  # Returns a list of all methods provided by invocant
+    method roles   ()          { ... }  # Returns a list of all roles consumed by invocant
+    method parents ()          { ... }  # Returns a list of all classes inherited by invocant
 
     # these new methods are merely being mentioned, not
     # suggested. All can be overridden
     method to_string ()    { ... }    # overloaded?
-    method clone ()        { ... }    # (shallow?)
+    method clone (%kv)     { ... }    # shallow
     method object_id ()    { ... }    # guid, but only for the life of the program?
     method meta ()         { ... }    # MOP
     method dump ()         { ... }    # read-only to show internals (for debugging)
+
+    method CONSTRUCT       { ... }    # similar to Moose's BUILDARGS
+    method NEW             { ... }    # object construction
+    method ADJUST          { ... }    # similar to Moose's BUILD
+    method DESTRUCT        { ... }    # similar to Moose's DEMOLISH
 }
 ```
-
-# Methods
-
-## `isa`
-
-Like `&UNIVERSAL::isa`, but calling it without arguments returns a linearized list of parents.
-
-## `does`
-
-Like `&UNIVERSAL::DOES`, but calling it withough aruguments returns a list of consumed roles.
-
-Questions:
-
-1. If role `Foo` is consumed but one or more methods are excluded or aliased, it's actually a different role. How should that be represented?
-2. If a parent consumes a role, should we return that, too? I think not, but open to counter-arguments.
 
 ## `to_string()`
 
@@ -85,9 +58,9 @@ For example (lifted from a Damian Conway example):
 
 ```perl
 class Box {
-    has ($height, $width, $depth) :reader :new;
+    has ($height, $width, $depth) :reader :new :isa(PositiveNum);
         ...
-    }
+}
 
 my $original_box = Box->new(height=>1, width=>2, depth=>3);
 
@@ -97,6 +70,8 @@ my $updated_box  = $original_box->clone(depth=>9);  # h=1, w=2, d=9
 ```
 
 The argument list permitted by clone() should be identical to that permitted by new(), and should be processed in exactly the same way, with the caveat that required arguments, of course, can be supplied by the existing object.
+
+Also, we _strongly_ discourage constructors with positional arguments for any but the most trivial cases. You can't read `Box->new(4,5,6)` and know what those variables mean.
 
 # `object_id()`
 
@@ -112,30 +87,37 @@ Provides a string dump of data slots, perhaps similar to [Data::Printer](https:/
 
 Poorly named. Suggestions needed.
 
-# Compatibility
 
-As you read the following, please keep in mind that  I don't know that the `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` (see [Constructors](https://github.com/Ovid/Cor/wiki/Constructors) and [Destructors](https://github.com/Ovid/Cor/wiki/Destructors)) should necessarily be in the base class because that means inheriting from non-Cor classes will break.
+For `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` methods, see [Constructors](https://github.com/Ovid/Cor/wiki/Constructors) and [Destructors](https://github.com/Ovid/Cor/wiki/Destructors).
 
-But if we put them in the `UNIVERSAL::Role::Cor`, they get flattened into your class and you can't override them. This is a major problem to be considered.
+# No Backwards Compatibility
 
-The alternatives:
+Every time I've tried to construct a scenario where we can safely inherit from non-Cor classes, things are difficult. If you inherit from one, your base class is now `UNIVERSAL`, not `UNIVERSAL::Cor` and everything blows up.
 
-* Ignore this (not acceptable)
-* Put those methods in `UNIVERSAL::Cor` and require non-Cor classes to inherit from that if we inherit from them (that will probably break everything)
-* Agree that Cor cannot inherit from non-Cor classes
-* Inheriting from a non-Cor class creates a "mixin" class that slips between Cor and non-Cor
-* Something else that someone smarter comes up with
+Or you can inherit from a non-Cor class and maybe have Perl walk the inheritance chain until it finds all parent classes inheriting from `UNIVERSAL` and swap that with `UNIVERSAL::Cor`. But then those "non-Cor" classes just might provide methods which override the `UNIVERSAL::Cor` methods and all sorts of lovely breakage occurs. Inheritance is a mess (which is why Dr. Alan Kay, the inventor of the term "Object Oriented", doesn't really consider inheritance to be a core thing needed for OO).
 
-The "mixin" idea is probably bad, but it works like this (note that there is no longer a reason to consume the role):
+So I _thought_ we could do this:
 
+```perl
+abstract class UNIVERSAL::Cor isa UNIVERSAL does UNIVERSAL::Role::Cor {...}
+```
 
+And put most of the behavior in `UNIVERSAL::Role::Cor` and inheriting from a non-Cor class becomes this:
+
+```perl
+class HTML::TokeParser::Cor isa HTML::TokeParser::Simple does UNIVERSAL::Role::Cor { ... }
+```
+
+But that causes other issues. For example, you can't easily override those methods in your class because they're flattened into your class. Or you provide your own methods and you can no longer call the needed parent methods because they're gone.
+
+So, um, maybe have a mixin?
 ```
 class HTML::TokeParser::Cor isa HTML::TokeParser::Simple {
     ...
 }
 ```
 
-Cor sees that the class we're inheriting from does not inherit from `UNIVERSA::Cor`, so it creates an anonymous class that is inserted _between the Cor and core class:
+Cor sees that the class we're inheriting from does not inherit from `UNIVERSA::Cor`, so it creates an anonymous class that is inserted _between_ the Cor and core class (this is how Ruby mixins work):
 
 ```
 +--------------------------+
@@ -155,4 +137,43 @@ Cor sees that the class we're inheriting from does not inherit from `UNIVERSA::C
 
 It is the `Cor::Mixin::` class that would consume the `UNIVERSAL::Role::Cor` role, thus allowing `HMTL::TokeParser::Cor` to override the universal behavior, but allow `HTML::TokeParser::Simple` to not inherit what it doesn't need.
 
-I seriously doubt this approach will work, but it's the only thing I can think of right now that can allow us to try to allow Cor to inherit from core. Mixing Cor and core constructors will be difficult.
+And that means we have a curious situation where the universal abstract base class is inheriting from `HTML::TokeParser::Simple` and if that doesn't look like a big bucket of bugs waiting to happen, you've never programmed before.
+
+## UNIVERSAL::Cor methods
+
+But, people (understandably) want back-compat, so we have that silent "anonymous" class sitting between the Cor and non-Cor classes, but that means we have methods the non-Cor classes don't know about and when it calls the `->parents` method and gets something back which is radically different from what it expected, **BOOM**!
+
+Or we take all of those methods out and shove them safely into our meta object, but now if the _Cor_ class wants to override them, it has to subclass the metaclass to provide new behavior and override the `meta` method to return the new subclass. So you have two classes for every class you want to write! What a damned headache!
+
+## Destructors
+
+But let's look at destructors. Let's assume your Cor code has a `DESTRUCT` method. The non-Cor code might or might not have a `DESTROY` method. You don't know if it does and the whole _point_ of OO is encapsulation (or isolation) and having to know internal details of an object is not a good thing. Further, even if the parent class does or does not have a destructor, there's no guarantee that this won't change in the future because its existence is generally not part of the class contract.
+
+So let's look at this:
+
+```perl
+package Parent {
+    use strict;
+    use warnings;
+    sub new { bless {...} => shift }
+    ... more code
+    sub DESTROY {...}
+}
+
+class Child isa Parent {
+    ... code and attributes
+    sub DESTRUCT {...}
+}
+```
+
+When your `$child` gets destroyed, Cor now has to track completely separate kinds of destructors and probably know to call `DESTRUCT` before `DESTROY`. It used to be that Perl simply called `DESTROY` if it was present and that's that (and remember that `DESTROY` overrides the parent method and you need to call the parent manually if you need to, another delightful encapsulation violation). But in Cor, it would call `DESTRUCT` and walk _up_ the inheritance tree to call all other `DESTRUCT` methods, creating a destruction object to pass to each one. The Cor needs to know about the _old_ type of OO and hunt for a `DESTROY` method and call that.
+
+This means that putting any sort of cleanup behavior in `UNIVERSAL::Cor::DESTRUCT` would be a ticking timebomb because if that really did handle all of the cleanup itself, it could possibly render the invocant unsafe before we can call the parent `DESTROY` methods. I've looked at various ways of dealing with this and all of them kind of suck.
+
+## Constructors
+
+If Cor inherits from non-Cor, what happens with the parent constructor call? Does Cor know to call the parent `new` method? It should, but what does it get back? A blessed hash, probably. Maybe something else. Cor ultimately would like to move away from blessed hashes, but it's not clear what that would mean if we're already using them all over the place.
+
+## MOP
+
+Or consider the heuristics of trying to fetch a list of methods from the MOP. You can't tell what is a method or not in Perl because they're all subroutines that, by happenstance, assume the invocant is their first argument. So inheriting from non-Cor means that your MOP quite possibly becomes needlessly complex with heuristics to deal with this very common case. Probably more time would be spent fixing those heuristics for non-Cor than in developing Cor.
