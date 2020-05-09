@@ -79,7 +79,7 @@ Classes in Cor have the following behaviors:
 
 ```perl
 has $file   :new :isa(FileName);
-has $parser handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
+has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
 ```
 
 # `UNIVERSAL::Cor`
