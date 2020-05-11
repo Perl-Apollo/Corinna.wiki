@@ -135,14 +135,14 @@ sub new_cube ($class, $length) {
 
 Yes, it's a touch clumsy, but it works.
 
-Also, note that in the above, `CONSTRUCT` has a `$self` and not a `$class` variable. This is because Cor has no way of directly declaring _class_ methods. Maybe reusing the `class` keyword?
+Also, note that in the above, `CONSTRUCT` has a `$self` and not a `$class` variable. This is because Cor has no way of directly declaring _class_ methods. The modifier `shared` may be appropriate here, since this method is shared across classes.
 
 ```
-class method new_cube ($length) {
+shared method new_cube ($length) {
     $class->new(length => $length);
 }
 ```
 
-That being said, overloading the meaning of that keyword might be problematic. For example, it will play merry havoc with the parser if we start allowing nested classes.
+The above has the advantage of allowing the MOP to understand that this is a method and not a subroutine.
 
 Suggestions welcome.
