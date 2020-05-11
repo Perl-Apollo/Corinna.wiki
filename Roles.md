@@ -1,4 +1,4 @@
-This page is a work in progress. Thus, there is no feedback link yet.
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/9).
 
 # History
 
