@@ -1,3 +1,7 @@
+[Click here to leave feedback](https://github.com/Ovid/Cor/issues/11)
+
+---
+
 There are many things we would love to have in Cor, but we need an MVP (minimum viable product) first. There are several benefits:
 
 * Easier for P5P to agree
