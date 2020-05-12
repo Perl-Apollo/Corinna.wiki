@@ -52,10 +52,6 @@ class Second does DoesSomething {...}
 
 The `First` and `Second` classes each have separate `$count` and `foo` methods. Thus, if you increment the `$count` value in the `First` class, the `Second` class's `$count` value will be unchanged.
 
-
-}
-```
-
 # Errors
 
 
