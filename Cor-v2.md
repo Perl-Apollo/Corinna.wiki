@@ -24,7 +24,7 @@ By using our standard attribute syntax, we keep to current Cor conventions and h
 has $customer_id :isa(OurCompanyID);
 ```
 
-### `has Int $foo;` or `has $foo Int`
+### `has Int $foo;` or `has $foo Int;`
 
 Alternatively, we could go with a more standard type declaration that developers new to Perl might be more familiar with. However, this might limit our extension mechanism because these types are typically built-in types or classes. The custom type syntax above might be hard to support here.
 
