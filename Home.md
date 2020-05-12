@@ -31,4 +31,6 @@ Catch us on irc.perl.org, #cor.
 
 Cor is the product of Ovid's deranged mind, but he largely stole a bunch of ideas from Stevan Little, who's [working on a prototype](https://github.com/stevan/Cor). Sawyer X asked great questions and gave a few good ideas to make it even better. If this goes into the core, Sawyer is the person who will likely guide that effort.
 
+Damian Conway has worked to pervert the process.
+
 Also, Paul Evans is also playing with some of these ideas. See [Object::Pad](https://metacpan.org/pod/Object::Pad).
