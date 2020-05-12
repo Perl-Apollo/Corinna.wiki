@@ -1,3 +1,7 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/10).
+
+---
+
 In OO programming, you have the _class_ and _instances_ of that class. Most of the time we operate at the instance level, but there are times we need to operate at the class level before you have an instance. 
 
 # `shared` methods and variables
