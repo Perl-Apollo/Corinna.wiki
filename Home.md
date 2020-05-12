@@ -16,6 +16,9 @@ Read [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html) to g
 * [UNIVERSAL::Cor base class](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor)
 * [Class Data and Methods](https://github.com/Ovid/Cor/wiki/Class-Data-and-Methods)
 * [Roles (WIP)](https://github.com/Ovid/Cor/wiki/Roles)
+* [Things we're not implementing right now](https://github.com/Ovid/Cor/wiki/Cor-v2)
+
+There are many things we would lie
 
 # Miscellaneous
 
