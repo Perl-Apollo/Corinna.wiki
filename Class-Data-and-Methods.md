@@ -82,7 +82,19 @@ Generally speaking, a method is an instance or class method. An overriding metho
 
 # Why not use subs?
 
-For some this `shared` behavior might seem like an over complication. However, our code needs to understand if something is a method or a subroutine. If I call `$some_class->foo`, I want to know that I called a method and not some helper function that's been imported into this `$some_class`. By the same token, roles want to know that they're flattening methods into your class and not subroutines.
+For some this `shared` behavior might seem like an over complication. Why not just do this?
+
+```perl
+sub create ($class, $type) {
+    my $target = $class->get_factory_type($type);
+    $counter++;
+    return $target->new;
+}
+```
+
+Sure, it's a touch more typing, but no new syntax!
+
+The problem is that Cor needs to understand if something is a method or a subroutine. If I call `$some_class->foo`, I want to know that I called a method and not some helper function that's been imported into this `$some_class`. By the same token, roles want to know that they're flattening methods into your class and not subroutines.
 
 The lack of distinction between subroutines and methods has caused all sorts of curious workarounds to appear in Perl code. `namespace::autoclean` is a perfect example. Or just read through the code of various modules trying to implement roles to see the heuristics they go through to figure out what can and cannot be flattened into a consuming class.
 
