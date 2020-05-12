@@ -61,7 +61,7 @@ method bar () {
 }
 ```
 
-Having truly private methods would be very nice, but given that we already need [classd methods](https://github.com/Ovid/Cor/wiki/Class-Data-and-Methods), it stands to reason that we would need private class methods (especially for those involved in object construction). Thus, we'd have:
+Having truly private methods would be very nice, but given that we already need [class methods](https://github.com/Ovid/Cor/wiki/Class-Data-and-Methods), it stands to reason that we would need private class methods (especially for those involved in object construction). Thus, we'd have:
 
 ```perl
 private class method init_flux_capacitors() {...}
