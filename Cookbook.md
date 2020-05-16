@@ -45,7 +45,7 @@ after 'clear' => sub {
 
 ```perl
 class Point {
-    has ( $x, $y ) :reader :writer :new : isa(Int);
+    has ( $x, $y ) :reader :writer :new :isa(Int);
 
     method clear () {
         ( $x, $y ) = ( 0, 0 );
@@ -53,7 +53,7 @@ class Point {
 }
 
 class Point3D isa Point {
-    has $z :reader :writer :new : isa(Int);
+    has $z :reader :writer :new :isa(Int);
 
     method clear () {
         $self->next::method;
@@ -115,8 +115,9 @@ sub _set_parent_for_child {
 class BinaryTree {
     has $node :reader :writer;
  
-    has $parent :reader :writer :predicate :weak :isa('BinaryTree');    
-    has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree') :builder :new(optional);
+    has $parent           :reader :writer :predicate :weak :isa('BinaryTree');    
+    has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree')
+                          :builder :new(optional);
     
     method _build_left ($child) {
         $left = $child
