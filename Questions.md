@@ -127,7 +127,7 @@ method left ($value=undef) {
 ```
 
 Except that breaks in this case because if we want to be able to set a node to
-`undef`, we can't~
+`undef`, we can't!
 
 ```perl
 $node->left(undef);
