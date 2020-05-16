@@ -215,7 +215,7 @@ class CheckingAccount isa BankAccount {
             $overdraft_account->withdraw($overdraft_amount);
             $self->deposit($overdraft_amount);
         }
-        $balance -= $amount;
+        $self->next::method($amount);
     }
 }
 ```
