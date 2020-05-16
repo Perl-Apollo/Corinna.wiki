@@ -93,7 +93,52 @@ tree. Cor is not (at this time) offering coercions or triggers. Further, given
 that so many languages have no problem with this, it's clearly not a
 requirement that we have coercions or triggers.
 
-This also doesn't work:
+The following also seems like a non-starter:
+
+```perl
+has $left :reader :writer(set_left) :isa('BinaryTree');
+
+method set_left($child) { ... }
+```
+
+I mean, that's clear, but Perl developers _really_ want to overload attributes
+to be both readers and writers. Having `left()` and `set_left()` isn't
+popular at all and Cor isn't going to satisfy anyone if we forbid one of the
+most common Perl idioms.
+
+We could also punt:
+
+```perl
+has $left :isa('BinaryTree');
+
+method left ($value=undef) {
+    return $left unless defined $value;
+    # set value
+}
+```
+
+Except that breaks in this case because if we want to be able to set a node to
+`undef`, we can't~
+
+```perl
+$node->left(undef);
+```
+
+So for that case, we need to be able to check the number of arguments we had:
+
+```perl
+method left($value=undef) {
+    return $left unless @_ > 1; # NO!
+    # set value
+}
+```
+
+But that's falling back to the `@_` array. This is legacy cruft that Cor is
+trying to leave behind. It's a constant source of bugs in Perl and having to
+_check_ the number of arguments is ridiculous in 2020 (the year I'm writing
+this).
+
+So what about this?
 
 ```perl
 has $left :reader :isa('BinaryTree');
@@ -110,5 +155,10 @@ method left ($child) {
 }
 ```
 
-Well, not only is that a touch ugly, but it's also method overloading in
-disguise.
+Well, that's method overloading in disguise. What if Cor had a special-case
+_just this once_ (famous last words)? If `left` is called without arguments,
+we received the value of `$left`, but if it's called _with_ arguments, we try
+to dispatch it to the `left` method.
+
+Internally that might be what Cor does anyway, but in this case, we're
+explicit about overloading the writer by providing our own implementation.
