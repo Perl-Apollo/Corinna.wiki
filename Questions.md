@@ -82,6 +82,8 @@ you're never allowe
 
 Now how do we declare the `left` and `right` slots and attributes?
 
+## Failure #1: being too simple
+
 This doesn't work:
 
 ```perl
@@ -92,6 +94,8 @@ For the above, we have to allow the writer to accept a raw value or a binary
 tree. Cor is not (at this time) offering coercions or triggers. Further, given
 that so many languages have no problem with this, it's clearly not a
 requirement that we have coercions or triggers.
+
+## Failure #2: avoid overloading the reader/writer attributes
 
 The following also seems like a non-starter:
 
@@ -105,6 +109,8 @@ I mean, that's clear, but Perl developers _really_ want to overload attributes
 to be both readers and writers. Having `left()` and `set_left()` isn't
 popular at all and Cor isn't going to satisfy anyone if we forbid one of the
 most common Perl idioms.
+
+## Failure #3: Argument List checking
 
 We could also punt:
 
@@ -137,6 +143,8 @@ But that's falling back to the `@_` array. This is legacy cruft that Cor is
 trying to leave behind. It's a constant source of bugs in Perl and having to
 _check_ the number of arguments is ridiculous in 2020 (the year I'm writing
 this).
+
+## A Solution?
 
 So what about this?
 
