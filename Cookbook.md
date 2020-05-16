@@ -15,6 +15,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Binary Tree](#binary-tree)
 * [Bank Account](#bank-account)
 * [CONSTRUCT and ADJUST (BUILDARGS and BUILD)](#construct-and-adjust-buildargs-and-build)
+* [Inheriting from non-Cor classes](#inheriting-from-non-cor-classes)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
 
@@ -317,6 +318,43 @@ class Person {
     }
 }
 ```
+
+# Inheriting from non-Cor classes
+
+## Moose
+
+```
+package HTML::TokeParser::Moose;
+use Moose;
+use MooseX::NonMoose;
+extends 'HTML::TokeParser::Simple';
+
+# more code here
+```
+
+
+For the first pass, [we might not allow Cor to inherit from non-Cor
+classes](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).  If I want a Cor
+class to inherit from
+[HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple)
+to provide a better interface, I can't, but it's easy to emulate with
+composition and delegation:
+
+## Cor 
+
+```perl
+class HTML::TokeParser::Cor {
+    use HTML::TokeParser::Simple;
+    has $file   :new :isa(FileName);
+    has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
+
+    # more code here
+}
+```
+
+That obviously won't scale up well for classes with tons of methods that you
+don't want to list. We considered `handles(*)`, with `new` being automatically
+excluded, but it's hard to know how to handle that correctly.
 
 # Attributes: No Public Reader
 

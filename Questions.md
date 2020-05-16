@@ -191,3 +191,15 @@ method left ($child) {
     ...
 }
 ```
+
+# 3. Querying an object
+
+All the time we see variants of this:
+
+    if ( blessed $thing && $thing->can($method) ) {
+        ...
+    }
+
+Or, instead of `can`, we have `isa`, or some other method we want to call on
+the object. And `blessed` is imported via `Scalar::Util`, so that's an extra
+dependency.
