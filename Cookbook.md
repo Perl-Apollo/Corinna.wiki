@@ -18,23 +18,23 @@ Note that the `isa($type)` syntax is still up for debate.
 ```perl
 package Point;
 use Moose;
- 
+
 has 'x' => (isa => 'Int', is => 'rw', required => 1);
 has 'y' => (isa => 'Int', is => 'rw', required => 1);
- 
+
 sub clear {
     my $self = shift;
     $self->x(0);
     $self->y(0);
 }
- 
+
 package Point3D;
 use Moose;
- 
+
 extends 'Point';
- 
+
 has 'z' => (isa => 'Int', is => 'rw', required => 1);
- 
+
 after 'clear' => sub {
     my $self = shift;
     $self->z(0);
@@ -71,16 +71,16 @@ class Point3D isa Point {
 ```perl
 package BinaryTree;
 use Moose;
- 
+
 has 'node' => ( is => 'rw', isa => 'Any' );
- 
+
 has 'parent' => (
     is        => 'rw',
     isa       => 'BinaryTree',
     predicate => 'has_parent',
     weak_ref  => 1,
 );
- 
+
 has 'left' => (
     is        => 'rw',
     isa       => 'BinaryTree',
@@ -89,7 +89,7 @@ has 'left' => (
     default   => sub { BinaryTree->new( parent => $_[0] ) },
     trigger   => \&_set_parent_for_child
 );
- 
+
 has 'right' => (
     is        => 'rw',
     isa       => 'BinaryTree',
@@ -98,13 +98,13 @@ has 'right' => (
     default   => sub { BinaryTree->new( parent => $_[0] ) },
     trigger   => \&_set_parent_for_child
 );
- 
+
 sub _set_parent_for_child {
     my ( $self, $child ) = @_;
- 
+
     confess "You cannot insert a tree which already has a parent"
         if $child->has_parent;
- 
+
     $child->parent($self);
 }
 ```
@@ -116,11 +116,11 @@ This needs some work and I'm stopping on it for now. [There's an open question a
 ```perl
 class BinaryTree {
     has $node :reader :writer;
- 
+
     has $parent           :reader :writer :predicate :weak :isa('BinaryTree');    
     has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree')
                           :builder :new(optional);
-    
+
     method _build_left ($child) {
         $left = $child
         $self->_set_parent_for_child($left);
@@ -132,10 +132,84 @@ class BinaryTree {
     method _set_child($child) {
         $self = BinaryTree->new( parent => $self );
         $self->_set_parent_for_child($self);
-    
+
         confess "You cannot insert a tree which already has a parent"
             if $child->has_parent;
-    
+
         $child->parent($self);
     }
+```
+
+# Bank Account
+
+[Source and discussion](https://metacpan.org/pod/distribution/Moose/lib/Moose/Cookbook/Basics/BankAccount_MethodModifiersAndSubclassing.pod)
+
+## Moose
+
+```perl
+package BankAccount;
+use Moose;
+
+has 'balance' => ( isa => 'Int', is => 'rw', default => 0 );
+
+sub deposit {
+    my ( $self, $amount ) = @_;
+    $self->balance( $self->balance + $amount );
+}
+
+sub withdraw {
+    my ( $self, $amount ) = @_;
+    my $current_balance = $self->balance();
+    ( $current_balance >= $amount )
+        || confess "Account overdrawn";
+    $self->balance( $current_balance - $amount );
+}
+
+package CheckingAccount;
+use Moose;
+
+extends 'BankAccount';
+
+has 'overdraft_account' => ( isa => 'BankAccount', is => 'rw' );
+
+before 'withdraw' => sub {
+    my ( $self, $amount ) = @_;
+    my $overdraft_amount = $amount - $self->balance();
+    if ( $self->overdraft_account && $overdraft_amount > 0 ) {
+        $self->overdraft_account->withdraw($overdraft_amount);
+        $self->deposit($overdraft_amount);
+    }
+};
+```
+
+## Cor
+
+Note: the balance is _read-only_. The Moose example above is a bad example.
+
+```perl
+class BankAccount {
+	has $balance :reader :isa(Int) :new(optional) = 0;
+
+	method deposit($amount) {
+		$balance += $amount;
+	}
+
+	method withdraw($amount) {
+		($balance > $amount) || confess("Acount overdrawn");
+        $balance -= $amount;
+    }
+}
+
+class CheckingAccount isa BankAccount {
+    has $overdraft_account :new(optional) :isa('BankAccount');
+
+    method withdraw($amount) {
+        my $overdraft_amount = $amount - $balance;
+        if ( $overdraft_account && $overdraft_amount > 0 ) {
+            $overdraft_account->withdraw($overdraft_amount);
+            $self->deposit($overdraft_amount);
+        }
+        $balance -= $amount;
+    }
+}
 ```
