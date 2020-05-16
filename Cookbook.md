@@ -55,10 +55,10 @@ class Point {
 class Point3D isa Point {
     has $z :reader :writer :new : isa(Int);
 
-	method clear () {
-		$self->next::method;
-		$z = 0;
-	}
+    method clear () {
+        $self->next::method;
+        $z = 0;
+    }
 }
 ```
 
@@ -113,26 +113,26 @@ sub _set_parent_for_child {
 
 ```perl
 class BinaryTree {
-	has $node :reader :writer;
+    has $node :reader :writer;
  
-    has $parent :reader :writer :predicate :weak :isa('BinaryTree');	
+    has $parent :reader :writer :predicate :weak :isa('BinaryTree');    
     has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree') :builder :new(optional);
-	
-	method _build_left ($child) {
-		$left = $child
-		$self->_set_parent_for_child($left);
-	}
-	method _build_right ($child) {
+    
+    method _build_left ($child) {
+        $left = $child
+        $self->_set_parent_for_child($left);
+    }
+    method _build_right ($child) {
         $self->_set_child($child);
-	}
+    }
 
-	method _set_child($child) {
-		$self = BinaryTree->new( parent => $self );
-		$self->_set_parent_for_child($self);
-	
-		confess "You cannot insert a tree which already has a parent"
-			if $child->has_parent;
-	
-		$child->parent($self);
+    method _set_child($child) {
+        $self = BinaryTree->new( parent => $self );
+        $self->_set_parent_for_child($self);
+    
+        confess "You cannot insert a tree which already has a parent"
+            if $child->has_parent;
+    
+        $child->parent($self);
     }
 ```
