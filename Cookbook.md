@@ -464,7 +464,7 @@ sub foo(@args) {
 ```
 
 Really, though, you shouldn't be overloading `foo` like that. It's cleaner to
-ahve separate `set_` methods, but it's become standard for Perl devs to use a
+have separate `set_` methods, but it's become standard for Perl devs to use a
 single name for the reader and the writer. If you want separate names, than
 you can do this:
 
