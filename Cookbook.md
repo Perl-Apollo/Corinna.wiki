@@ -441,3 +441,37 @@ class Box {
     method _build_volume { $height * $width * $depth }
 }
 ```
+
+## Attributes: Custom Writers
+
+Without going into detail, Moose offers many solutions to handling custom
+behavior when setting an attribute. Triggers and coercions both come to mind.
+Rather than show all the ways that Moose can do it, we'll show you the
+recommended way for Cor to do it.
+
+You simply don't have `:reader` _or_ `:writer` specified and you handle by
+counting the args:
+
+```perl
+has $foo :isa(Int);
+
+sub foo(@args) {
+    return $foo unless @args;
+    # any extra behavior you want
+    $foo = shift @args;
+}
+```
+
+Really, though, you shouldn't be overloading `foo` like that. It's cleaner to
+ahve separate `set_` methods, but it's become standard for Perl devs to use a
+single name for the reader and the writer. If you want separate names, than
+you can do this:
+
+```perl
+has $foo :reader :writer(set_foo) :isa(Int);
+
+sub set_foo($new_foo) {
+    # any extra behavior you want
+    $foo = $new_foo
+}
+```
