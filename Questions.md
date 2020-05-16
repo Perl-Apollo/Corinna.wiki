@@ -2,11 +2,15 @@
 
 # 1. Unitialized versus Undefined
 
+[Leave feedback here](https://github.com/Ovid/Cor/issues/12).
+
 It's rare, but if a slot (`has $foo :predicate`) can be `undef`, we probably
 want the predicate method to return true for `has_foo`. Otherwise, we can't
 distinguish between an intentional undefined value and and an unset value.
 
 # 2. Readers With Custom Writers
+
+[Leave feedback here](https://github.com/Ovid/Cor/issues/13).
 
 In general, Cor wants immutable objects. In practice, sometimes this is
 _hard_. For example, in the case of a Binary Tree, you want to be able to add
@@ -173,3 +177,17 @@ to dispatch it to the `left` method.
 
 Internally that might be what Cor does anyway, but in this case, we're
 explicit about overloading the writer by providing our own implementation.
+
+And that might imply that this is illegal (supplying the method when you
+already have a writer attribute). That's because we don't want people
+_accidentally_ overriding the `:writer` attribute. Or maybe we do want this
+behavior. I'm undecided.
+
+
+```perl
+has $left :reader :writer :isa('BinaryTree');
+
+method left ($child) {
+    ...
+}
+```
