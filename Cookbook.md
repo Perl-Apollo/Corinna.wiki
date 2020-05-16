@@ -14,6 +14,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Point Object and Subclassing](#point-object-and-subclassing)
 * [Binary Tree](#binary-tree)
 * [Bank Account](#bank-account)
+* [CONSTRUCT and ADJUST (BUILDARGS and BUILD)](#construct-and-adjust-buildargs-and-build)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
 
