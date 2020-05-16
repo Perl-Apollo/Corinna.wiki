@@ -194,7 +194,7 @@ Note: the balance is _read-only_. The Moose example above is a bad example.
 
 ```perl
 class BankAccount {
-    has $balance :reader :isa(Int) :new(optional) = 0;
+    has $balance :reader :isa(ZeroOrPositiveInt) :new(optional) = 0;
 
     method deposit($amount) {
         $balance += $amount;
@@ -219,3 +219,17 @@ class CheckingAccount isa BankAccount {
     }
 }
 ```
+
+Note that the `BankAccount` class could be done like this:
+
+```perl
+class BankAccount {
+    has $balance :reader :isa(ZeroOrPositiveInt) :new(optional) = 0;
+    method deposit($amount)  { $balance += $amount }
+    method withdraw($amount) { $balance -= $amount }
+}
+```
+
+In this case, we allow the type constraint to catch our error for us. However,
+the error message would not be friendly. This could possibly be addressed, but
+not for the first version.
