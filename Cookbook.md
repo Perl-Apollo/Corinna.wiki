@@ -9,6 +9,12 @@ We generally won't show using the classes because that's unchanged (except that 
 
 Note that the `isa($type)` syntax is still up for debate.
 
+## Examples:
+
+* [Point Object and Subclassing](#point-object-and-subclassing)
+* [Binary Tree](#binary-tree)
+* [Bank Account](#bank-account)
+
 # Point Object and Subclassing
 
 [Source and discussion](https://metacpan.org/pod/distribution/Moose/lib/Moose/Cookbook/Basics/Point_AttributesAndSubclassing.pod).
