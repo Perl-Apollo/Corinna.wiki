@@ -238,6 +238,87 @@ In this case, we allow the type constraint to catch our error for us. However,
 the error message would not be friendly. This could possibly be addressed, but
 not for the first version.
 
+# CONSTRUCT and ADJUST (BUILDARGS and BUILD)
+
+This is still a work in progress.
+
+## Moose
+
+```perl
+package Person;
+
+has 'ssn' => (
+    is        => 'ro',
+    isa       => 'Str',
+    predicate => 'has_ssn',
+);
+
+has 'country_of_residence' => (
+    is      => 'ro',
+    isa     => 'Str',
+    default => 'usa'
+);
+
+has 'first_name' => (
+    is  => 'ro',
+    isa => 'Str',
+);
+
+has 'last_name' => (
+    is  => 'ro',
+    isa => 'Str',
+);
+
+around BUILDARGS => sub {
+    my $orig = shift;
+    my $class = shift;
+
+    if ( @_ == 1 && ! ref $_[0] ) {
+        return $class->$orig(ssn => $_[0]);
+    }
+    else {
+        return $class->$orig(@_);
+    }
+};
+
+sub BUILD {
+    my $self = shift;
+
+    if ( $self->country_of_residence eq 'usa' ) {
+        die 'Cannot create a Person who lives in the USA without an ssn.'
+            unless $self->has_ssn;
+    }
+}
+```
+
+## Cor
+
+```perl
+class Person {
+    has $ssn                      :reader :isa(Str) :new(optional) :predicate;
+    has ($first_name, $last_name) :reader :isa(Str) :new(optional);
+    has $country_of_residence     :reader :isa(Str) :new(optional) = 'usa';
+
+    # XXX Yup. This seems fragile. Need to rethink this.
+    shared method CONSTRUCT (@args) {
+        if ( 1 == @args ) {
+            return $class->NEW( ssn => $args[0] );
+        }
+        else {
+            $class->NEW(@args);
+        }
+    }
+
+    # at this point the arguments are guaranteed to be a hash
+    method ADJUST (%args) {
+        if ( $country_of_residence eq 'usa' ) {
+            die 'Cannot create a Person who lives in the USA without an ssn.'
+                unless $self->has_ssn;
+        }
+    }
+}
+```
+
 # Attributes: No Public Reader
 
 ## Moose
