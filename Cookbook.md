@@ -18,6 +18,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Inheriting from non-Cor classes](#inheriting-from-non-cor-classes)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
+* [Attributes: Custom Writers](#attributes-custom-writers)
 
 # Point Object and Subclassing
 
