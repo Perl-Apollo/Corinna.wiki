@@ -272,7 +272,7 @@ sub full_name ($self) {
 ```perl
 class Person {
     has $title :isa(Str) :new(optional) :predicate;
-    has $name :isa(Str) :new;
+    has $name  :isa(Str) :new;
 
     method full_name() {
         my $prefix = $self->has_title ? "$title " : '';
