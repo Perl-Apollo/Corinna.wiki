@@ -111,6 +111,8 @@ sub _set_parent_for_child {
 
 ## Cor
 
+This needs some work and I'm stopping on it for now. [There's an open question about readers/writers](https://github.com/Ovid/Cor/wiki/Questions#2-readers-with-custom-writers).
+
 ```perl
 class BinaryTree {
     has $node :reader :writer;
