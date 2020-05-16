@@ -137,15 +137,15 @@ class BinaryTree {
     }
 
     method _set_child($child, $value) {
-		if ( $value isa 'BinaryTree' ) {
-			confess "You cannot insert a tree which already has a parent"
-				if $value->has_parent;
-			$value->parent($self);
-		}
-		else {
-			$value = BinaryTree->new( parent => $self );
-		}
-		$child = $value;
+        if ( $value isa 'BinaryTree' ) {
+            confess "You cannot insert a tree which already has a parent"
+                if $value->has_parent;
+            $value->parent($self);
+        }
+        else {
+            $value = BinaryTree->new( parent => $self );
+        }
+        $child = $value;
     }
 }
 ```
