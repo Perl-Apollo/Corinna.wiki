@@ -129,23 +129,25 @@ class BinaryTree {
     has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree')
                           :builder :new(optional);
 
-    method _build_left ($child) {
-        $left = $child
-        $self->_set_parent_for_child($left);
+    method _build_left ($value) {
+        $self->_set_child($left, $value);
     }
-    method _build_right ($child) {
-        $self->_set_child($child);
+    method _build_right ($value) {
+        $self->_set_child($right, $value);
     }
 
-    method _set_child($child) {
-        $self = BinaryTree->new( parent => $self );
-        $self->_set_parent_for_child($self);
-
-        confess "You cannot insert a tree which already has a parent"
-            if $child->has_parent;
-
-        $child->parent($self);
+    method _set_child($child, $value) {
+		if ( $value isa 'BinaryTree' ) {
+			confess "You cannot insert a tree which already has a parent"
+				if $value->has_parent;
+			$value->parent($self);
+		}
+		else {
+			$value = BinaryTree->new( parent => $self );
+		}
+		$child = $value;
     }
+}
 ```
 
 # Bank Account
