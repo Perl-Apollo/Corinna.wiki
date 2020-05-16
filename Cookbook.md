@@ -194,14 +194,14 @@ Note: the balance is _read-only_. The Moose example above is a bad example.
 
 ```perl
 class BankAccount {
-	has $balance :reader :isa(Int) :new(optional) = 0;
+    has $balance :reader :isa(Int) :new(optional) = 0;
 
-	method deposit($amount) {
-		$balance += $amount;
-	}
+    method deposit($amount) {
+        $balance += $amount;
+    }
 
-	method withdraw($amount) {
-		($balance > $amount) || confess("Acount overdrawn");
+    method withdraw($amount) {
+        ($balance > $amount) || confess("Acount overdrawn");
         $balance -= $amount;
     }
 }
