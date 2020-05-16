@@ -1,12 +1,12 @@
 # Open Questions About Cor
 
-## Unitialized versus Undefined
+# 1. Unitialized versus Undefined
 
 It's rare, but if a slot (`has $foo :predicate`) can be `undef`, we probably
 want the predicate method to return true for `has_foo`. Otherwise, we can't
 distinguish between an intentional undefined value and and an unset value.
 
-## Readers With Custom Writers
+# 2. Readers With Custom Writers
 
 In general, Cor wants immutable objects. In practice, sometimes this is
 _hard_. For example, in the case of a Binary Tree, you want to be able to add
