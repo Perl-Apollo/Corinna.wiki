@@ -10,7 +10,7 @@ distinguish between an intentional undefined value and and an unset value.
 
 # 2. Readers With Custom Writers
 
-[Leave feedback here](https://github.com/Ovid/Cor/issues/13).
+[Resolved, for now](https://github.com/Ovid/Cor/issues/13).
 
 In general, Cor wants immutable objects. In practice, sometimes this is
 _hard_. For example, in the case of a Binary Tree, you want to be able to add
