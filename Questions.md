@@ -78,7 +78,10 @@ sub left {
 
 That's very easy to get wrong. For example, you might test if `$child` is
 defined instead of how many arguments are passed to the method. That means
-you're never allowe
+you're never allowed to pass in an undefined value.
+
+It's also the case that `$child->left(...)` is acting as a contructor and
+maybe it should have named arguments, but we'll ignore that for now.
 
 Now how do we declare the `left` and `right` slots and attributes?
 
