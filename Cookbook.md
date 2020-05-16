@@ -303,11 +303,9 @@ class Person {
     # XXX Yup. This seems fragile. Need to rethink this.
     shared method CONSTRUCT (@args) {
         if ( 1 == @args ) {
-            return $class->NEW( ssn => $args[0] );
+            @args = (ssn => $args[0]);
         }
-        else {
-            $class->NEW(@args);
-        }
+        return $class->NEW(@args);
     }
 
     # at this point the arguments are guaranteed to be a hash
