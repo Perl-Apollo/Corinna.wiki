@@ -123,7 +123,7 @@ This needs some work and I'm stopping on it for now. [There's an open question a
 class BinaryTree {
     has $node :reader :writer;
 
-    has $parent           :reader :writer :predicate :weak :isa('BinaryTree');    
+    has $parent           :reader :writer :predicate :weak :isa('BinaryTree');
     has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree')
                           :builder :new(optional);
 
@@ -233,3 +233,89 @@ class BankAccount {
 In this case, we allow the type constraint to catch our error for us. However,
 the error message would not be friendly. This could possibly be addressed, but
 not for the first version.
+
+# Attributes: No Public Reader
+
+## Moose
+
+```perl
+package Person;
+use Moose;
+
+has title => (
+    is        => 'ro',
+    isa       => 'Str',
+    predicate => 'has_title',
+);
+
+has name => ( # No public reader
+    is       => 'bare',
+    isa      => 'Str',
+    required => 1,
+);
+
+sub full_name ($self) {
+    my $name = $self->meta
+                    ->get_attribute('name')
+                    ->get_value($self);
+    my $title = $self->has_title ? $self->title . ' ' : '';
+    return $title . $name;
+}
+```
+
+## Cor
+
+```perl
+class Person {
+    has $title :isa(Str) :new(optional) :predicate;
+    has $name :isa(Str) :new;
+
+    method full_name() {
+        my $prefix = $self->has_title ? "$title " : '';
+        return "$prefix $name";
+    }
+}
+```
+
+# Attributes: Read-only
+
+Here we have an attribute we assume we want to lazily calculate once and only
+once.  This is very useful for immutable objects if the calculation is
+expensive (it's not in this case, but this is just an example).
+
+## Moose
+
+```perl
+package Box {
+    use Moose;
+    has [qw/height width depth/] => (
+        is       => 'ro',
+        isa      => 'Num',
+        required => 1,
+    );
+
+    has volume => (
+        is       => 'ro',
+        isa      => 'Num',
+        init_arg => undef,
+        lazy     => 1,
+        builder  => '_build_volume',
+    );
+
+    sub _build_volume($self) {
+        return $self->height * $self->width * $self->depth;
+    }
+}
+```
+
+## Cor
+
+```perl
+class Box {
+    has ( $height, $width, $depth ) :new :reader :isa(PositiveNum);
+
+    has $volume :reader :builder;
+
+    method _build_volume { $height * $width * $depth }
+}
+```
