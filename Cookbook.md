@@ -445,6 +445,9 @@ class Box {
 
 ## Attributes: Custom Writers
 
+The following is most definitely a WIP until we find better solutions.
+The first one I'm showing is the "least bad".
+
 Without going into detail, Moose offers many solutions to handling custom
 behavior when setting an attribute. Triggers and coercions both come to mind.
 Rather than show all the ways that Moose can do it, we'll show you the
