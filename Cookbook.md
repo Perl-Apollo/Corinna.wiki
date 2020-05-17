@@ -463,9 +463,10 @@ method set_foo($new_foo) {
 ```
 
 However, many Perl devs prefer to overload the meaning of an attribute to be
-both a setter and a getter. This isn't good practice—especially since it often
-means the return value type can change depending on the number of arguments—,
-but you can do that if you want to.  You simply don't have `:reader` _or_
+both a setter and a getter. This is bad and should not be done. However, I confess that I've been lazy
+and done that repeatedly simply because it's such a common anti-pattern in Perl.
+
+To make this mistake in Cor, you simply don't have `:reader` _or_
 `:writer` specified and you handle by counting the args:
 
 ```perl
@@ -473,7 +474,20 @@ has $foo :isa(Int);
 
 method foo(@args) {
     return $foo unless @args;
+    croak("Too many arguments to foo()") if @args > 1;
     # any extra behavior you want
     $foo = shift @args;
+    return $self;
 }
 ```
+
+Note that the above is terrible.
+
+* You have to manually do argument counting
+* It's easy to forget to manually do argument counting
+* It's easy to _deliberately_ forget argument counting (“nah, this will never break”)
+* The return type of the method now can change based on the number of arguments
+
+(Note that we often set the return type on a mutator to the invocant to allow chained mutators)
+
+The point of software is to help humans, not computers. Every time you force the human to do something that the computer can do, you waste more time of the human and you introduce more bugs. This stems from ridiculous legacy cruft going back decades.
