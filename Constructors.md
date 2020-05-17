@@ -22,12 +22,10 @@ Slots are defined via `has $varname;`. This does _nothing_ outside of declaring 
 
 | Attribute | Meaning |
 |---|---|
-| `:new(required)` | Must be passed to the constructor |
+| `:new` | Must be passed to the constructor |
 | `:new(optional)` | May be passed to the constructor |
-| `:new(forbidden)` | Must not be passed to the constructor |
-| `:new` | Same as `:new(required)` |
 
-Not passing any of these to the constructor is the same as `:new(forbidden)`, but the `CONSTRUCT` method can compensate for that.
+Not passing any of these to the constructor means the value may not be passed to the constructor, but the `CONSTRUCT` method can compensate for that.
 
 # Constructor Behavior
 

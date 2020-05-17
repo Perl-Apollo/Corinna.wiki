@@ -26,12 +26,10 @@ Slots are defined via `has $varname;`. This does _nothing_ outside of declaring 
 
 | Attribute | Meaning |
 |---|---|
-| `:new(required)` | Must be passed to the constructor |
+| `:new` | Must be passed to the constructor |
 | `:new(optional)` | May be passed to the constructor |
-| `:new(forbidden)` | Must not be passed to the constructor |
-| `:new` | Same as `:new(required)` |
 
-Absent a `:new(...)` attribute, the attribute must not be passed to the constructor.
+Absent a `:new` or `:new(...)` attribute, the attribute must not be passed to the constructor.
 
 ## Helpers
 
@@ -52,7 +50,7 @@ See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom
 
 | Attribute | Meaning | Notes |
 |---|---|---|
-| `:builder`, `:builder($name)` | Creates a lazy builder for the slot. | Conflicts: `:new(required)` |
+| `:builder`, `:builder($name)` | Creates a lazy builder for the slot. | Conflicts: `:new` |
 | `:weak` | Weakens the variable in the slot | N/A |
 | `:clearer` | Clears the slots. Sets it to `undef` if no default value | Makes no sense without `:reader`? |
 | `:immediate` | Slot value is not lazy | Required `:builder` or `= $default` |
@@ -65,46 +63,46 @@ The above seems to simplify this work quite a bit. Assuming `:writer` to be a co
 |---|---|---|
 | has $x ; | No | No |
 | has $x :reader; | No | Yes |
-| has $x :new(required); | Yes | No |
+| has $x :new; | Yes | No |
 | has $x :new(optional); | Optional | No |
-| has $x :new(forbidden); | No | No |
+| has $x ; | No | No |
 | has $x :reader :clearer; | No | Yes |
-| has $x :reader :new(required); | Yes | Yes |
+| has $x :reader :new; | Yes | Yes |
 | has $x :reader :new(optional); | Optional | Yes |
-| has $x :reader :new(forbidden); | No | Yes |
+| has $x :reader ; | No | Yes |
 | has $x :builder :new(optional); | Optional | No |
-| has $x :builder :new(forbidden); | No | No |
+| has $x :builder ; | No | No |
 | has $x :new(optional) = $default; | Optional | No |
-| has $x :new(forbidden) = $default; | No | No |
-| has $x :reader :new(required) :clearer; | Yes | Yes |
+| has $x  = $default; | No | No |
+| has $x :reader :new :clearer; | Yes | Yes |
 | has $x :reader :new(optional) :clearer; | Optional | Yes |
 | has $x :reader :builder :new(optional); | Optional | Yes |
-| has $x :reader :new(forbidden) :clearer; | No | Yes |
-| has $x :reader :builder :new(forbidden); | No | Yes |
+| has $x :reader  :clearer; | No | Yes |
+| has $x :reader :builder ; | No | Yes |
 | has $x :reader :new(optional) = $default; | Optional | Yes |
-| has $x :reader :new(forbidden) = $default; | No | Yes |
+| has $x :reader  = $default; | No | Yes |
 | has $x :builder :new(optional) :immediate; | Optional | No |
-| has $x :builder :new(forbidden) :immediate; | No | No |
+| has $x :builder  :immediate; | No | No |
 | has $x :new(optional) :immediate = $default; | Optional | No |
-| has $x :new(forbidden) :immediate = $default; | No | No |
+| has $x  :immediate = $default; | No | No |
 | has $x :reader :builder :new(optional) :clearer; | Optional | Yes |
-| has $x :reader :builder :new(forbidden) :clearer; | No | Yes |
+| has $x :reader :builder  :clearer; | No | Yes |
 | has $x :reader :builder :new(optional) :immediate; | Optional | Yes |
 | has $x :reader :new(optional) :clearer = $default; | Optional | Yes |
-| has $x :reader :builder :new(forbidden) :immediate; | No | Yes |
-| has $x :reader :new(forbidden) :clearer = $default; | No | Yes |
+| has $x :reader :builder  :immediate; | No | Yes |
+| has $x :reader  :clearer = $default; | No | Yes |
 | has $x :reader :new(optional) :immediate = $default; | Optional | Yes |
-| has $x :reader :new(forbidden) :immediate = $default; | No | Yes |
+| has $x :reader  :immediate = $default; | No | Yes |
 | has $x :reader :builder :new(optional) :immediate :clearer; | Optional | Yes |
-| has $x :reader :builder :new(forbidden) :immediate :clearer; | No | Yes |
+| has $x :reader :builder  :immediate :clearer; | No | Yes |
 | has $x :reader :new(optional) :immediate :clearer = $default; | Optional | Yes |
-| has $x :reader :new(forbidden) :immediate :clearer = $default; | No | Yes |
+| has $x :reader  :immediate :clearer = $default; | No | Yes |
 
 # Illegal:
 
 We're working hard to ensure that you _can't_ create an illegal set of attributes for a slot, but we still have a few).
 
 * `:builder` and `= $default`
-* `:builder` or `= $default` with `:new(required)`
+* `:builder` or `= $default` with `:new`
 * `:immediate` without `:builder` or `= $default`
 * `:clearer` without `:reader` (do we really care about this?)

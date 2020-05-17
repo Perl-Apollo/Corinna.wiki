@@ -162,7 +162,7 @@ First, let's look at the cache declaration:
 
 `has $cache` is similar to `my $cache`, except that it declares an _instance_ variable and is only valid inside of a Cor block.
 
-Because there is no variant of a `:new` attribute, this says "this is private and you may not pass it via the constructor". You can optionally be explicit and write `:new(forbidden)`.
+Because there is no variant of a `:new` attribute, this says "this is private and you may not pass it via the constructor".
 
 The `:handles(get)` attribute says "if someone calls `->get` on this this class, attempt to delegate it to whatever we have in this slot. In this case, that's the `= Hash::Ordered->new;`. That is the default value for this slot. Default values, whether declared via the `= ...` syntax or via `:builder` are _lazy_ by default.
 
