@@ -1,3 +1,7 @@
+# Motto
+
+"Good enough" is not good enough.
+
 # Cor
 
 Cor is nothing less than an attempt to not only bring modern OO to the Perl
@@ -6,7 +10,7 @@ core, but to _leapfrog_ the capabilities of most OO languages today.
 It is important to note that Cor must not simply be better than Perl's current OO.
 That's an absolute mistake to think that way. Cor must be better than what you can get
 in Python 3, Ruby, Swift, and so on. It must be _the_ OO language that people want
-to work with. "Good enough" is not good enough.
+to work with.
 
 Read [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html) to get a sense of why this is so important.
 
