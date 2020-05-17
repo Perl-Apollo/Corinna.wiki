@@ -105,6 +105,6 @@ The above seems to simplify this work quite a bit. Assuming `:writer` to be a co
 We're working hard to ensure that you _can't_ create an illegal set of attributes for a slot, but we still have a few).
 
 * `:builder` and `= $default`
-* `:builder` or `= $default` with `:new(required)
+* `:builder` or `= $default` with `:new(required)`
 * `:immediate` without `:builder` or `= $default`
 * `:clearer` without `:reader` (do we really care about this?)
