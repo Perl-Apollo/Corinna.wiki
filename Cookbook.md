@@ -371,16 +371,15 @@ has title => (
     predicate => 'has_title',
 );
 
-has name => ( # No public reader
-    is       => 'bare',
+has _name => ( # No public reader
+    is       => 'ro',
+    init_arg => 'name',
     isa      => 'Str',
     required => 1,
 );
 
 sub full_name ($self) {
-    my $name = $self->meta
-                    ->get_attribute('name')
-                    ->get_value($self);
+    my $name = $self->_name
     my $title = $self->has_title ? $self->title . ' ' : '';
     return $title . $name;
 }
