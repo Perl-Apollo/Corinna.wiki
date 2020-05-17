@@ -42,6 +42,10 @@ Absent a `:new(...)` attribute, the attribute must not be passed to the construc
 | `:predicate`, `:predicate($name)` | Creates a `has_$name` boolean predicate | What's the difference between uninitialized and `undef`? |
 | `:handles(@list\|%kv_pairs)` | Delegates the methods to the object in this slot | Requires an object! |
 
+Note that writer should probably create something like `set_$name` to avoid overloading the meaning of the method name, and would likely return the invocant. Setting `:reader($name)` and `:writer($name)` to the same `$name` would be an error. This is in part because Cor would need to special case that and have to write more complicated internal code.
+
+See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom-writers) for more explanation.
+
 ## Data Modification
 
 (Arguably, the `:writer` attribute could go here)
