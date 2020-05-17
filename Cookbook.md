@@ -486,6 +486,7 @@ method foo(@args) {
 
 Note that the above is terrible.
 
+* Method names should indicate purpose (are we setting or getting something?)
 * You have to manually do argument counting
 * It's easy to forget to manually do argument counting
 * It's easy to _deliberately_ forget argument counting (“nah, this will never break”)
