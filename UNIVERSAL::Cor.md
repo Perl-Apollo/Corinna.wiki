@@ -92,6 +92,8 @@ For `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` methods, see [Constructors](http
 
 # No Backwards Compatibility
 
+Note: we want to have backwards compatibility, but for the first pass, there are issues with it and will complicate our work.
+
 Every time I've tried to construct a scenario where we can safely inherit from non-Cor classes, things are difficult. If you inherit from one, your base class is now `UNIVERSAL`, not `UNIVERSAL::Cor` and everything blows up.
 
 Or you can inherit from a non-Cor class and maybe have Perl walk the inheritance chain until it finds all parent classes inheriting from `UNIVERSAL` and swap that with `UNIVERSAL::Cor`. But then those "non-Cor" classes just might provide methods which override the `UNIVERSAL::Cor` methods and all sorts of lovely breakage occurs. Inheritance is a mess (which is why Dr. Alan Kay, the inventor of the term "Object Oriented", doesn't really consider inheritance to be a core thing needed for OO).
