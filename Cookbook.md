@@ -491,6 +491,4 @@ Note that the above is terrible.
 * It's easy to _deliberately_ forget argument counting (“nah, this will never break”)
 * The return type of the method now can change based on the number of arguments
 
-(Note that we often set the return type on a mutator to the invocant to allow chained mutators)
-
 The point of software is to help humans, not computers. Every time you force the human to do something that the computer can do, you waste more time of the human and you introduce more bugs. This stems from ridiculous legacy cruft going back decades.
