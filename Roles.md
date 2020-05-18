@@ -75,7 +75,7 @@ role DoesJSON {
         encode_json
         decode_json
     );
-    requires 'to_hash';
+    requires to_hash;
 
     method to_json() {
         return encode_json($self->to_hash);
@@ -108,18 +108,18 @@ We have not yet updated the Cor Grammar with the following as the following is
 a WIP.
 
 When consuming a role, immediately after the role name, a comma separated
-list of exclusions and aliases may be supplied. For exclusion, we prefix the
-method name with a `-` (minus) symbol.:
+list of exclusions and aliases may be supplied, wrapped in square brackes.
+For exclusion, we prefix the method name with a `-` (minus) symbol.:
 
 ```perl
-class Customer does DoesJSON -from_json {
+class Customer does DoesJSON [-from_json] {
     method to_hash()          { ... }
     method from_json($string) { ... }
     ...
 }
 ```
 
-Whitespace is allowed, so `- from_json` is fine.
+Whitespace is allowed, so `[ - from_json ]` is fine.
 
 All methods provided by a role are automatically `required` by that role, so
 if we exclude the `from_json` method, the class will still need to provide
@@ -142,7 +142,7 @@ might choose to consume the `DoesJSON` role to programmatically signal to other 
 this behavior is supported. So both methods must be excluded:
 
 ```perl
-class Customer does DoesJSON -to_json, -from_json {
+class Customer does DoesJSON [ -to_json, -from_json ] {
     method to_hash()          { ... }
     method from_json($string) { ... }
     method to_json()          { ... }
@@ -155,14 +155,14 @@ The above effectively turns `DoesJSON` into an interface.
 ## Aliasing Methods
 
 Aliasing methods works like excluding methods, but instead we're renaming
-them. Simply separate the old method name from the new method name by a tilde
-(`~`). Whitespace is allowed. Note that because the role offers a contract,
+them. Simply separate the old method name from the new method name by a fat comma
+(`=>`). Whitespace is allowed. Note that because the role offers a contract,
 the old method name is still required. Thus, this really isn't a tool to get
 more "aesthetically pleasing" method names. It's for when you have a method
 with the same name, but you still need the original functionality.
 
 ```perl
-class Customer does DoesJSON from_json ~ _from_json_old {
+class Customer does DoesJSON [ from_json => _from_json_old ] {
     method to_hash()          { ... }
     method from_json($string) { ... }
     ...
@@ -172,8 +172,8 @@ class Customer does DoesJSON from_json ~ _from_json_old {
 You can, of course, combine exclusion and aliasing.
 
 ```perl
-class Customer does DoesJSON -to_json,
-                             from_json ~ _from_json_old {
+class Customer does DoesJSON [ -to_json,
+                                from_json => _from_json_old ] {
     method to_hash()          { ... }
     method from_json($string) { ... }
     method to_json()          { ... }
