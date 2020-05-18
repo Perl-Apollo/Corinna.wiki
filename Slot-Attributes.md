@@ -14,7 +14,7 @@ The variable _is_ the slot and only the slot. The `has` keyword does _not_ creat
 * Forbidden in the constructor
 * Has no public reader or writer
 
-`has $x = $value;` supplies a lazy, default value. See also `:builder` below.
+`has $x = $value;` supplies a default value. See also `:builder` below.
 
 # Attributes
 
@@ -53,7 +53,7 @@ See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom
 | `:builder`, `:builder($name)` | Creates a lazy builder for the slot. | Conflicts: `:new` |
 | `:weak` | Weakens the variable in the slot | N/A |
 | `:clearer` | Clears the slots. Sets it to `undef` if no default value | Makes no sense without `:reader`? |
-| `:immediate` | Slot value is not lazy | Required `:builder` or `= $default` |
+| `:immediate` | Slot value is not lazy | Only meaningful with a `:builder` |
 
 # Valid Combinations
 
@@ -61,11 +61,11 @@ The above seems to simplify this work quite a bit. Assuming `:writer` to be a co
 
 | Declaration | Constructor | Attribute |
 |---|---|---|
-| has $x ; | No | No |
+| has $x; | No | No |
 | has $x :reader; | No | Yes |
 | has $x :new; | Yes | No |
 | has $x :new(optional); | Optional | No |
-| has $x ; | No | No |
+| has $x; | No | No |
 | has $x :reader :clearer; | No | Yes |
 | has $x :reader :new; | Yes | Yes |
 | has $x :reader :new(optional); | Optional | Yes |
@@ -73,7 +73,7 @@ The above seems to simplify this work quite a bit. Assuming `:writer` to be a co
 | has $x :builder :new(optional); | Optional | No |
 | has $x :builder ; | No | No |
 | has $x :new(optional) = $default; | Optional | No |
-| has $x  = $default; | No | No |
+| has $x = $default; | No | No |
 | has $x :reader :new :clearer; | Yes | Yes |
 | has $x :reader :new(optional) :clearer; | Optional | Yes |
 | has $x :reader :builder :new(optional); | Optional | Yes |
@@ -84,7 +84,7 @@ The above seems to simplify this work quite a bit. Assuming `:writer` to be a co
 | has $x :builder :new(optional) :immediate; | Optional | No |
 | has $x :builder  :immediate; | No | No |
 | has $x :new(optional) :immediate = $default; | Optional | No |
-| has $x  :immediate = $default; | No | No |
+| has $x :immediate = $default; | No | No |
 | has $x :reader :builder :new(optional) :clearer; | Optional | Yes |
 | has $x :reader :builder  :clearer; | No | Yes |
 | has $x :reader :builder :new(optional) :immediate; | Optional | Yes |
@@ -104,5 +104,5 @@ We're working hard to ensure that you _can't_ create an illegal set of attribute
 
 * `:builder` and `= $default`
 * `:builder` or `= $default` with `:new`
-* `:immediate` without `:builder` or `= $default`
+* `:immediate` without `:builder`;
 * `:clearer` without `:reader` (do we really care about this?)

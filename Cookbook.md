@@ -465,8 +465,9 @@ method set_foo($new_foo) {
 ```
 
 However, many Perl devs prefer to overload the meaning of an attribute to be
-both a setter and a getter. This is bad and should not be done. However, I confess that I've been lazy
-and done that repeatedly simply because it's such a common anti-pattern in Perl.
+both a setter and a getter. This is bad and should not be done. However, I
+confess that I've been lazy and done that repeatedly simply because it's such
+a common anti-pattern in Perl.
 
 To make this mistake in Cor, you simply don't have `:reader` _or_
 `:writer` specified and you handle by counting the args:

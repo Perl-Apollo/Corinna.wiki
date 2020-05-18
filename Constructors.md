@@ -54,7 +54,8 @@ Let's consider this `Box` class.
 ```perl
 class Box {
     has ($width, $height, $depth) :new :reader :isa(Num);
-    has $volume :reader = $width * $height * $depth; # this works because defaults are lazy
+    has $volume :reader :builder;
+    method _build_volume() { $width * $height * $depth }
 }
 
 my $box = Box->new(height => 7, width => 7, depth => 7);

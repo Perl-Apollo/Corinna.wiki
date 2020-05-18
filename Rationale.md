@@ -90,9 +90,11 @@ It has numerous advantages over core Perl and Moo/se, but let's implement a naï
 class Cache::LRU {
     use Hash::Ordered;
     
-    has $cache    :handles(get)                            = Hash::Ordered->new;
-    has $created  :reader :immediate                       = time;
+    has $cache    :handles(get)  :builder;
     has $max_size :new(optional) :reader :isa(PositiveInt) = 20;
+    has $created  :reader = time;
+
+    method _build_cache () { Hash::Ordered->new }
 
     method set ( $key, $value ) {
         if ( $cache->exists($key) ) {
@@ -157,19 +159,41 @@ _Note: every example of a class that I've written in Cor has been shorter and ea
 First, let's look at the cache declaration:
 
 ```perl
+    has $cache :handles(get) :builder;
+    method _build_cache () { Hash::Ordered->new }
+```
+
+`has $cache` is similar to `my $cache`, except that it declares an _instance_
+variable and is only valid inside of a Cor block.
+
+Because there is no variant of a `:new` attribute, this says "this is private
+and you may not pass it via the constructor".
+
+The `:handles(get)` attribute says "if someone calls `->get` on this this
+class, attempt to delegate it to whatever we have in this slot. In this case,
+that's the value the `:builder` method returns, in this case, `
+Hash::Ordered->new;`. Because it's a `:builder` and not a default (`has ... =
+$something`), the value is _lazy_ .
+
+But what if a builder value mustn't be lazy? You can supply the `:immediate`
+attribute to have its value calculated immediately upon object construction:
+
+```perl
+    has $cache :handles(get) :builder :immediate;
+    method _build_cache () { Hash::Ordered->new }
+```
+
+But in the above case, because we have no extra logic, it's probably better to
+just set a default:
+
+```perl
     has $cache :handles(get) = Hash::Ordered->new;
 ```
 
-`has $cache` is similar to `my $cache`, except that it declares an _instance_ variable and is only valid inside of a Cor block.
-
-Because there is no variant of a `:new` attribute, this says "this is private and you may not pass it via the constructor".
-
-The `:handles(get)` attribute says "if someone calls `->get` on this this class, attempt to delegate it to whatever we have in this slot. In this case, that's the `= Hash::Ordered->new;`. That is the default value for this slot. Default values, whether declared via the `= ...` syntax or via `:builder` are _lazy_ by default.
-
-But what if a default value mustn't be lazy? You can supply the `:immediate` attribute to have its value calculated immediately upon object construction:
+Next we have our `$created` slot.
 
 ```perl
-    has $created :reader :immediate = time;
+    has $created :reader = time;
 ```
 
 In the above, we have a new `:reader` attribute which says "create a read-only method name `created` to read this value. But if you want a different method name, that's fine: `:reader(get_created)`.
@@ -180,7 +204,10 @@ We also have a value we can optionally pass to the contructor:
     has $max_size :new(optional) :reader :isa(PositiveInt) = 20;
 ```
 
-We have a type, `:isa(PositiveInt)`, because we don't want someone passing -3 or "foo" for this value. The others omitted types because we were going to control them internally and I wanted to show you that you don't have to use them if you don't want to.
+We have a type, `:isa(PositiveInt)`, because we don't want someone passing -3
+or "foo" for this value. The others omitted types because we were going to
+control them internally and I wanted to show you that you don't have to use
+them if you don't want to.
 
 So let's look at the `set` method:
 
@@ -196,7 +223,13 @@ So let's look at the `set` method:
     }
 ```
 
-You don't see it in the above code, but you automatically get a `$self` variable in a method if you declare it with `method`. Also, because we can access our `$cache` an `$max_size` instance variables directly, our code is shorter, easier to read, and _avoids the method call overhead_ (this promises one of many huge performance boosts). It also means that you cannot override these in subclasses, but this is a feature. If you want a subclass to override your data, you must design your class to be subclassable.
+You don't see it in the above code, but you automatically get a `$self`
+variable in a method if you declare it with `method`. Also, because we can
+access our `$cache` an `$max_size` instance variables directly, our code is
+shorter, easier to read, and _avoids the method call overhead_ (this promises
+one of many huge performance boosts). It also means that you cannot override
+these in subclasses, but this is a feature. If you want a subclass to override
+your data, you must design your class to be subclassable.
 
 # Goals
 
@@ -206,9 +239,17 @@ The goals of Cor are simple:
 * Still feel like Perl
 * Focus on a _small_ MVP
 
-The small aspect is important. Things like parameterized roles, async, role exclusion and aliasing, and maybe even the type system itself will likely to omitted in the first pass. This is for two reasons. First, we want something small enough that it's attractive to P5P with less room for arguments. Second, if we juggle too many moving parts and we discover a terrible problem in our foundation, we might paint ourselves in a corner. So let's not do that.
+The small aspect is important. Things like parameterized roles, async, role
+exclusion and aliasing, and maybe even the type system itself will likely to
+omitted in the first pass. This is for two reasons. First, we want something
+small enough that it's attractive to P5P with less room for arguments. Second,
+if we juggle too many moving parts and we discover a terrible problem in our
+foundation, we might paint ourselves in a corner. So let's not do that.
 
-It's worth noting that the expressiveness of Cor is almost on par with that of Raku and is far, far clearer than most other languages. If done properly, Cor provides an OO model people would actually want to program in. And it may even provide us a road to a future Perl. Imagine this:
+It's worth noting that the expressiveness of Cor is almost on par with that of
+Raku and is far, far clearer than most other languages. If done properly, Cor
+provides an OO model people would actually want to program in. And it may even
+provide us a road to a future Perl. Imagine this:
 
 ```perl
 module String::Utils {
