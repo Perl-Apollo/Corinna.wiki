@@ -111,7 +111,10 @@ my $box = Box->new(length => 7);
 say $box->volume;   # 343
 ```
 
-In the above, we implicitly inherit from `UNIVERSAL::Cor` and the `CONSTRUCT` method _implicitly_ calls `$self->next::method(%arg_for)` as the first line. However, the parent method sees that it hasn't been called directly, so it trusts the child to Do The Right Thing (parents can be so naïve).
+In the above, we implicitly inherit from `UNIVERSAL::Cor` and the `CONSTRUCT`
+method _implicitly_ calls `$self->next::method(%arg_for)` as the first line.
+However, the parent method sees that it hasn't been called directly, so it
+trusts the child to Do The Right Thing (parents can be so naïve).
 
 Alternatively, and probably safer, you could do this:
 
@@ -120,7 +123,7 @@ Alternatively, and probably safer, you could do this:
         if ( exists $arg_for{length} ) {
              $arg_for{width} = $arg_for{height} = $arg_for{depth} = delete $arg_for{length};
         }
-        $self->NEW(%arg_for);
+        return %arg_for;
     }
 ```
 

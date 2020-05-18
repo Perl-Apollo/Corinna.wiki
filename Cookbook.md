@@ -302,12 +302,11 @@ class Person {
     has ($first_name, $last_name) :reader :isa(Str) :new(optional);
     has $country_of_residence     :reader :isa(Str) :new(optional) = 'usa';
 
-    # XXX Yup. This seems fragile. Need to rethink this.
     shared method CONSTRUCT (@args) {
-        if ( 1 == @args ) {
-            @args = (ssn => $args[0]);
-        }
-        return $class->NEW(@args);
+        my %args = 1 == @args 
+            ? (ssn => $args[0])
+            : @args;
+        return %args;
     }
 
     # at this point the arguments are guaranteed to be a hash
