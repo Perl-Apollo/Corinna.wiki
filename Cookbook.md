@@ -491,4 +491,34 @@ Note that the above is terrible.
 * It's easy to _deliberately_ forget argument counting (“nah, this will never break”)
 * The return type of the method now can change based on the number of arguments
 
-The point of software is to help humans, not computers. Every time you force the human to do something that the computer can do, you waste more time of the human and you introduce more bugs. This stems from ridiculous legacy cruft going back decades.
+The point of software is to help humans, not computers. Every time you force
+the human to do something that the computer can do, you waste more time of the
+human and you introduce more bugs. This stems from ridiculous legacy cruft
+going back decades.
+
+Note that a cleaner, more powerful, and more efficient solution would be
+possible if Cor were allowed to support multiply dispatched methods, but for
+simplicity, we dispatch on the number of arguments, not the kinds of
+arguments:
+
+    has $foo :reader :isa(Int);
+
+    multi method foo($new_value) {
+        # any extra behavior you want
+        $foo = $new_value
+        return $self;
+    }
+
+If that was done internally, we could even simplify that to:
+
+    has $foo :reader :writer(foo) :isa(Int);
+
+Instead of being an error, or having Cor writing extra (slower) code to count
+the number of arguments, we would simply reuse existing multiple dispatch code
+to handle this.
+
+Damian actually created a proof-of-concept multi-dispatch system based on the
+number of arguments in 20 minutes. It's not hard to do and, unlike
+multi-dispatch systems based on types, you generally don't wind up with
+ambiguous cases where the compiler can't figure out what to do. It also makes
+C3 method lookup safer.
