@@ -1,3 +1,5 @@
+[Click here to leave feedback](https://github.com/Ovid/Cor/issues/15)
+
 As with all of Cor, this is a work in progress and not set in stone.
 
 # Method declaration
