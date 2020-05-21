@@ -295,7 +295,7 @@ And pure functional Mergesort becomes vastly more comprehensible:
 And if you feel the need to build overloaded pseudo-constructors for classes:
 
 ```perl
-package Iterator {
+class Iterator {
     has $from = 0;
     has $to   = MAX_INT;
     has $step = 1;
