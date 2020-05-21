@@ -22,6 +22,7 @@ Read [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html) to g
 * [Attributes](https://github.com/Ovid/Cor/wiki/Slot-Attributes)
 * [Constructors](https://github.com/Ovid/Cor/wiki/Constructors)
 * [Destructors](https://github.com/Ovid/Cor/wiki/Destructors)
+* [Methods](https://github.com/Ovid/Cor/wiki/Methods)
 * [UNIVERSAL::Cor base class](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor)
 * [Class Data and Methods](https://github.com/Ovid/Cor/wiki/Class-Data-and-Methods)
 * [Roles (WIP)](https://github.com/Ovid/Cor/wiki/Roles)
