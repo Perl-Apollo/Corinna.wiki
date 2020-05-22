@@ -17,10 +17,11 @@ for consumption of non-Cor roles.
 The structure of a method will be (faking a grammar):
 
 ```
-METHOD    ::= MODIFIERS 'method' '(' SIGNATURE ')' '{' (perl code) '}'
-SIGNATURE ::= (current signature structure + extra work from Dave Mitchell)
-MODIFIERS ::= MODIFIER { MODIFIER }
-MODIFIER  ::= 'has' | 'private' | 'overrides' | 'multi' | 'abstract' | 'shared'
+METHOD     ::= MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
+SIGNATURE  ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
+METHODNAME ::= [a-zA-Z_]\w*
+MODIFIERS  ::= MODIFIER { MODIFIER }
+MODIFIER   ::= 'has' | 'private' | 'overrides' | 'multi' | 'abstract' | 'shared'
 ```
 
 This means that more than one modifier might be present:
