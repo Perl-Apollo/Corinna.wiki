@@ -2,7 +2,7 @@
 
 # History
 
-Roles, originally called "traits", worked their way into Perl via Smalltalk. In particular, the paper [Traits: Composable Units of Behavior](http://scg.unibe.ch/archive/papers/Scha02bTraits.pdf) was widely circulate and cited. It's very easy to read and explains the problem very clearly. Unfortunately, it made some silent assumptions about the audience that were not clearly explained (this is from my direct correspondence with the authors).
+Roles, originally called "traits", worked their way into Perl via Smalltalk. In particular, the paper [Traits: Composable Units of Behavior](http://scg.unibe.ch/archive/papers/Scha02bTraits.pdf) was widely circulate and cited. It's very easy to read and explains the problem very clearly, though it made some silent assumptions about the tooling that were not clearly explained (this is from my direct correspondence with the authors).
 
 So I _strongly_ recommend a follow-up paper of theirs, [Traits: The Formal Model](http://scg.unibe.ch/archive/papers/Scha02cTraitsModel.pdf). I'll refer the specifics of roles to this paper (and the "Composable" paper) and just list a summary here.
 
