@@ -1,0 +1,24 @@
+# Contributors
+
+The following people have contributed ideas or suggestions to the Cor project.
+Their names are listed in alphabetical order.
+
+* Chris Prather (perigrin)
+* Damian Conway (dconway)
+* Graham Knop (haarg)
+* Grinnz
+* Jonathan Worthington (jnthn)
+* Matt Trout (mst)
+* Paul Evans (LeoNerd)
+* Sawyer X
+* Stevan Little
+
+Please let me (Ovid) know if:
+
+* You would like your name removed from this list
+* You would like your name added to this list
+* You would like to change how your name is displayed
+
+The easiest way is to send email to `ovid at cpan dot org`.
+
+I know I've missed some folks, so my apologies for that.
