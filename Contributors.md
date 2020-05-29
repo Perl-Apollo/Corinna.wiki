@@ -10,7 +10,7 @@ Their names are listed in alphabetical order.
 * Grinnz
 * Joel Berger (jberger)
 * Jonathan Worthington (jnthn)
-* Matt Trout (mst)
+* Matt S Trout (mst)
 * Paul Evans (LeoNerd)
 * Sawyer X
 * Stevan Little
