@@ -4,9 +4,11 @@ The following people have contributed ideas or suggestions to the Cor project.
 Their names are listed in alphabetical order.
 
 * Chris Prather (perigrin)
+* Dagfinn Ilmari Mannsåker (ilmari)
 * Damian Conway (dconway)
 * Graham Knop (haarg)
 * Grinnz
+* Joel Berger (jberger)
 * Jonathan Worthington (jnthn)
 * Matt Trout (mst)
 * Paul Evans (LeoNerd)
