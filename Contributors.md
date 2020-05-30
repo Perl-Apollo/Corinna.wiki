@@ -3,11 +3,12 @@
 The following people have contributed ideas or suggestions to the Cor project.
 Their names are listed in alphabetical order.
 
+* Al Newkirk (a1nk)
 * Chris Prather (perigrin)
 * Dagfinn Ilmari Mannsåker (ilmari)
 * Damian Conway (dconway)
 * Graham Knop (haarg)
-* Grinnz
+* Dan Book (Grinnz)
 * Joel Berger (jberger)
 * Jonathan Worthington (jnthn)
 * Matt S Trout (mst)
