@@ -3,7 +3,7 @@
 The following people have contributed ideas or suggestions to the Cor project.
 Their names are listed in alphabetical order.
 
-* Al Newkirk (a1nk)
+* Al Newkirk (alnk)
 * Chris Prather (perigrin)
 * Dagfinn Ilmari Mannsåker (ilmari)
 * Damian Conway (dconway)
