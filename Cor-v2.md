@@ -57,7 +57,7 @@ Tommy
 
 In the case above, The `Dog` in the variable declaration is a no-op. By having a similar syntax to that, do we risk confusing developers? 
 
-# Signatures
+# Typed Signatures
 
 Some Cor examples show types in signatures:
 
@@ -70,7 +70,7 @@ method foo(Str $bar) {
 That definitely won't happen because that will step on the work Dave Mitchell
 is doing for signatures. Plus, it raises the questions about whether or not
 signatures should be first class and represented in the MOP. We don't have time
-for that right now.
+for that right now. David Mitchell is working on an implementation.
 
 # Private methods
 
