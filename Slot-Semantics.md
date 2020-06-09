@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/16).
+
 # Slot Semantics
 
 After a bit of discussion on #cor, it turns out that having slot declarations
