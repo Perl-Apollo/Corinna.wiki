@@ -39,7 +39,7 @@ c.incSecond
 print(c.showBoth)
 ```
 
-The output is `counter1 = 2; counter2 = 11, as you would expect.  Each trait
+The output is `counter1 = 2; counter2 = 1`, as you would expect.  Each trait
 has its own hidden state.
 
 In Cor, we could do the same thing:
