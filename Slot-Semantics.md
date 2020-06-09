@@ -60,5 +60,9 @@ This means that for roles, we'd do the same thing. The slot _variable_ would
 be lexically scoped, but the slot _name_ would determine the name by which we
 read/write/construct the slot data.
 
+We would need, for children overriding parent slot methods, to determine the
+exact behavior and syntax. A simple `:has(+name)` might work, with similar
+semantics to Moose?
+
 A child could _override_ the parent slot names, but role slot names would
 require the standard role exclusion and aliasing behaviors.
