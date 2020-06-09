@@ -1,7 +1,8 @@
 # Slot Semantics
 
 After a bit of discussion on #cor, it turns out that having slot declarations
-being lexical is causing some issues.
+being lexical and using the slot identifier name as the public name is causing
+some issues.
 
 Slots are private (which works in isolation), but NEW constructor needs to be
 able to "see" the slots in all of the lexical scopes if they have :new or
