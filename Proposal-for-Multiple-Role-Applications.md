@@ -135,7 +135,7 @@ role CounterRole {
 }
 
 class TwoCounters does CounterRole [inc => inc1, counter => value1 ],
-                  does CounterRole [inc => inc2, counter => value2 ]
+                       CounterRole [inc => inc2, counter => value2 ]
 {
     method inc_first  () { $self->inc1 }
     method inc_second () { $self->inc2 }
