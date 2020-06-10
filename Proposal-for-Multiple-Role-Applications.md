@@ -31,9 +31,9 @@ less time writing structural code which solves our programming language's
 problems.
 
 _If_ your programming language is well-designed, you can often skip many design patterns.
-For example, in Perl, we rarely use an iterator class. Our language is structured
-in such a way that [the reasons cited for the iterator pattern](https://www.geeksforgeeks.org/iterator-pattern/)
-tend not to apply to us.
+For example, in Perl, we rarely use linked lists. Our language is structured
+in such a way that efficient insertion and deletion of list elements is provided
+via `splice`.
 
 However, we still have structural issues. For example:
 
