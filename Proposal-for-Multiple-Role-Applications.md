@@ -48,7 +48,7 @@ sub is_control_break {
 ```
 
 The code above tries to provide both a reader and a writer for the `control_break()`
-slot, is probably buggy (can't set it to a false value), and there are at least 70 or
+slot, has a common bug associated with this type of structural code (can't set it to a false value), and there are at least 70 or
 80 modules on the CPAN which have tried to write structural code to solve the general
 case of the above code. Cor, of course, is trying to make that problem go away.
 
