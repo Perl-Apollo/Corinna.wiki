@@ -21,7 +21,7 @@ here.
 we usually love to write.
 
 "Structural code" is code you write to work around technical limitations of
-your programming language. In fact, [there's a well-known book called "Design Patterns"](https://books.google.fr/books/about/Design_Patterns.html?id=6oHuKQe3TjQC&printsec=frontcover&source=kp_read_button&redir_esc=y#v=onepage&q&f=false) which is all about how to write that Structural
+your programming language. In fact, [there's a well-known book called "Design Patterns"](https://books.google.fr/books/about/Design_Patterns.html?id=6oHuKQe3TjQC&printsec=frontcover&source=kp_read_button&redir_esc=y#v=onepage&q&f=false) which is all about when and how to write that structural
 code correctly.
 
 In Cor, we make the following assumption:
