@@ -61,7 +61,7 @@ being used. Again, structural code, but very useful.
 
 However, sometimes when talking about roles, people say "I'd just use delegation for that."
 If there's an existing _class_ which provides needed behavior, that's fine. Delegation is often
-a great choice. It can be an awkward choice if the delegate needs to to exchange a lot of information
+a great choice. It can be an awkward choice if the delegate needs to exchange a lot of information
 with the consuming class (potentially tight coupling). But if I can simply compose a role into my current class and get the desired behavior, what do I delegate to? Nothing. But I'm sometimes told I should create a brand-new class for no other reason than to have a delegation target. See also: "structural code."
 
 Delegate when you already have a reasonable delegation target, but don't just say "delegate"
