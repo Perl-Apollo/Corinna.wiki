@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/17).
+
 # Proposal: Multiple Role Application
 
 ## Background
