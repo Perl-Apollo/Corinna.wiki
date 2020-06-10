@@ -129,24 +129,25 @@ has its own hidden state.
 In Cor, we could do the same thing:
 
 ```perl
-role counterRole {
+role CounterRole {
     has $counter :reader :isa(NonNegativeInt) = 0;
     method inc () { $counter += 1 }
 }
 
-class twoCounters does CounterRole [inc => inc1, counter => value1 ],
+class TwoCounters does CounterRole [inc => inc1, counter => value1 ],
                   does CounterRole [inc => inc2, counter => value2 ]
 {
-    method incFirst  () { $self->inc1 }
-    method incSecond () { $self->inc2 }
-    method to_string () { sprintf "counter1 = %i; counter2 = %i", $self->value1, $self->value2 }
+    method inc_first  () { $self->inc1 }
+    method inc_second () { $self->inc2 }
+    method to_string  () {
+        sprintf "counter1 = %i; counter2 = %i", $self->value1, $self->value2;
+    }
 }
 
-// try it out
-my $c = twoCounters->new;
-$c->incFirst;
-$c->incFirst;
-$c->incSecond;
+my $c = TwoCounters->new;
+$c->inc_first;
+$c->inc_first;
+$c->inc_second;
 print $c;
 ```
 
