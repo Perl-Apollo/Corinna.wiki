@@ -6,7 +6,7 @@
 
 One of the many benefits of roles is that they can provide shared behavior
 across classes which isn't necessarily exclusive to that class. For example,
-[Rold::REST::Client](https://metacpan.org/pod/Role::REST::Client) turns your,
+[Role::REST::Client](https://metacpan.org/pod/Role::REST::Client) turns your,
 provides REST (REpresentational State Transfer) capabilities to your classes,
 even if those classes aren't related by inheritance. These types of behaviors
 are often referred to as _cross-cutting concerns_.
