@@ -460,18 +460,14 @@ class Box {
 
 ## Attributes: Custom Writers
 
-The following is most definitely a WIP until we find better solutions.
-The first one I'm showing is the "least bad".
-
-Without going into detail, Moose offers many solutions to handling custom
-behavior when setting an attribute. Triggers and coercions both come to mind.
-Rather than show all the ways that Moose can do it, we'll show you the
-recommended way for Cor to do it.
-
-Here we show a separate `set_` method.
+By default, the `:writer` attribute creates a `set_$name` attribute. However,
+if you need custom behavior, you provide this method yourself.  Moose, for
+example, offers many solutions to handling custom behavior for things like
+triggers and coercions. At least fo r v1, Cor will handle this the way most OO
+languages handle it: write a method.
 
 ```perl
-has $foo :reader :writer(set_foo) :isa(Int);
+has $foo :reader :isa(Int);
 
 method set_foo($new_foo) {
     # any extra behavior you want
@@ -539,3 +535,5 @@ number of arguments in 20 minutes. It's not hard to do and, unlike
 multi-dispatch systems based on types, you generally don't wind up with
 ambiguous cases where the compiler can't figure out what to do. It also makes
 C3 method lookup safer.
+
+However, for the time being, we'll "punt" on this issue.
