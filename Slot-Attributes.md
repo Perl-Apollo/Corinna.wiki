@@ -39,7 +39,7 @@ Absent a `:new` or `:new(...)` attribute, the attribute must not be passed to th
 | `:writer`, `:writer($name)` | Creates a public method (`set_$name`) for modifying the data | This is frequently a code smell |
 | `:predicate`, `:predicate($name)` | Creates a `has_$name` boolean predicate | What's the difference between uninitialized and `undef`? |
 | `:handles(@list\|%kv_pairs)` | Delegates the methods to the object in this slot | Requires an object! |
-| `:name($identifier)` | Public name of slot | The name default to the slot variable name. This allows you to create a new name |
+| `:name($identifier)` | Public name of slot | You cannot use `:name` on a multi-slot declaration |
 
 The writer creates a method called `set_$name` to avoid overloading the
 meaning of the method name, and will return the invocant. Setting

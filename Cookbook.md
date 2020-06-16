@@ -14,7 +14,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Point Object and Subclassing](#point-object-and-subclassing)
 * [Binary Tree](#binary-tree)
 * [Bank Account](#bank-account)
-* [CONSTRUCT and ADJUST (BUILDARGS and BUILD)](#construct-and-adjust-buildargs-and-build)
+* [CONSTRUCT, ADJUST, and DESTRUCT (BUILDARGS and BUILD)](#construct-adjust-and-destruct-buildargs-and-build)
 * [Inheriting from non-Cor classes](#inheriting-from-non-cor-classes)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
@@ -233,8 +233,8 @@ Note that the `BankAccount` class could be done like this:
 ```perl
 class BankAccount {
     has $balance :reader :isa(ZeroOrPositiveInt) :new(optional) = 0;
-    method deposit($amount)  { $balance += $amount }
-    method withdraw($amount) { $balance -= $amount }
+    method deposit  ($amount) { $balance += $amount }
+    method withdraw ($amount) { $balance -= $amount }
 }
 ```
 
@@ -242,9 +242,62 @@ In this case, we allow the type constraint to catch our error for us. However,
 the error message would not be friendly. This could possibly be addressed, but
 not for the first version.
 
-# CONSTRUCT and ADJUST (BUILDARGS and BUILD)
+# CONSTRUCT,  ADJUST, and DESTRUCT (BUILDARGS and BUILD)
 
-This is still a work in progress.
+You would like to be able to modify how an object is constructed and later,
+perhaps check some constraints. Use the `CONSTRUCT` and `ADJUST` phases for
+that. Here's an example which allows you to change constructor behavior and 
+count how many instances you haveh:
+
+```perl
+class Box {
+    shared $num_boxes :reader = 0; # shared means class data
+    has ( $height, $width, $depth ) :new :reader :isa(PositiveNum);
+    has $volume :reader :builder;
+
+    # if you leave off 'private', this can be overridden in a subclass
+    private method _build_volume () {
+        return $height * $width * $depth;
+    }
+
+    # called before initialization. No instance variable has a value at this
+    # time.
+    CONSTRUCT (@args) {
+        if ( @args == 1 ) {
+            my $num = $args[0];
+            @args = map { $_ => $num } qw<height width depth>;
+        }
+        return @args;
+    }
+
+    # called after initialization. 
+    # yes, this example is silly
+    ADJUST (@args) { # same arguments as CONSTRUCT
+        if (exists $ENV{MAX_VOLUME} && $volume > $ENV{MAX_VOLUME}) {
+            croak("$volume is too big! Too big! This ain't gonna work!");
+        }
+        $num_boxes++;
+    }
+
+    DESTRUCT($destruct_object) {
+        $num_tries--;
+    }
+}
+```
+
+With the above, you can create a box and a cube (a box with all sides equal):
+
+```perl
+say Box->num_boxes;   # 0
+my $box  = Box->new( height => 7, width => 3, depth => 42.2 );
+my $cube = Box->new(3); 
+say Box->num_boxes;   # 2
+say $box->num_boxes;  # 2
+say $cube->num_boxes; # 2
+undef $cube;
+say Box->num_boxes;   # 1
+say $box->num_boxes;  # 1
+```
 
 ## Moose
 

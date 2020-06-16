@@ -42,11 +42,12 @@ Note that `Parent` is not printed because the parent destructor is not called. T
 
 Moose has sane object destruction via [DEMOLISH](https://metacpan.org/pod/Moose::Manual::Construction#OBJECT-DESTRUCTION), but Cor ain't Moose. Moose has `BUILD` and `DEMOLISH` for construction/destruction, so Cor should have `CONSTRUCT` and `DESTRUCT` for its object construction/destruction.
 
-Most of the time you won't need a `DESTRUCT` method.
+Most of the time you won't need to add behavior to the `DESTRUCT` phase, but
+if you do:
 
 ```perl
-method DESTRUCT ($is_global_destruction) {
-    if ($is_global_destruction) {
+DESTRUCT ($destruction) {
+    if ($destruction->is_global) {
         ...
     }
     else {
@@ -55,4 +56,23 @@ method DESTRUCT ($is_global_destruction) {
 }
 ```
 
-The only difference I envision between this and Moose behavior is that we might want to pass a `Cor::Destruction` object to `DESTRUCT` so that we can extend this with more information than just the global destruction boolean.
+The `DESTRUCT` phase receives a `Cor::Destruction` object which currently has
+only  one method, `is_global`:
+
+```perl
+class Cor::Destruction {
+    has $is_global :reader :isa(Bool) :new;
+}
+```
+
+# Order of Data Destruction
+
+In core Perl, it's often hard to know exactly _when_ data gets destroyed in
+object destruction. For Cor, we suggest a deterministic order:
+
+1. Children destroyed before parents
+2. Instance data before class data
+3. Attributes destroyed in alphabetical order of slot identifier name (local respected)
+
+With the above, we can reason about exactly when and how object destruction
+occurs.

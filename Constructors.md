@@ -25,27 +25,19 @@ Slots are defined via `has $varname;`. This does _nothing_ outside of declaring 
 | `:new` | Must be passed to the constructor |
 | `:new(optional)` | May be passed to the constructor |
 
-Not passing any of these to the constructor means the value may not be passed to the constructor, but the `CONSTRUCT` method can compensate for that.
+Not passing any of these to the constructor means the value may not be passed to the constructor, but the `CONSTRUCT` phase can compensate for that.
 
 # Constructor Behavior
 
 Nothing is set in stone.
 
-1. All Cor constructors take a list of named arguments.
-2. A single argument hashref, as allowed in Moose, is _not_ allowed unless internally, Cor deliberately coerces that to a list.
+1. All Cor constructors take a an even-sized list of named arguments.
+2. A single argument hashref, as allowed in Moose, is _not_ allowed unless a `CONSTRUCT` phase intercepts it and rewrites it to an even-sized list.
 3. The constructor is named `new`.
 4. Slots (instance variables) are assigned values from constructor arguments according to their corresponding `:new(...)` attributes. This is done internally via the `NEW` method.
-5. Unknown attributes passed to the constructor are fatal unless a `CONSTRUCT` method is supplied
-6. _Before_ the constructor is called, we call an implicit `CONSTRUCT` method from the `UNIVERSAL::Cor` class. This disables explicit calling of the `NEW` method.
-7. _After_ the constructor is called, we call an implicit `ADJUST` method from the `UNIVERSAL::Cor` class
-8. Every `CONSTRUCT` and `ADJUST` method has an implicit `$self->next::method(%args)` as the first line (and yes, Damian, it's C3) :)
-9. The `:new(...)` attributes are are ignored if a `CONSTRUCT` method is called, unless `$class->NEW(%args)` is explicitly called.
-
-Regarding point 2 above, if we allow the hashref syntax, we coerce to a list to avoid having the poor object implementer writing unholy incantations such as this one that I commonly invoke, knowing full well that it's wrong:
-
-```perl
-my %args = 1 == @_ ? $_[0]->%* : @_;
-```
+5. Unknown attributes passed to the constructor are fatal unless a `CONSTRUCT` phase is supplied
+6. _Before_ the constructor is called, we invoke an implicit `CONSTRUCT` phase from the `UNIVERSAL::Cor` class. The `CONSTRUCT` block is required to return an even-sized list of key/value pairs. This is at at the class level, so `$class` is availalbe, but not `$self`.
+7. _After_ the constructor is called, we invoke an implicit `ADJUST` phase from the `UNIVERSAL::Cor` class. This is at the instance level, so both `$class` and `$self` are available.
 
 # Explanation
 
@@ -62,89 +54,27 @@ my $box = Box->new(height => 7, width => 7, depth => 7);
 say $box->volume;   # 343
 ```
 
-Internally, Cor says "we don't have a `ADJUST` method, so we call the `&UNIVERSAL::Cor::CONSTRUCT` method which might look like this pseudo-code(it will be magic):
+But maybe we want to call `Box->new(7)` to get a cube. We do this by
+overriding the `CONSTRUCT` phase.
 
 ```
-# note: there are probably seriously missing corner cases here
-# and I'm sure this is wrong. Please throw stones.
-
-method CONSTRUCT (%args) {
-    if ( called directly and not from a child's CONSTRUCT method ) {
-        $self->NEW(%args);
+CONSTRUCT (@args) {
+    if ( @args == 1 ) {
+        my $num = $args[0];
+        @args = map { $_ => $num } qw<height width depth>;
     }
-}
-
-method NEW (%args) {
-    foreach my $key (%args) {
-        # validated against :new
-        # throw exception if slot for $key doesn't have :new or :new(optional)
-        # assign $args{$key} to a slot. Any slot assignment checks :isa
-    }
-    foreach $attr (:new required attributes) {
-        # throw exception if missing
-    }
+    return @args;
 }
 ```
 
-I'll call the `NEW` method which will set the attribute values according to the `:new(...)` attributes."
+Note: If the `CONSTRUCT` phase sets an instance variable, the `NEW` phase
+_will not_ set that variable.
 
-But that box is a cube, so maybe we want shorthand for `Box->new(length => 7)`? We would do this:
-
-```perl
-class Box {
-    has ($width, $height, $depth) :new :reader :isa(Num);
-    has $volume :reader = $width * $height * $depth;
-
-    method CONSTRUCT (%arg_for) {
-        if ( exists $arg_for{length} ) {
-            # no call to ->NEW, but we still check the types via `:isa(Num)`
-            # because slot assignment will always check the type if it exists
-            $width = $height = $depth = $arg_for{length};
-        }
-        else {
-            $self->NEW(%arg_for);
-        }
-    }
-}
-
-my $box = Box->new(length => 7);
-say $box->volume;   # 343
-```
-
-In the above, we implicitly inherit from `UNIVERSAL::Cor` and the `CONSTRUCT`
-method _implicitly_ calls `$self->next::method(%arg_for)` as the first line.
-However, the parent method sees that it hasn't been called directly, so it
-trusts the child to Do The Right Thing (parents can be so naïve).
-
-Alternatively, and probably safer, you could do this:
-
-```perl
-    method CONSTRUCT (%arg_for) {
-        if ( exists $arg_for{length} ) {
-             $arg_for{width} = $arg_for{height} = $arg_for{depth} = delete $arg_for{length};
-        }
-        return %arg_for;
-    }
-```
-
-This approach does have a limitation that `Box->new(7)` isn't possible. Instead, create a subroutine that calls the constructor for you:
+If you don't like messing around with `CONSTRUCT`, just create an alternate
+constructor:
 
 ```
-sub new_cube ($class, $length) {
+shared method new_cube ($class, $length) {
     $class->new(length => $length);
 }
 ```
-
-Yes, it's a touch clumsy, but it works.
-
-Also, note that in the above, `CONSTRUCT` has a `$self` and not a `$class` variable. This is because Cor has no way of directly declaring _class_ methods. The modifier `shared` may be appropriate here, since this method is shared across classes.
-
-```
-shared method new_cube ($length) {
-    $class->new(length => $length);
-}
-```
-
-The above has the advantage of allowing the MOP to understand that this is a method and not a subroutine.
-
-Suggestions welcome.

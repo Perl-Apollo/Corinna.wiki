@@ -39,10 +39,12 @@ abstract class UNIVERSAL::Cor v0.01 {
     method meta ()         { ... }    # MOP
     method dump ()         { ... }    # read-only to show internals (for debugging)
 
-    method CONSTRUCT       { ... }    # similar to Moose's BUILDARGS
-    method NEW             { ... }    # object construction
-    method ADJUST          { ... }    # similar to Moose's BUILD
-    method DESTRUCT        { ... }    # similar to Moose's DEMOLISH
+    # these are "phases" and not really methods. They're like `BEGIN`, `CHECK`
+    # and friends, but for classes
+    CONSTRUCT       { ... }    # similar to Moose's BUILDARGS
+    NEW             { ... }    # object construction
+    ADJUST          { ... }    # similar to Moose's BUILD
+    DESTRUCT        { ... }    # similar to Moose's DEMOLISH
 }
 ```
 
@@ -88,7 +90,7 @@ Provides a string dump of data slots, perhaps similar to [Data::Printer](https:/
 Poorly named. Suggestions needed.
 
 
-For `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` methods, see [Constructors](https://github.com/Ovid/Cor/wiki/Constructors) and [Destructors](https://github.com/Ovid/Cor/wiki/Destructors).
+For `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` phases, see [Constructors](https://github.com/Ovid/Cor/wiki/Constructors) and [Destructors](https://github.com/Ovid/Cor/wiki/Destructors).
 
 # No Backwards Compatibility
 
@@ -149,7 +151,7 @@ Or we take all of those methods out and shove them safely into our meta object, 
 
 ## Destructors
 
-But let's look at destructors. Let's assume your Cor code has a `DESTRUCT` method. The non-Cor code might or might not have a `DESTROY` method. You don't know if it does and the whole _point_ of OO is encapsulation (or isolation) and having to know internal details of an object is not a good thing. Further, even if the parent class does or does not have a destructor, there's no guarantee that this won't change in the future because its existence is generally not part of the class contract.
+But let's look at destructors. Let's assume your Cor code has a `DESTRUCT` phase. The non-Cor code might or might not have a `DESTROY` method. You don't know if it does and the whole _point_ of OO is encapsulation (or isolation) and having to know internal details of an object is not a good thing. Further, even if the parent class does or does not have a destructor, there's no guarantee that this won't change in the future because its existence is generally not part of the class contract.
 
 So let's look at this:
 
