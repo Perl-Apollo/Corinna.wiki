@@ -18,6 +18,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Inheriting from non-Cor classes](#inheriting-from-non-cor-classes)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
+* [Attributes: Renaming](#attributes-renaming)
 * [Attributes: Custom Writers](#attributes-custom-writers)
 
 # Point Object and Subclassing
@@ -397,6 +398,22 @@ class Person {
     }
 }
 ```
+
+# Attributes: Renaming
+
+Use the `:name` attribute:
+
+```perl
+has $num_tries :name(count) :reader :writer :new :isa(Int);
+```
+
+By default, Cor uses the slot variable identifer (the part without the
+punctuation) as the base name for readers, writers, and constructor arguments.
+However, you may need to change those names. For example, if a child class
+_also_ has a `$num_tries` slot, the reader and writer would override the
+parent's reader and writer,x even if this was not intended. Further, it would
+no longer be clear what to do with the `num_tries => ...` constructor
+argument. So the `:name` attribute fixes this.
 
 # Attributes: Read-only
 

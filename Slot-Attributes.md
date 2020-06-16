@@ -36,11 +36,16 @@ Absent a `:new` or `:new(...)` attribute, the attribute must not be passed to th
 | Attribute | Meaning | Notes |
 |---|---|---|
 | `:reader`, `:reader($name)` | Creates a read-only public method for the data | N/A |
-| `:writer`, `:writer($name)` | Creates a public method for modifying the data | This is frequently a code smell |
+| `:writer`, `:writer($name)` | Creates a public method (`set_$name`) for modifying the data | This is frequently a code smell |
 | `:predicate`, `:predicate($name)` | Creates a `has_$name` boolean predicate | What's the difference between uninitialized and `undef`? |
 | `:handles(@list\|%kv_pairs)` | Delegates the methods to the object in this slot | Requires an object! |
+| `:name($identifier)` | Public name of slot | The name default to the slot variable name. This allows you to create a new name |
 
-Note that writer should probably create something like `set_$name` to avoid overloading the meaning of the method name, and would likely return the invocant. Setting `:reader($name)` and `:writer($name)` to the same `$name` would be an error. This is in part because Cor would need to special case that and have to write more complicated internal code.
+The writer creates a method called `set_$name` to avoid overloading the
+meaning of the method name, and will return the invocant. Setting
+`:reader($name)` and `:writer($name)` to the same `$name` would be an error.
+This is in part because Cor would need to special case that and have to write
+more complicated internal code.
 
 See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom-writers) for more explanation.
 
@@ -58,6 +63,8 @@ See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom
 # Valid Combinations
 
 The above seems to simplify this work quite a bit. Assuming `:writer` to be a code smell, the following are "valid" combinations that are likely to be seen.
+
+Note that all of these allow the `:name(identifier) attribute.
 
 | Declaration | Constructor | Attribute |
 |---|---|---|
