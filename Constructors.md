@@ -4,17 +4,19 @@
 
 Thanks to Damian Conway for pointing out some problems with the first constructor approach.
 
-* `BUILDARGS` and `BUILD` have been renamed to `CONSTRUCT` and `ADJUST`, respectively, because their semantics don't entirely match either Moo/se or Raku.
-* Removed references to method overloading
-* Removed references to positional constructor arguments
+Note that Moo/se `BUILDARGS` and `BUILD` have been renamed to `CONSTRUCT` and
+`ADJUST`, respectively, because their semantics don't entirely match either
+Moo/se or Raku.
+
+Also, to better understand this document, you should read [Class
+Phases](https://github.com/Ovid/Cor/wik/Class-Phases).
 
 # The Constructor
 
-This is a first pass at declaring how constructors work, taking into consideration the [deconstructing constructors](https://github.com/Ovid/Cor/wiki/Deconstructing-Constructors) page listing current limitations with the attributes. Specifically:
+This is a first pass at declaring how constructors work, taking into consideration known limitations with the attributes. Specifically:
 
-1. You cannot declare constructor arguments unless they have a corresponding slot.
-2. Constructor attributes ~are~ were not composable.
-3. We don't have first-class constructors in Perl.
+* You cannot declare constructor arguments unless they have a corresponding slot.
+* We don't have first-class constructors in Perl.
 
 # Constructor attributes
 
@@ -35,9 +37,10 @@ Nothing is set in stone.
 2. A single argument hashref, as allowed in Moose, is _not_ allowed unless a `CONSTRUCT` phase intercepts it and rewrites it to an even-sized list.
 3. The constructor is named `new`.
 4. Slots (instance variables) are assigned values from constructor arguments according to their corresponding `:new(...)` attributes. This is done internally via the `NEW` method.
-5. Unknown attributes passed to the constructor are fatal unless a `CONSTRUCT` phase is supplied
-6. _Before_ the constructor is called, we invoke an implicit `CONSTRUCT` phase from the `UNIVERSAL::Cor` class. The `CONSTRUCT` block is required to return an even-sized list of key/value pairs. This is at at the class level, so `$class` is availalbe, but not `$self`.
-7. _After_ the constructor is called, we invoke an implicit `ADJUST` phase from the `UNIVERSAL::Cor` class. This is at the instance level, so both `$class` and `$self` are available.
+5. Unknown attributes passed to the constructor are fatal unless a `CONSTRUCT` phase is supplied to handle (and remove) those arguments
+6. _Before_ the constructor is called, we invoke an implicit `CONSTRUCT` phase from the `UNIVERSAL::Cor` class. The `CONSTRUCT` block is required to return an even-sized list of key/value pairs.
+7. _After_ the constructor is called, we invoke an implicit `ADJUST` phase from the `UNIVERSAL::Cor` class
+8. Constructor arguments are named after the slot identifier, unless a `:name($new_name)` attribute is supplied.
 
 # Explanation
 
@@ -66,9 +69,6 @@ CONSTRUCT (@args) {
     return @args;
 }
 ```
-
-Note: If the `CONSTRUCT` phase sets an instance variable, the `NEW` phase
-_will not_ set that variable.
 
 If you don't like messing around with `CONSTRUCT`, just create an alternate
 constructor:
