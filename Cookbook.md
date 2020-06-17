@@ -280,7 +280,7 @@ class Box {
     }
 
     DESTRUCT($destruct_object) {
-        $num_tries--;
+        $num_boxes--;
     }
 }
 ```
