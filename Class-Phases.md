@@ -1,3 +1,5 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/18)
+
 # Phases
 
 Just as Perl code has `BEGIN`, `CHECK`, `INIT`, and other "pseudo subs" that
