@@ -1,5 +1,8 @@
 [Click here to provide feedback](https://github.com/Ovid/Cor/issues/1).
 
+To better understand this document, you should read [Class
+Phases](https://github.com/Ovid/Cor/wik/Class-Phases).
+
 # Version 2
 
 Thanks to Damian Conway for pointing out some problems with the first constructor approach.
@@ -7,9 +10,6 @@ Thanks to Damian Conway for pointing out some problems with the first constructo
 Note that Moo/se `BUILDARGS` and `BUILD` have been renamed to `CONSTRUCT` and
 `ADJUST`, respectively, because their semantics don't entirely match either
 Moo/se or Raku.
-
-Also, to better understand this document, you should read [Class
-Phases](https://github.com/Ovid/Cor/wik/Class-Phases).
 
 # The Constructor
 

@@ -247,7 +247,7 @@ not for the first version.
 You would like to be able to modify how an object is constructed and later,
 perhaps check some constraints. Use the `CONSTRUCT` and `ADJUST` phases for
 that. Here's an example which allows you to change constructor behavior and 
-count how many instances you haveh:
+count how many instances you have:
 
 ```perl
 class Box {

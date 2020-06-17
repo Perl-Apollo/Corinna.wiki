@@ -1,8 +1,12 @@
 [Click here to provide feedback](https://github.com/Ovid/Cor/issues/7).
 
-(Hat tip to Damian for prompting me on this. I had been meaning to get around to it, but he was kind enough to provide me with the background. Heck, I could have just cut-n-pasted his email)
+To better understand this document, you should read [Class
+Phases](https://github.com/Ovid/Cor/wik/Class-Phases).
 
-Just as we have [constructors](https://github.com/Ovid/Cor/wiki/Constructors), we also need destructors. These are special methods called during object destruction to ensure that everything that needs to be cleaned up/finalized, is cleaned up/finalized.
+Just as we have [constructors](https://github.com/Ovid/Cor/wiki/Constructors),
+we also need destructors. These are special methods called during object
+destruction to ensure that everything that needs to be cleaned up/finalized,
+is cleaned up/finalized.
 
 Core Perl has an issue here:
 
@@ -38,9 +42,14 @@ Child
 Done
 ```
 
-Note that `Parent` is not printed because the parent destructor is not called. Thus, you need to call `$self->next::method` at the end of every `DESTROY`.
+Note that `Parent` is not printed because the parent destructor is not called.
+Thus, you need to call `$self->next::method` at the end of every `DESTROY`.
 
-Moose has sane object destruction via [DEMOLISH](https://metacpan.org/pod/Moose::Manual::Construction#OBJECT-DESTRUCTION), but Cor ain't Moose. Moose has `BUILD` and `DEMOLISH` for construction/destruction, so Cor should have `CONSTRUCT` and `DESTRUCT` for its object construction/destruction.
+Moose has sane object destruction via
+[DEMOLISH](https://metacpan.org/pod/Moose::Manual::Construction#OBJECT-DESTRUCTION),
+but Cor ain't Moose. Moose has `BUILD` and `DEMOLISH` for
+construction/destruction, so Cor has `CONSTRUCT` and `DESTRUCT` for
+its object construction/destruction.
 
 Most of the time you won't need to add behavior to the `DESTRUCT` phase, but
 if you do:
@@ -57,13 +66,23 @@ DESTRUCT ($destruction) {
 ```
 
 The `DESTRUCT` phase receives a `Cor::Destruction` object which currently has
-only  one method, `is_global`:
+two methods, `is_global` and `refcount`:
 
 ```perl
 class Cor::Destruction {
-    has $is_global :reader :isa(Bool) :new;
+    has $is_global :reader :new :isa(Bool);
+    has $refcount  :reader :new :isa(PositiveOrZeroInt);
 }
 ```
+
+The `Cor::Destruction` object is not created unless there is a target
+`DESTRUCT` phaser to pass it to. Thus, `Cor::Destruction` will never be passed
+to itself, avoiding an infinite loop.
+
+The `refcount` attribute is potentially useful if the refcount drops to zero
+and you want to do a cleanup. This is potentially safer than in global
+destruction because in the latter, the interpreter is going away and there are
+few guarantees as to what you can and cannot do.
 
 # Order of Data Destruction
 
@@ -72,7 +91,12 @@ object destruction. For Cor, we suggest a deterministic order:
 
 1. Children destroyed before parents
 2. Instance data before class data
-3. Attributes destroyed in alphabetical order of slot identifier name (local respected)
+3. Slots destroyed in _reverse_ order of declaration
 
 With the above, we can reason about exactly when and how object destruction
 occurs.
+
+Further, the order of destruction has been choses to ensure that dependencies
+get destroyed _after_ the things that depend on them. Thus, declare you
+database handle at the top of your attribute list and you'll always be
+guaranteed the handle is there.
