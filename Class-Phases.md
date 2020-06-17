@@ -108,23 +108,17 @@ DESTRUCT ($destruction) {
 ```
 
 The `DESTRUCT` phase receives a `Cor::Destruction` object which currently has
-two methods, `is_global` and `refcount`:
+one methods, `is_global`:
 
 ```perl
 class Cor::Destruction {
     has $is_global :reader :new :isa(Bool);
-    has $refcount  :reader :new :isa(PositiveOrZeroInt);
 }
 ```
 
 The `Cor::Destruction` object is not created unless there is a target
 `DESTRUCT` phaser to pass it to. Thus, `Cor::Destruction` will never be passed
 to itself, avoiding an infinite loop.
-
-The `refcount` attribute is potentially useful if the refcount drops to zero
-and you want to do a cleanup. This is potentially safer than in global
-destruction because in the latter, the interpreter is going away and there are
-few guarantees as to what you can and cannot do.
 
 # Example
 
