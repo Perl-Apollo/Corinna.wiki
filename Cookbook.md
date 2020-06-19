@@ -356,7 +356,7 @@ class Person {
     has ($first_name, $last_name) :reader :isa(Str) :new(optional);
     has $country_of_residence     :reader :isa(Str) :new(optional) = 'usa';
 
-    shared method CONSTRUCT (@args) {
+    ONSTRUCT (@args) {
         my %args = 1 == @args 
             ? (ssn => $args[0])
             : @args;
@@ -364,7 +364,7 @@ class Person {
     }
 
     # at this point the arguments are guaranteed to be a hash
-    method ADJUST (%args) {
+    ADJUST (%args) {
         if ( $country_of_residence eq 'usa' ) {
             die 'Cannot create a Person who lives in the USA without an ssn.'
                 unless $self->has_ssn;
