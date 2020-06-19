@@ -356,7 +356,7 @@ class Person {
     has ($first_name, $last_name) :reader :isa(Str) :new(optional);
     has $country_of_residence     :reader :isa(Str) :new(optional) = 'usa';
 
-    ONSTRUCT (@args) {
+    CONSTRUCT (@args) {
         my %args = 1 == @args 
             ? (ssn => $args[0])
             : @args;
