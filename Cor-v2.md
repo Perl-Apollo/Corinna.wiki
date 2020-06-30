@@ -99,15 +99,13 @@ probably don't need this for the first pass.
 # Asynchrony
 
 Everybody and their dog wants asynchronous code and they all want it
-simulataneously.  For the first pass, I recommend we consider syntax aking to
+simulataneously.  For the first pass, I recommend we consider syntax akin to
 what [Object::Pad’s
 async/await](https://metacpan.org/pod/Object::Pad#Future::AsyncAwait).
 
 ```perl
-class Example
-{
-   async method perform ($block)
-   {
+class Example {
+   async method perform ($block) {
       say "$self is performing code";
       await $block->();
       say "code finished";
