@@ -1,3 +1,7 @@
+[Click here to provide feedback](https://github.com/Ovid/Cor/issues/21).
+
+---
+
 Cor needs a type system.  However, this will probably be in v2 because it turns out to a) be hard and b) we need types for:
 
 * Cor
@@ -248,6 +252,6 @@ my $age :isa(MinimumAge);
 
 Do we want to have generics on Cor? At first glance, we can simply omit the types. I've looked at various examples and so long as the data we're passing to something is typed, omitting the type annotations seems enough. However, I'd love to see counter-examples.
 
-# Type Hierachy
+# Type Hierarchy
 
 And yeah, we need to think about a type hierarchy. I think the one in Moose is reasonable, but this is not my area of expertise.
