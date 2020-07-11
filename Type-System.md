@@ -247,3 +247,7 @@ my $age :isa(MinimumAge);
 # Generics
 
 Do we want to have generics on Cor? At first glance, we can simply omit the types. I've looked at various examples and so long as the data we're passing to something is typed, omitting the type annotations seems enough. However, I'd love to see counter-examples.
+
+# Type Hierachy
+
+And yeah, we need to think about a type hierarchy. I think the one in Moose is reasonable, but this is not my area of expertise.
