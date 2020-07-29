@@ -66,3 +66,64 @@ semantics to Moose?
 
 A child could _override_ the parent slot names, but role slot names would
 require the standard role exclusion and aliasing behaviors.
+
+# Lazy and Immediate
+
+By default, builders are lazy. This means they will not be executed until such
+time that the value for that slot is needed:
+
+```perl
+has $cache :builder;
+
+method _build_cache () {
+    return Hash::Ordered->new;
+}
+```
+
+For the above, what if we needed the cache instantiated at the same time the
+instance is instantiated? You can either supply an `:immediate` attribute,
+or (because the code is simple enough), you can inline the construction with
+`=`:
+
+```perl
+has $cache = Hash::Ordered->new;
+```
+
+# Slot Ordering
+
+Let's consider a simple `Box` class:
+
+```perl
+class Box {
+    has ( $height, $width, $depth ) :new :reader :isa(PositiveNum);
+    has $volume :reader :builder;
+
+    # if you leave off 'private', this can be overridden in a subclass
+    private method _build_volume () {
+        return $height * $width * $depth;
+    }
+}
+```
+
+In the above, `_build_volume` is guaranteed to have defined values for
+`$height`, `$width`, and `$depth`. However, in Cor, we assume that slot values
+will be calculated _in the order listed in the code_: So we could make the
+above code even simpler:
+
+```perl
+class Box {
+    has ( $height, $width, $depth ) :new :reader :isa(PositiveNum);
+    has $volume :reader = $height * $width * $depth;
+}
+```
+
+Because the `$height` and similar variables are guaranteed to be calculated
+first, `$volume` is guaranteed to have access to those values.
+
+Any object destruction will destroy all values in the reverse order. Thus, if
+you need your database handle destroyed near the end of the object destruction
+cycle, put it near the top of your list of slot declarations.
+
+(Note: I'm somewhat uncomfortable using slot definition ordering as
+meaningful, but making it deterministic in this manner is at least clearly
+understood).
