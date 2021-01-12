@@ -20,12 +20,7 @@ This is a first pass at declaring how constructors work, taking into considerati
 
 # Constructor attributes
 
-Slots are defined via `has $varname;`. This does _nothing_ outside of declaring the slot. Nothing at all. Instead, if we wish to specify arguments for the constructor, we use the `:new(...)` syntax. Here are the options:
-
-| Attribute | Meaning |
-|---|---|
-| `:new` | Must be passed to the constructor |
-| `:new(optional)` | May be passed to the constructor |
+Slots are defined via `has $varname;`. This does _nothing_ outside of declaring the slot. Nothing at all. Instead, if we wish to specify arguments for the constructor, we use the `:new` syntax: `has $varname :new;`.
 
 Not passing any of these to the constructor means the value may not be passed to the constructor, but the `CONSTRUCT` phase can compensate for that.
 
