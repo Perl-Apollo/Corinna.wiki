@@ -131,7 +131,7 @@ class BinaryTree {
 
     has $parent           :reader :writer :predicate :weak :isa('BinaryTree');
     has ( $left, $right ) :reader :writer :predicate :weak :isa('BinaryTree')
-                          :builder :new(optional);
+                          :builder :new;
 
     method _build_left ($value) {
         $self->_set_child($left, $value);
@@ -202,7 +202,7 @@ Note: the balance is _read-only_. The Moose example above is a bad example.
 
 ```perl
 class BankAccount {
-    has $balance :reader :isa(ZeroOrPositiveInt) :new(optional) = 0;
+    has $balance :reader :isa(ZeroOrPositiveInt) :new = 0;
 
     method deposit($amount) {
         $balance += $amount;
@@ -215,7 +215,9 @@ class BankAccount {
 }
 
 class CheckingAccount isa BankAccount {
-    has $overdraft_account :new(optional) :isa('BankAccount');
+    has $overdraft_account :new :isa('BankAccount') :builder;
+
+    method _build_overdraft_account ($self) {...}
 
     method withdraw($amount) {
         my $overdraft_amount = $amount - $balance;
@@ -232,7 +234,7 @@ Note that the `BankAccount` class could be done like this:
 
 ```perl
 class BankAccount {
-    has $balance :reader :isa(ZeroOrPositiveInt) :new(optional) = 0;
+    has $balance :reader :isa(ZeroOrPositiveInt) :new = 0;
     method deposit  ($amount) { $balance += $amount }
     method withdraw ($amount) { $balance -= $amount }
 }
@@ -352,9 +354,9 @@ sub BUILD {
 
 ```perl
 class Person {
-    has $ssn                      :reader :isa(Str) :new(optional) :predicate;
-    has ($first_name, $last_name) :reader :isa(Str) :new(optional);
-    has $country_of_residence     :reader :isa(Str) :new(optional) = 'usa';
+    has $ssn                      :reader :isa(Str) :new :predicate = undef;
+    has ($first_name, $last_name) :reader :isa(Str) :new;
+    has $country_of_residence     :reader :isa(Str) :new = 'usa';
 
     CONSTRUCT (@args) {
         my %args = 1 == @args 
@@ -442,7 +444,7 @@ sub full_name ($self) {
 
 ```perl
 class Person {
-    has $title :isa(Str) :new(optional) :predicate;
+    has $title :isa(Str) :new :predicate = undef;
     has $name  :isa(Str) :new;
 
     method full_name() {
