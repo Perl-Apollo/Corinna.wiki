@@ -91,7 +91,7 @@ class Cache::LRU {
     use Hash::Ordered;
     
     has $cache    :handles(get)  :builder;
-    has $max_size :new(optional) :reader :isa(PositiveInt) = 20;
+    has $max_size :new :reader :isa(PositiveInt) = 20;
     has $created  :reader = time;
 
     method _build_cache () { Hash::Ordered->new }
@@ -198,10 +198,10 @@ Next we have our `$created` slot.
 
 In the above, we have a new `:reader` attribute which says "create a read-only method name `created` to read this value. But if you want a different method name, that's fine: `:reader(get_created)`.
 
-We also have a value we can optionally pass to the contructor:
+We also have a value we can optionally pass to the contructor because we have a default value:
 
 ```perl
-    has $max_size :new(optional) :reader :isa(PositiveInt) = 20;
+    has $max_size :new :reader :isa(PositiveInt) = 20;
 ```
 
 We have a type, `:isa(PositiveInt)`, because we don't want someone passing -3
