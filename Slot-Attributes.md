@@ -22,14 +22,27 @@ Attributes are for object construction and data modification, and helpers ("nice
 
 ## Object Construction
 
-Slots are defined via `has $varname;`. This does _nothing_ outside of declaring the slot. Nothing at all. Instead, if we wish to specify arguments for the constructor, we use the `:new(...)` syntax. Here are the options:
+Slots are defined via `has $varname;`. This does _nothing_ outside of declaring the slot. Nothing at all. Instead, if we wish to specify arguments for the constructor, we use the `:new` syntax.
 
-| Attribute | Meaning |
-|---|---|
-| `:new` | Must be passed to the constructor |
-| `:new(optional)` | May be passed to the constructor |
+```perl
+has $name :new;
+```
 
-Absent a `:new` or `:new(...)` attribute, the attribute must not be passed to the constructor.
+If you wish the slot to be allowed to be passed in the constructor, but not required, you must provide default values, or a builder.
+
+```perl
+has $name :new = 'Ovid';
+```
+
+The default value, of course, may also be `undef` if you do not need a value for that slot.
+
+The "name" of a slot is the identifier name of the slot variable. Thus, the name of `has $person :new;` is `person`. If you need it passed to the constructor with a different name, use the `:name(...)` attribute:
+
+```perl
+has $person :new :name(employee);
+```
+
+Absent a `:new` attribute, the attribute must not be passed to the constructor.
 
 ## Helpers
 
@@ -71,38 +84,23 @@ Note that all of these allow the `:name(identifier) attribute.
 | has $x; | No | No |
 | has $x :reader; | No | Yes |
 | has $x :new; | Yes | No |
-| has $x :new(optional); | Optional | No |
 | has $x; | No | No |
 | has $x :reader :clearer; | No | Yes |
 | has $x :reader :new; | Yes | Yes |
-| has $x :reader :new(optional); | Optional | Yes |
 | has $x :reader ; | No | Yes |
-| has $x :builder :new(optional); | Optional | No |
 | has $x :builder ; | No | No |
-| has $x :new(optional) = $default; | Optional | No |
 | has $x = $default; | No | No |
 | has $x :reader :new :clearer; | Yes | Yes |
-| has $x :reader :new(optional) :clearer; | Optional | Yes |
-| has $x :reader :builder :new(optional); | Optional | Yes |
 | has $x :reader  :clearer; | No | Yes |
 | has $x :reader :builder ; | No | Yes |
-| has $x :reader :new(optional) = $default; | Optional | Yes |
 | has $x :reader  = $default; | No | Yes |
-| has $x :builder :new(optional) :immediate; | Optional | No |
 | has $x :builder  :immediate; | No | No |
-| has $x :new(optional) :immediate = $default; | Optional | No |
 | has $x :immediate = $default; | No | No |
-| has $x :reader :builder :new(optional) :clearer; | Optional | Yes |
 | has $x :reader :builder  :clearer; | No | Yes |
-| has $x :reader :builder :new(optional) :immediate; | Optional | Yes |
-| has $x :reader :new(optional) :clearer = $default; | Optional | Yes |
 | has $x :reader :builder  :immediate; | No | Yes |
 | has $x :reader  :clearer = $default; | No | Yes |
-| has $x :reader :new(optional) :immediate = $default; | Optional | Yes |
 | has $x :reader  :immediate = $default; | No | Yes |
-| has $x :reader :builder :new(optional) :immediate :clearer; | Optional | Yes |
 | has $x :reader :builder  :immediate :clearer; | No | Yes |
-| has $x :reader :new(optional) :immediate :clearer = $default; | Optional | Yes |
 | has $x :reader  :immediate :clearer = $default; | No | Yes |
 
 # Illegal:
