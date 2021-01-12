@@ -7,11 +7,9 @@ being lexical and using the slot identifier name as the public name is causing
 some issues.
 
 Slots are private (which works in isolation), but NEW constructor needs to be
-able to "see" the slots in all of the lexical scopes if they have :new or
-:new(optional) (unless NEW is implicitly in every class).
+able to "see" the slots in all of the lexical scopes if they have :new (unless NEW is implicitly in every class).
 
 But what do we do for this?
-
 
     class Parent {
         has $x :isa(Int) :new;
