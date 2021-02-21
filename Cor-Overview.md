@@ -24,6 +24,11 @@ class Cache::LRU {
     has    $max_size   :new          :reader = 20;
     has    $created    :reader               = time;
 
+    CONSTRUCT(%args) {
+        if ( exists $args{max_size} && $args{max_size} < 1 ) {
+            croak(...);
+        }
+    }
     ADJUST   (%args)        { $num_caches++ }
     DESTRUCT ($destruction) { $num_caches-- }
 
@@ -404,7 +409,19 @@ class Box {
 
 The `CONSTRUCT` phaser is used when you want to change the behavior of
 constructor arguments. Every `CONSTRUCT` method accepts an even-sized list of
-arguments and is expected to return an even-sized list.
+arguments and is expected to return an even-sized list. The even-sized list
+passed to `CONSTRUCT` is whatever was passed to the `new` constructor:
+
+```
+my $box = Box->new(...);
+```
+
+If you wish to provide a single value constructor, you must create a
+constructor not named `new`:
+
+```
+my $cube = Box->new_cube(7);
+```
 
 All `CONSTRUCT` phasers are called from parents to children. If multipler
 inheritance is allowed, it will be in reverse MRO order. There is no need to
