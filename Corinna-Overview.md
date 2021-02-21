@@ -167,10 +167,9 @@ declaring the slot. Nothing at all. Instead, if we wish to specify arguments
 for the constructor, we use the `:new` syntax.
 
 All _slot variable_ values are assigned (if appropriate) in the order they are
-declared, unless the `:lazy` slot attribute is applied to a `:builder`.
-However, as soon as Corinna reaches a variable with a `:new` attribute,
-assigning to variables halts until after the `CONSTRUCT` phaser is called. See
-`CONSTRUCT` elsewhere in this document.
+declared.  However, as soon as Corinna reaches a variable with a `:new`
+attribute, assigning to variables halts until after the `CONSTRUCT` phaser is
+called. See `CONSTRUCT` elsewhere in this document.
 
 ```perl
 has $name :new;
@@ -225,7 +224,6 @@ See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom
 | `:builder`, `:builder($name)` | Creates a builder for the slot. | Conflicts: `=` defaults |
 | `:weak` | Weakens the variable in the slot | N/A |
 | `:clearer` | Clears the slots. Sets it to `undef` if no default value | Makes no sense without `:reader`? |
-| `:lazy` | Slot value is not calculated until slot is requested | Only meaningful with a `:builder` |
 
 ## Valid Combinations
 
@@ -249,11 +247,8 @@ Note that all of these allow the `:name(identifier) attribute.
 | has $x :reader :clearer; | No | Yes |
 | has $x :reader :builder ; | No | Yes |
 | has $x :reader = $default; | No | Yes |
-| has $x :builder :lazy; | No | No |
 | has $x :reader :builder :clearer; | No | Yes |
-| has $x :reader :builder :lazy; | No | Yes |
 | has $x :reader :clearer = $default; | No | Yes |
-| has $x :reader :builder :lazy :clearer; | No | Yes |
 
 ## Illegal:
 
@@ -261,7 +256,6 @@ We're working hard to ensure that you _can't_ create an illegal set of attribute
 
 * `:builder` and `= $default`
 * `:builder` or `= $default` with `:new`
-* `:lazy` without `:builder`;
 * `:clearer` without `:reader` (do we really care about this?)
 
 ## Detailed Slot Semantics
@@ -443,7 +437,7 @@ foreach class/instance variable in order declared {
         gather remaining :new variables into %args for CONSTRUCT
         call CONSTRUCT(%args)
     }
-    initialize if not initialized via CONSTRUCT (:lazy waits until access)
+    initialize if not initialized via CONSTRUCT
 }
 call ADJUST
 return instance
@@ -559,7 +553,7 @@ CONSTRUCT (%args) {
 
 Note that none of the instance variables required in the constructor will have
 a value at this time.  However, class and instance variable declared _before_
-these variables will have values (unless lazy), while ones after it will not
+these variables will have values, while ones after it will not
 have values.
 
 Let's look at a concrete example:
@@ -567,8 +561,7 @@ Let's look at a concrete example:
 ```
     common $num_boxes :reader = 0;
     has $created = time;
-    has $some_var :builder :lazy;
-    has $other_var :builder;
+    has $some_var :builder;
 
     has ( $height, $width, $depth ) :new :reader;
 
@@ -578,9 +571,7 @@ Let's look at a concrete example:
 ```
 
 By the time we get to the line with the `:new` attribute,  `$num_boxes`,
-`$created`, and `$other_var` should have values. `$some_var` will not have
-value because its constructor is lazy.  In fact, `$some_var` might _never_
-have a value if nothing in the class calls its respective builder.
+`$created`.
 
 Then `CONSTRUCT` method will be called. If you do not provide one, a copy of
 the default `UNIVERSAL::Cor::CONSTRUCT` phaser will be flattened into your
@@ -952,6 +943,9 @@ dereferencing, but Paul can comment on that.
 # Future Work
 
 Watch this space ...
+
+There are many things we can consider for v2. These include `:lazy` attributes
+for slots, and include `ADJUST` and `CONSTRUCT` for roles.
 
 # Contributors
 
