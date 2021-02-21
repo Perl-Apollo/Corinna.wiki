@@ -517,9 +517,8 @@ Regarding the last point, there is nothing stopping the `:builder` on
 `$other_var` from setting those other variables, but this is strongly not
 recommended.
 
-As an aside, for altering our constructor to accept `side => $value` in Moo/se
-requires remembering that Moo/se can accept a hashref or an even-sized list.
-And because of how Perl works, the result is clumsy and fragile:
+As an aside, for altering our constructor to accept `side => $value` in
+Moo/se, this is how it might be done:
 
 ```
 around 'BUILDARGS' => sub {
