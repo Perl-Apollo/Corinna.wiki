@@ -80,7 +80,7 @@ CLASS          ::= DESCRIPTOR? 'class' NAMESPACE
                    DECLARATION BLOCK
 DESCRIPTOR     ::= 'abstract'
 ROLE           ::= 'role' NAMESPACE
-                   DECLARATION BLOCK
+                   DECLARATION ROLE_BLOCK
 NAMESPACE      ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
 DECLARATION    ::= { PARENTS | ROLES } | { ROLES | PARENTS }
 PARENTS        ::= 'isa' NAMESPACE  { ',' NAMESPACE }
@@ -95,11 +95,14 @@ IDENTIFIER     ::= [:alpha:] {[:alnum:]}
 VERSION        ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}
 DIGIT          ::= [0-9]
 BLOCK          ::= # Perl +/- Extras
+# getting very sloppy here
+ROLE_BLOCK     ::= # 'requires' METHODNAMES BLOCK | BLOCK 'requires' METHODNAMES
 # grammar constructs for methods
 METHOD          ::= ABSTRACT_METHOD | CONCRETE_METHOD
 ABSTRACT_METHOD ::= 'abstract' 'method' SIGNATURE ';' # or empty block?
 CONCRETE_METHOD ::= MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
 SIGNATURE       ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
+METHODNAMES      ::= METHODNAME { METHODNAME }
 METHODNAME      ::= [a-zA-Z_]\w*
 MODIFIERS       ::= MODIFIER { MODIFIER }
 MODIFIER        ::= 'has' | 'private' | 'overrides' | 'multi' | 'common'
