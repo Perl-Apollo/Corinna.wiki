@@ -14,6 +14,10 @@ to work with.
 
 Read [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html) to get a sense of why this is so important.
 
+# Overview
+
+The "canonical" description of Corinna is at [Corinna Overview](https://github.com/Ovid/Cor/wiki/Corinna-Overview). This page should be the "go to" page for all descriptions of Corinna behavior. If other pages disagree (they do!), please create an issue. The overview is part of an attempt to move from specifying Corinna to getting her into the Perl core.
+
 # The Proposal
 
 * [Rationale](https://github.com/Ovid/Cor/wiki/Rationale)
