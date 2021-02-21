@@ -105,8 +105,6 @@ MODIFIERS       ::= MODIFIER { MODIFIER }
 MODIFIER        ::= 'has' | 'private' | 'overrides' | 'multi' | 'common'
 ```
 
-```
-
 Note that because the `BLOCK` contains Perl, we've, er, punted a bit on that
 grammar section.
 
