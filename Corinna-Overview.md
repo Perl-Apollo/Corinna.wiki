@@ -131,12 +131,12 @@ grammar, assumes `use strict`, `use warnings`, and `use utf8`.
 
 Instance data for classes are in "slots." Slots are declare by: `has $var;`.
 
-**Note** Other types such as `has @var` or `has %var` might come later.
-They're not in this proposal because it's unclear what `has @var :reader
-:writer;` means. Does it accept and return lists? It's also required in the
-constructor in that version. Does it then require an array reference? Due to
-the flattening nature of some variables in Perl, I'd rather punt on this for
-the time being.
+**Note** We can allow `has @var` and `has %var`, but with no attributes.
+They're not in this proposal with attributes because it's unclear what `has
+@var :reader :writer;` means. Does it accept and return lists? It's also
+required in the constructor in that version. Does it then require an array
+reference? Due to the flattening nature of some variables in Perl, I'd rather
+punt on this for the time being.
 
 The `has` keyword does _not_ create any readers, writers, have anything to
 with the constructors, and so on. It _only_ declares the variable containing
