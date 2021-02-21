@@ -110,9 +110,22 @@ MODIFIER        ::= 'has' | 'private' | 'overrides' | 'multi' | 'common'
 Note that because the `BLOCK` contains Perl, we've, er, punted a bit on that
 grammar section.
 
-The structure of a methods withing Corinna classes is:
+# Backwards Compatibility
+
+Because the `class` block syntax does not exist in Perl's prior to whichever
+Perl will first implement Corinna, it's backwards-compatible because it cannot
+clash with previous versions of Perl (short of those doing very weird, crazy
+things). So until you do this:
 
 ```
+use feature 'class';  # use Corinna
+```
+
+You're safe.
+
+While we're at it, for Corinna v1, the class `BLOCK`, as described in the
+grammar, assumes `use strict`, `use warnings`, and `use utf8`.
+
 # Slots
 
 Instance data for classes are in "slots." Slots are declare by: `has $var;`.
