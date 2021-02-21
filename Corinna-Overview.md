@@ -779,12 +779,12 @@ abstract class UNIVERSAL::Cor v0.01 {
     common method meta () { .. }
 
     method new(%args)   { ... }
-    method can (@method_names) { ... }  # Returns true if invocant provides all listed methods
-    method does (@role_names)  { ... }  # Returns true if invocant consumes all listed roles
-    method isa (@class_names)  { ... }  # Returns true if invocant inherits all listed classes
+    method can ($method_name)  { ... }  # Returns a subref
+    method does ($role_name)   { ... }  # Returns true if invocant consumes listed role
+    method isa ($class_name)   { ... }  # Returns true if invocant inherits listed class
 
     # these new methods are merely being mentioned, not
-    # suggested. All can be overridden
+    # suggested. These can be overridden
     method to_string ()    { ... }    # overloaded?
     method clone (%kv)     { ... }    # shallow
 
