@@ -225,7 +225,7 @@ See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom
 | `:builder`, `:builder($name)` | Creates a builder for the slot. | Conflicts: `=` defaults |
 | `:weak` | Weakens the variable in the slot | N/A |
 | `:clearer` | Clears the slots. Sets it to `undef` if no default value | Makes no sense without `:reader`? |
-| `:lazy` | Slot value is lazy | Only meaningful with a `:builder` |
+| `:lazy` | Slot value is not calculated until slot is requested | Only meaningful with a `:builder` |
 
 ## Valid Combinations
 
@@ -307,6 +307,12 @@ their defining `has` are lexically scoped to the block of the base class.
 
 # Methods
 
+Methods, unlike subroutines, must be called on classes or instances and have
+an implicit `$class` (for `common` methods) or `$self` (for non-`common`
+methods) variable injected into their scope. Until and unless we include a
+`multi` modifier (v2 at the soonest), it will be illegal to ever declare for a
+given class more than one method with the same name).
+
 Instance methods are declared with the `method` keyword.
 
     method full_name ($optional_title='') {
@@ -386,14 +392,38 @@ false to `$parent->can($method->name)`, this modifier will throw an exception.
 
 ### `private`
 
-This method is file-scoped. It may only be called from this methods
-actually defined in this package. Even methods in consumed roles may not call
-this methods. Subclasses may also not call these methods.
+This method is file-scoped. It may only be called from the methods actually
+defined in this package. Even methods in consumed roles can not call this
+methods. Subclasses may also not call these methods.
+
+Anything outside of the class defining a private method which attempts to call
+that prviate method will generate a "method not found" error.
 
 ```
        private method some_instance_method () { ... }
 common private method some_class_method    () { ... }
 ```
+
+That being said, a subclass can't create a method with the same name as a
+parent private method due to this:
+
+```
+class Parent {
+    private method do_it () { ... }
+    method do_something () {
+        $self->do_it;
+    }
+}
+
+class Child isa Parent {
+    method do_it () { ... }
+}
+```
+
+If you call `my $o = Child->new` and then call `$o->do_something;`, does
+`do_something` call the parent or child `do_it` method? The child doesn't know about
+the parent method, so it's allowed to have a semantically different `do_it`.
+For method resolution, do we make a special case for private methods?
 
 # CONSTRUCT/ADJUST/DESTRUCT Phasers
 
