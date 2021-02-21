@@ -55,6 +55,8 @@ avoid ambiguity, here is some terminology specific to Corinna:
 * Slot variable: A variable which contains _slot_ data
 * Slot attribute: An attribute which extends the class behavior in relation to
   a given slot.
+* Slot modifiers: alternative ways of declaring a slot that have different
+  meanings
 
 For example, from the `Cache::LRU` code above:
 
@@ -75,37 +77,37 @@ below).
 To avoid ambiguities in the grammar, we have defined one:
 
 ```
-Cor            ::= CLASS | ROLE
-CLASS          ::= DESCRIPTOR? 'class' NAMESPACE
-                   DECLARATION BLOCK
-DESCRIPTOR     ::= 'abstract'
-ROLE           ::= 'role' NAMESPACE
-                   DECLARATION ROLE_BLOCK
-NAMESPACE      ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
-DECLARATION    ::= { PARENTS | ROLES } | { ROLES | PARENTS }
-PARENTS        ::= 'isa' NAMESPACE  { ',' NAMESPACE }
-ROLES          ::= 'does' NAMESPACE { ',' NAMESPACE } ROLE_MODIFIERS?
+Cor               ::= CLASS | ROLE
+CLASS             ::= DESCRIPTOR? 'class' NAMESPACE
+                      DECLARATION BLOCK
+DESCRIPTOR        ::= 'abstract'
+ROLE              ::= 'role' NAMESPACE
+                      DECLARATION ROLE_BLOCK
+NAMESPACE         ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
+DECLARATION       ::= { PARENTS | ROLES } | { ROLES | PARENTS }
+PARENTS           ::= 'isa' NAMESPACE  { ',' NAMESPACE }
+ROLES             ::= 'does' NAMESPACE { ',' NAMESPACE } ROLE_MODIFIERS?
 # role grammar is not final
-ROLE_MODIFIERS ::= '<' ROLE_MODIFIER {ROLE_MODIFIER} '>'
-ROLE_MODIFIER  ::= ALIAS | EXCLUDE | RENAME
-ALIAS          ::= 'alias'   ':' METHOD
-EXCLUDE        ::= 'exclude' ':' METHOD
-RENAME         ::= 'rename'  ':' METHOD '=>' METHODNAME
-IDENTIFIER     ::= [:alpha:] {[:alnum:]}
-VERSION        ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}
-DIGIT          ::= [0-9]
-BLOCK          ::= # Perl +/- Extras
+ROLE_MODIFIERS    ::= '<' ROLE_MODIFIER {ROLE_MODIFIER} '>'
+ROLE_MODIFIER     ::= ALIAS | EXCLUDE | RENAME
+ALIAS             ::= 'alias'   ':' METHOD
+EXCLUDE           ::= 'exclude' ':' METHOD
+RENAME            ::= 'rename'  ':' METHOD '=>' METHODNAME
+IDENTIFIER        ::= [:alpha:] {[:alnum:]}
+VERSION           ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}
+DIGIT             ::= [0-9]
+BLOCK             ::= # Perl +/- Extras
 # getting very sloppy here
-ROLE_BLOCK     ::= # 'requires' METHODNAMES BLOCK | BLOCK 'requires' METHODNAMES
+ROLE_BLOCK        ::= # 'requires' METHODNAMES BLOCK | BLOCK 'requires' METHODNAMES
 # grammar constructs for methods
-METHOD          ::= ABSTRACT_METHOD | CONCRETE_METHOD
-ABSTRACT_METHOD ::= 'abstract' 'method' SIGNATURE ';' # or empty block?
-CONCRETE_METHOD ::= MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
-SIGNATURE       ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
+METHOD           ::= ABSTRACT_METHOD | CONCRETE_METHOD
+ABSTRACT_METHOD  ::= 'abstract' 'method' SIGNATURE ';' # or empty block?
+CONCRETE_METHOD  ::= METHOD_MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
+SIGNATURE        ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
 METHODNAMES      ::= METHODNAME { METHODNAME }
-METHODNAME      ::= [a-zA-Z_]\w*
-MODIFIERS       ::= MODIFIER { MODIFIER }
-MODIFIER        ::= 'has' | 'private' | 'overrides' | 'multi' | 'common'
+METHODNAME       ::= [a-zA-Z_]\w*
+METHOD_MODIFIERS ::= METHOD_MODIFIER { METHOD_MODIFIER }
+METHOD_MODIFIER  ::= 'has' | 'private' | 'overrides' | 'multi' | 'common'
 ```
 
 Note that because the `BLOCK` contains Perl, we've, er, punted a bit on that
@@ -345,6 +347,53 @@ class Accumulator {
 Further, if there were no `sum()` method in the above class, but the `sum()`
 function was imported, calling `$accumulator->sum` would result in `method not
 found` error.
+
+## Method Modifiers
+
+Any `method` keyword can be prefixed by one of several modifiers. These
+modifiers may be combined into multiple modifiers such as:
+
+```
+has private override method foo ($arg)  { ... }
+common override      method bar ()      { ... }
+```
+
+The `has` and `common` modifiers are mutually exclusive.
+
+### `has`
+
+This is the default and it's optional. It's an instance method.
+
+```
+has method foo() { ... }
+# same as
+method foo() { ... }
+```
+
+### `common`
+
+This is a class method (you can call it at the class level, not just the
+instance level). Class methods can access class data, but not instance data.
+
+```
+common method foo() { ... }
+```
+
+### `override`
+
+This method must override a parent class method. If the parent class responds
+false to `$parent->does($method-name)`, this modifier will throw an exception.
+
+### `private`
+
+This method is file-scoped. It may only be called from this methods
+actually defined in this package. Even methods in consumed roles may not call
+this methods. Subclasses may also not call these methods.
+
+```
+       private method some_instance_method () { ... }
+common private method some_class_method    () { ... }
+```
 
 # CONSTRUCT/ADJUST/DESTRUCT Phasers
 
