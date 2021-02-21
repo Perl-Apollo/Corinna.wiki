@@ -12,7 +12,7 @@ This project is now referred to as "Corinna", not "Cor". Some complained that
 # Example
 
 To get a sense of what the Corinna project is trying to do, here's a simple
-xample of an LRU (least recently used) cache in Corinna, showing off some of
+example of an LRU (least recently used) cache in Corinna, showing off some of
 its features.
 
 ```perl
