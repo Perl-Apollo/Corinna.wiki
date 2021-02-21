@@ -774,20 +774,18 @@ overloading.
 
 ```perl
 abstract class UNIVERSAL::Cor v0.01 {
-    use Some::UUID::Class 'uuid';
-    has $object_id :reader :lazy = uuid();
-
-    common method meta () { .. }
-
     method new(%args)   { ... }
     method can ($method_name)  { ... }  # Returns a subref
     method does ($role_name)   { ... }  # Returns true if invocant consumes listed role
     method isa ($class_name)   { ... }  # Returns true if invocant inherits listed class
 
-    # these new methods are merely being mentioned, not
+    # these new methods are not likely in v1, but the method names should be
+    # considered reserved. You can override them, but at your peril
     # suggested. These can be overridden
     method to_string ()    { ... }    # overloaded?
     method clone (%kv)     { ... }    # shallow
+    method object_id()     { ... }    # unique UUID
+    common method meta () { .. }
 
     # these are "phases" and not really methods. They're like `BEGIN`, `CHECK`
     # and friends, but for classes
