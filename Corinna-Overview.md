@@ -542,7 +542,8 @@ appropriate, and the rest of the variables are assigned.
 ## ADJUST
 
 The `ADJUST` phaser is called after object construction, but immediately before the
-instance is returned from `new`. The default implementation does nothing.
+instance is returned from `new`. The default implementation does nothing. It
+is called from parent to child, in reverse MRO order.
 
 It receives the same arguments as `CONSTRUCT`. Note that keys are unchanged,
 but if any values were references and they were altered in `CONSTRUCT`, they
