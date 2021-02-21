@@ -829,6 +829,12 @@ class Some::Class does Some::Role <exlude: M> {
 
 Failure to do so is a compile-time failure.
 
+## DESTRUCT
+
+At the present time, roles should support `DESTRUCT` phasers. It should be
+guaranteed at the time that the role is called that any slots it relies on
+should have been defined. This is less clear for `ADJUST` and `CONSTRUCT`.
+
 # UNIVERSAL::Cor
 
 All Corinna classes have `UNIVERSAL::Cor` as their ultimate base class.
