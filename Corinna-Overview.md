@@ -850,6 +850,15 @@ Types were part of the original scope of work. They've been omitted because
 the work with types spans the entire language and any attempt by Corinna to
 address these issue
 
+# Performance
+
+It's very hard to say because Paul Evan's
+[Object::Pad](https://metacpan.org/pod/Object::Pad) has been the main testbed
+for these ideas. However, my local benchmarks have shown that while object
+construction appears to be a touch slower than core Perl, object runtime was
+faster. I assume this is due to having a pad lookup rather than hash
+dereferencing, but Paul can comment on that.
+
 # Future Work
 
 Watch this space ...
