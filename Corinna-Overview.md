@@ -581,7 +581,7 @@ to instantiate it directly).
 
 ```
 class UNIVERSAL::Cor::DESTRUCTION {
-    common $in_universal_destruction :reader :new;
+    common $in_global_destruction :reader :new;
     has $construct_args              :reader :new;
 }
 ```
@@ -590,7 +590,7 @@ Thus, you could do things like:
 
 ```
 DESTRUCT ($destruction) {
-    if ( $destruction->in_universal_destruction ) {
+    if ( $destruction->in_global_destruction ) {
         # clean up all resources used
         # disconnect from db. Etc.
     }
