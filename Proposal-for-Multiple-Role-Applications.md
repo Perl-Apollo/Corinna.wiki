@@ -130,12 +130,14 @@ In Cor, we could do the same thing:
 
 ```perl
 role CounterRole {
-    has $counter :reader :isa(NonNegativeInt) = 0;
+    has $counter :reader = 0;
     method inc () { $counter += 1 }
 }
 
-class TwoCounters does CounterRole [inc => inc1, counter => value1 ],
-                       CounterRole [inc => inc2, counter => value2 ]
+class TwoCounters does CounterRole <rename: inc => inc1,
+                                    rename: counter => value1>,
+                  does CounterRole <rename: inc => inc2,
+                                    rename: counter => value2>
 {
     method inc_first  () { $self->inc1 }
     method inc_second () { $self->inc2 }
