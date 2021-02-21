@@ -498,7 +498,7 @@ Let's look at a concrete example:
 By the time we get to the line with the `:new` attribute,  `$num_boxes`,
 `$created`, and `$other_var` should have values. `$some_var` will not have
 value because its constructor is lazy.  In fact, `$some_var` might _never_
-have a value if nothing in the class
+have a value if nothing in the class calls its respective builder.
 
 Then `CONSTRUCT` method will be called. If you do not provide one, a copy of
 the default `UNIVERSAL::Cor::CONSTRUCT` phaser will be flattened into your
