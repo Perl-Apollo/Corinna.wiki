@@ -517,25 +517,21 @@ Regarding the last point, there is nothing stopping the `:builder` on
 `$other_var` from setting those other variables, but this is strongly not
 recommended.
 
-As an aside, for altering our constructor to accept `side => $avlue` in Moo/se
+As an aside, for altering our constructor to accept `side => $value` in Moo/se
 requires remembering that Moo/se can accept a hashref or an even-sized list.
 And because of how Perl works, the result is clumsy and fragile:
 
 ```
-around 'BUILDARGS' => sub ($orig, $class, @args) {
-        my %args =
-            1 == @args && 'HASH' eq ref $args[0] ? $args->%* # single hashref
-          : !( @args % 2 )                       ? @args     # even-sized list
-          :   croak("Even-sized list expected");             # anything else
-    if ( exists $args{side} ) {
-        # you still probably want a check for something like
-        # if ( 1 == keys %args ) { ... } 
-        my $length    = delete $args{side};
-        $args{height} = $length;
-        $args{width}  = $length;
-        $args{depth}  = $length;
+around 'BUILDARGS' => sub {
+    my ($class, $orig) = (shift, shift);
+    my $args = $self->$orig(@_);
+    if ( exists $args->{side} ) {
+        my $length    = delete $args->{side};
+        $args->{height} = $length;
+        $args->{width}  = $length;
+        $args->{depth}  = $length;
     }
-    $class->$orig(%args);
+    return $args;
 };   # <--- don't forget that semicolon again!
 ```
 When the `CONSTRUCT` phaser returns it values, they get assigned where
