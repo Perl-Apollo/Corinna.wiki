@@ -382,7 +382,7 @@ common method foo() { ... }
 ### `override`
 
 This method must override a parent class method. If the parent class responds
-false to `$parent->does($method-name)`, this modifier will throw an exception.
+false to `$parent->can($method->name)`, this modifier will throw an exception.
 
 ### `private`
 
