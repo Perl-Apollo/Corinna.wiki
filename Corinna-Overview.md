@@ -806,7 +806,7 @@ of it:
 class Foo {
     my $max = 10;
     # counter is the number of instances of this class
-    class has $counter :reader = 0;
+    common has $counter :reader = 0;
 
     CONSTRUCT (%args) {
         if ( $counter >= $max ) {
@@ -816,7 +816,7 @@ class Foo {
     ADJUST    (%args)        { $counter++ }
     DESTRUCT  ($destruction) { $counter++ }
 
-    class method remaining() { return $max - $counter }
+    common method remaining() { return $max - $counter }
 }
 
 my $foo1 = Foo->new;
