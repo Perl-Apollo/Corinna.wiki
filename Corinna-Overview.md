@@ -525,8 +525,8 @@ Moo/se, this is how it might be done:
 
 ```
 around 'BUILDARGS' => sub {
-    my ($class, $orig) = (shift, shift);
-    my $args = $self->$orig(@_);
+    my ($orig, $class) = (shift, shift);
+    my $args = $class->$orig(@_);
     if ( exists $args->{side} ) {
         my $length    = delete $args->{side};
         $args->{height} = $length;
