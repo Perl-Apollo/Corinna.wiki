@@ -425,6 +425,9 @@ If you call `my $o = Child->new` and then call `$o->do_something;`, does
 the parent method, so it's allowed to have a semantically different `do_it`.
 For method resolution, do we make a special case for private methods?
 
+Thus, until (if) we resolve this, we'll need a new type of exception for a
+method you're not allowed to create.
+
 # CONSTRUCT/ADJUST/DESTRUCT Phasers
 
 These are phases, not methods. They are analogous to the Moo/se `BUILDARGS`,
