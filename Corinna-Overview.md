@@ -554,6 +554,8 @@ Return values from `ADJUST` are discarded.
 
 ## DESTRUCT
 
+All `DESTRUCT` phasers are called from children to parents in MRO order.
+
 This phaser is called during instance and global destruction. It allows you
 to take additional, important action. In the `Box` class, we merely reduce the
 `$num_boxes` class variable by one:
