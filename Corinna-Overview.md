@@ -950,8 +950,13 @@ dereferencing, but Paul can comment on that.
 
 Watch this space ...
 
-There are many things we can consider for v2. These include `:lazy` attributes
-for slots, and include `ADJUST` and `CONSTRUCT` for roles.
+There are many things we can consider for v2.
+
+* `:lazy` attributes for slots 
+* `ADJUST` and `CONSTRUCT` for roles
+* Authority declarations
+* MOP
+* Trusts
 
 # Contributors
 
@@ -968,3 +973,4 @@ those I've left out.
 * Paul Evans
 * Sawyer X
 * Stevan Little
+* Toby Inkster
