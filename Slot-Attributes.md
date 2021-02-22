@@ -57,7 +57,7 @@ Absent a `:new` attribute, the attribute must not be passed to the constructor.
 The writer creates a method called `set_$name` to avoid overloading the
 meaning of the method name, and will return the invocant. Setting
 `:reader($name)` and `:writer($name)` to the same `$name` would be an error.
-This is in part because Cor would need to special case that and have to write
+This is in part because Corinna would need to special case that and have to write
 more complicated internal code.
 
 See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom-writers) for more explanation.

@@ -5,7 +5,7 @@
 Below is a minimal and almost certainly incorrect grammar as a starting point for discussion.
 
 ```
-Cor         ::= CLASS | ROLE
+Corinna         ::= CLASS | ROLE
 CLASS       ::= DESCRIPTOR? 'class' NAMESPACE
                 DECLARATION BLOCK
 DESCRIPTOR  ::= 'abstract'

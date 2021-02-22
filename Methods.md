@@ -12,7 +12,7 @@ imported into our namespace.
 Further, roles will no longer need to employ heuristics to determine what
 methods they provide: only things declared with `method` will be marked as
 methods, so subroutines will never be exported. Consideration will be needed
-for consumption of non-Cor roles.
+for consumption of non-Corinna roles.
 
 The structure of a method will be (faking a grammar):
 
@@ -97,7 +97,7 @@ class Universe {
 ```
 
 Overloading the meaning of `class` seems problematic. Further, if we want to
-extend Cor with nested classes, this will complicate parsing.
+extend Corinna with nested classes, this will complicate parsing.
 
 Possibilities:
 
@@ -242,7 +242,7 @@ method user_pats_auth($user,$pass)            { ... }
 method resource_auth($resource, $user, $pass) { ... }
 ```
 
-Cor takes the position you want your contract to be as small as possible.
+Corinna takes the position you want your contract to be as small as possible.
 
 ## Examples of Multi Methods/Subroutines
 

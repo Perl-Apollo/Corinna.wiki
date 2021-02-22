@@ -30,7 +30,7 @@ different possible approaches.
 
 ### `has $foo :isa(Int)`
 
-By using our standard attribute syntax, we keep to current Cor conventions and
+By using our standard attribute syntax, we keep to current Corinna conventions and
 have a possible extension mechanism. You could possibly write your own types
 in pure Perl (to be fair, that's basically what objects are). However, if most
 types are written in Perl, there are concerns about performance penalties.
@@ -59,7 +59,7 @@ In the case above, The `Dog` in the variable declaration is a no-op. By having a
 
 # Typed Signatures
 
-Some Cor examples show types in signatures:
+Some Corinna examples show types in signatures:
 
 ```perl
 method foo(Str $bar) {

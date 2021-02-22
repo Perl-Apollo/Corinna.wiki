@@ -1,6 +1,6 @@
 # Contributors
 
-The following people have contributed ideas or suggestions to the Cor project.
+The following people have contributed ideas or suggestions to the Corinna project.
 Their names are listed in alphabetical order.
 
 * Al Newkirk (alnk)

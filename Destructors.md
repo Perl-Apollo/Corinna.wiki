@@ -47,8 +47,8 @@ Thus, you need to call `$self->next::method` at the end of every `DESTROY`.
 
 Moose has sane object destruction via
 [DEMOLISH](https://metacpan.org/pod/Moose::Manual::Construction#OBJECT-DESTRUCTION),
-but Cor ain't Moose. Moose has `BUILD` and `DEMOLISH` for
-construction/destruction, so Cor has `CONSTRUCT` and `DESTRUCT` for
+but Corinna ain't Moose. Moose has `BUILD` and `DEMOLISH` for
+construction/destruction, so Corinna has `CONSTRUCT` and `DESTRUCT` for
 its object construction/destruction.
 
 Most of the time you won't need to add behavior to the `DESTRUCT` phase, but

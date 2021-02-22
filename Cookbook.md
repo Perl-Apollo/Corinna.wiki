@@ -1,11 +1,11 @@
 # The Cookbook
 
-This is a short list of examples of writing Cor modules to help developers
+This is a short list of examples of writing Corinna modules to help developers
 transition. We will be using Moose syntax for comparison because writing these
 examples in core Perl and maintaining the same functionality would be too
 tedious.
 
-We generally won't show using the classes because that's unchanged (except that Cor expects a list, not a hashref).
+We generally won't show using the classes because that's unchanged (except that Corinna expects a list, not a hashref).
 
 Note that the `isa($type)` syntax is still up for debate.
 
@@ -15,7 +15,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Binary Tree](#binary-tree)
 * [Bank Account](#bank-account)
 * [CONSTRUCT, ADJUST, and DESTRUCT (BUILDARGS and BUILD)](#construct-adjust-and-destruct-buildargs-and-build)
-* [Inheriting from non-Cor classes](#inheriting-from-non-cor-classes)
+* [Inheriting from non-Corinna classes](#inheriting-from-non-cor-classes)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
 * [Attributes: Renaming](#attributes-renaming)
@@ -375,7 +375,7 @@ class Person {
 }
 ```
 
-# Inheriting from non-Cor classes
+# Inheriting from non-Corinna classes
 
 ## Moose
 
@@ -389,17 +389,17 @@ extends 'HTML::TokeParser::Simple';
 ```
 
 
-For the first pass, [we might not allow Cor to inherit from non-Cor
+For the first pass, [we might not allow Corinna to inherit from non-Cor
 classes](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).  If I want a Cor
 class to inherit from
 [HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple)
 to provide a better interface, I can't, but it's easy to emulate with
 composition and delegation:
 
-## Cor 
+## Corinna 
 
 ```perl
-class HTML::TokeParser::Cor {
+class HTML::TokeParser::Corinna {
     use HTML::TokeParser::Simple;
     has $file   :new :isa(FileName);
     has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
@@ -462,7 +462,7 @@ Use the `:name` attribute:
 has $num_tries :name(count) :reader :writer :new :isa(Int);
 ```
 
-By default, Cor uses the slot variable identifer (the part without the
+By default, Corinna uses the slot variable identifer (the part without the
 punctuation) as the base name for readers, writers, and constructor arguments.
 However, you may need to change those names. For example, if a child class
 _also_ has a `$num_tries` slot, the reader and writer would override the
@@ -518,7 +518,7 @@ class Box {
 By default, the `:writer` attribute creates a `set_$name` attribute. However,
 if you need custom behavior, you provide this method yourself.  Moose, for
 example, offers many solutions to handling custom behavior for things like
-triggers and coercions. At least fo r v1, Cor will handle this the way most OO
+triggers and coercions. At least fo r v1, Corinna will handle this the way most OO
 languages handle it: write a method.
 
 ```perl
@@ -565,7 +565,7 @@ human and you introduce more bugs. This stems from ridiculous legacy cruft
 going back decades.
 
 Note that a cleaner, more powerful, and more efficient solution would be
-possible if Cor were allowed to support multiply dispatched methods, but for
+possible if Corinna were allowed to support multiply dispatched methods, but for
 simplicity, we dispatch on the number of arguments, not the kinds of
 arguments:
 
@@ -581,7 +581,7 @@ If that was done internally, we could even simplify that to:
 
     has $foo :reader :writer(foo) :isa(Int);
 
-Instead of being an error, or having Cor writing extra (slower) code to count
+Instead of being an error, or having Corinna writing extra (slower) code to count
 the number of arguments, we would simply reuse existing multiple dispatch code
 to handle this.
 

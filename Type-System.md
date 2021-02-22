@@ -2,14 +2,14 @@
 
 ---
 
-Cor needs a type system.  However, this will probably be in v2 because it turns out to a) be hard and b) we need types for:
+Corinna needs a type system.  However, this will probably be in v2 because it turns out to a) be hard and b) we need types for:
 
 * Cor
 * Signatures
 * Variable declarations
 * Whatever else I've forgotten
 
-Variable declarations hasn't had much discussion and Dave Mitchell's work on types for signatures predates Cor's attempts at declaring types, so it's not compatible. [I've opened up a ticket on the Perl git repo about types](https://github.com/Perl/perl5/issues/17894). We absolutely can't have a type system for Cor which isn't integrated into the rest of the language.
+Variable declarations hasn't had much discussion and Dave Mitchell's work on types for signatures predates Cor's attempts at declaring types, so it's not compatible. [I've opened up a ticket on the Perl git repo about types](https://github.com/Perl/perl5/issues/17894). We absolutely can't have a type system for Corinna which isn't integrated into the rest of the language.
 
 But before we discuss this, I want to discuss a bit about type systems.
 
@@ -45,11 +45,11 @@ Execution of -e aborted due to compilation errors.
 
 So Perl developers are quite happy with compile-type "type" failures, even if they don't always recognize that "type" means more than what is often thought of.
 
-So for Cor (and Perl in general), it's worth asking ourselves what kind of type system we need for the future.
+So for Corinna (and Perl in general), it's worth asking ourselves what kind of type system we need for the future.
 
 # Benefits of Type Systems
 
-These are drawn from the introduction of the "Types and Programming Languages" book previously mentioned. I'll use the Cor type syntax for examples.
+These are drawn from the introduction of the "Types and Programming Languages" book previously mentioned. I'll use the Corinna type syntax for examples.
 
 ## Detecting Errors
 
@@ -216,7 +216,7 @@ In Raku, you can avoid the repetition with the `.=` operator:
 my Bicycle $your_bike .= new;
 ```
 
-Cor should also be "human-friendly", though it's unclear to me the best way to implement that. We could possibly implement a form of generics:
+Corinna should also be "human-friendly", though it's unclear to me the best way to implement that. We could possibly implement a form of generics:
 
 ```perl
 my $your_bike :isa(*) = Bicycle->new;

@@ -77,7 +77,7 @@ below).
 To avoid ambiguities in the grammar, we have defined one:
 
 ```
-Cor               ::= CLASS | ROLE
+Corinna               ::= CLASS | ROLE
 CLASS             ::= DESCRIPTOR? 'class' NAMESPACE
                       DECLARATION BLOCK
 DESCRIPTOR        ::= 'abstract'
@@ -210,7 +210,7 @@ writer methods, though these can still be overridden on a case-by-case basis.
 The writer creates a method called `set_$name` to avoid overloading the
 meaning of the method name, and will return the invocant. Setting
 `:reader($name)` and `:writer($name)` to the same `$name` would be an error.
-This is in part because Cor would need to special case that and have to write
+This is in part because Corinna would need to special case that and have to write
 more complicated internal code.
 
 See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom-writers) for more explanation.
@@ -845,14 +845,14 @@ have special behaviors to avoid some of the ugly workarounds found in Moose.
 We do not want `UNIVERSAL::Cor` to be a role because sequencing of phasers and
 methods is extremely important.
 
-This is a first-pass suggestion of the Cor object behavior. It provides some
+This is a first-pass suggestion of the Corinna object behavior. It provides some
 basic behavior, but hopefully with sensible defaults that are easy to
 override. In particular, it would be nice to have the `to_string` be
 automatically called when the object is stringified. No more manual string
 overloading.
 
 ```perl
-abstract class UNIVERSAL::Cor v0.01 {
+abstract class UNIVERSAL::Corinna v0.01 {
     method new(%args)   { ... }
     method can ($method_name)  { ... }  # Returns a subref
     method does ($role_name)   { ... }  # Returns true if invocant consumes listed role

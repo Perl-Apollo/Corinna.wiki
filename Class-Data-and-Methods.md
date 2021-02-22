@@ -94,7 +94,7 @@ sub create ($class, $type) {
 
 Sure, it's a touch more typing, but no new syntax!
 
-The problem is that Cor needs to understand if something is a method or a subroutine. If I call `$some_class->foo`, I want to know that I called a method and not some helper function that's been imported into this `$some_class`. By the same token, roles want to know that they're flattening methods into your class and not subroutines.
+The problem is that Corinna needs to understand if something is a method or a subroutine. If I call `$some_class->foo`, I want to know that I called a method and not some helper function that's been imported into this `$some_class`. By the same token, roles want to know that they're flattening methods into your class and not subroutines.
 
 The lack of distinction between subroutines and methods has caused all sorts of curious workarounds to appear in Perl code. `namespace::autoclean` is a perfect example. Or just read through the code of various modules trying to implement roles to see the heuristics they go through to figure out what can and cannot be flattened into a consuming class.
 
@@ -107,4 +107,4 @@ has $x;
 has method foo () { ... }
 ```
 
-However, we omit the `has` because this is the common case. Whether or not Cor will support `has method ...` syntax is unknown at this time.
+However, we omit the `has` because this is the common case. Whether or not Corinna will support `has method ...` syntax is unknown at this time.

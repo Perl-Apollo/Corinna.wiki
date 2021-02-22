@@ -28,7 +28,7 @@ Not passing any of these to the constructor means the value may not be passed to
 
 Nothing is set in stone.
 
-1. All Cor constructors take a an even-sized list of named arguments.
+1. All Corinna constructors take a an even-sized list of named arguments.
 2. A single argument hashref, as allowed in Moose, is _not_ allowed unless a `CONSTRUCT` phase intercepts it and rewrites it to an even-sized list.
 3. The constructor is named `new`.
 4. Slots (instance variables) are assigned values from constructor arguments according to their corresponding `:new(...)` attributes. This is done internally via the `NEW` method.

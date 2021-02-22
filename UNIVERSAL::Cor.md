@@ -2,13 +2,13 @@
 
 # `UNIVERSAL::Cor`
 
-All classes in Cor inherit implicitly from `UNIVERSAL::Cor`. This class, in turn, inherits from `UNIVERSAL`. This is to ensure Cor OO does not break non-Cor OO.
+All classes in Corinna inherit implicitly from `UNIVERSAL::Cor`. This class, in turn, inherits from `UNIVERSAL`. This is to ensure Corinna OO does not break non-Corinna OO.
 
 ```perl
-abstract class UNIVERSAL::Cor isa UNIVERSAL {...}
+abstract class UNIVERSAL::Corinna isa UNIVERSAL {...}
 ```
 
-But this might mean that I can't inherit from non-Cor classes. If I want a Cor class to inherit from [HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple) to provide a better interface, I can't, but I can fake it via delegation:
+But this might mean that I can't inherit from non-Corinna classes. If I want a Corinna class to inherit from [HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple) to provide a better interface, I can't, but I can fake it via delegation:
 
 ```perl
 has $file   :new :isa(FileName);
@@ -17,10 +17,10 @@ has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($
 
 # `UNIVERSAL::Cor`
 
-This is a first-pass suggestion of the Cor object behavior. It does provide a lot of behavior, but hopefully with sensible defaults that are easy to override. In particular, it might be nice to have the `to_string` be automatically called when the object is stringified. No more manual string overloading!
+This is a first-pass suggestion of the Corinna object behavior. It does provide a lot of behavior, but hopefully with sensible defaults that are easy to override. In particular, it might be nice to have the `to_string` be automatically called when the object is stringified. No more manual string overloading!
 
 ```perl
-abstract class UNIVERSAL::Cor v0.01 {
+abstract class UNIVERSAL::Corinna v0.01 {
     method new(%args)   { ... }
     method can (@method_names) { ... }  # Returns true if invocant provides all listed methods
     method does (@role_names)  { ... }  # Returns true if invocant consumes all listed roles
@@ -50,7 +50,7 @@ abstract class UNIVERSAL::Cor v0.01 {
 
 ## `to_string()`
 
-Overloaded stringification of Cor classes is assumed and the `to_string` method will be called automatically. It behaves like the current object stringification, but is easy to override in a subclass.
+Overloaded stringification of Corinna classes is assumed and the `to_string` method will be called automatically. It behaves like the current object stringification, but is easy to override in a subclass.
 
 ## `clone(%args)`
 
@@ -96,32 +96,32 @@ For `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` phases, see [Constructors](https
 
 Note: we want to have backwards compatibility, but for the first pass, there are issues with it and will complicate our work.
 
-Every time I've tried to construct a scenario where we can safely inherit from non-Cor classes, things are difficult. If you inherit from one, your base class is now `UNIVERSAL`, not `UNIVERSAL::Cor` and everything blows up.
+Every time I've tried to construct a scenario where we can safely inherit from non-Corinna classes, things are difficult. If you inherit from one, your base class is now `UNIVERSAL`, not `UNIVERSAL::Cor` and everything blows up.
 
-Or you can inherit from a non-Cor class and maybe have Perl walk the inheritance chain until it finds all parent classes inheriting from `UNIVERSAL` and swap that with `UNIVERSAL::Cor`. But then those "non-Cor" classes just might provide methods which override the `UNIVERSAL::Cor` methods and all sorts of lovely breakage occurs. Inheritance is a mess (which is why Dr. Alan Kay, the inventor of the term "Object Oriented", doesn't really consider inheritance to be a core thing needed for OO).
+Or you can inherit from a non-Corinna class and maybe have Perl walk the inheritance chain until it finds all parent classes inheriting from `UNIVERSAL` and swap that with `UNIVERSAL::Cor`. But then those "non-Cor" classes just might provide methods which override the `UNIVERSAL::Cor` methods and all sorts of lovely breakage occurs. Inheritance is a mess (which is why Dr. Alan Kay, the inventor of the term "Object Oriented", doesn't really consider inheritance to be a core thing needed for OO).
 
 So I _thought_ we could do this:
 
 ```perl
-abstract class UNIVERSAL::Cor isa UNIVERSAL does UNIVERSAL::Role::Cor {...}
+abstract class UNIVERSAL::Corinna isa UNIVERSAL does UNIVERSAL::Role::Corinna {...}
 ```
 
-And put most of the behavior in `UNIVERSAL::Role::Cor` and inheriting from a non-Cor class becomes this:
+And put most of the behavior in `UNIVERSAL::Role::Cor` and inheriting from a non-Corinna class becomes this:
 
 ```perl
-class HTML::TokeParser::Cor isa HTML::TokeParser::Simple does UNIVERSAL::Role::Cor { ... }
+class HTML::TokeParser::Corinna isa HTML::TokeParser::Simple does UNIVERSAL::Role::Corinna { ... }
 ```
 
 But that causes other issues. For example, you can't easily override those methods in your class because they're flattened into your class. Or you provide your own methods and you can no longer call the needed parent methods because they're gone.
 
 So, um, maybe have a mixin?
 ```
-class HTML::TokeParser::Cor isa HTML::TokeParser::Simple {
+class HTML::TokeParser::Corinna isa HTML::TokeParser::Simple {
     ...
 }
 ```
 
-Cor sees that the class we're inheriting from does not inherit from `UNIVERSA::Cor`, so it creates an anonymous class that is inserted _between_ the Cor and core class (this is how Ruby mixins work):
+Corinna sees that the class we're inheriting from does not inherit from `UNIVERSA::Cor`, so it creates an anonymous class that is inserted _between_ the Corinna and core class (this is how Ruby mixins work):
 
 ```
 +--------------------------+
@@ -135,7 +135,7 @@ Cor sees that the class we're inheriting from does not inherit from `UNIVERSA::C
              ^
              |
 +--------------------------+
-|   HTML::TokeParser::Cor  |
+|   HTML::TokeParser::Corinna  |
 +--------------------------+
 ```
 
@@ -143,15 +143,15 @@ It is the `Cor::Mixin::` class that would consume the `UNIVERSAL::Role::Cor` rol
 
 And that means we have a curious situation where the universal abstract base class is inheriting from `HTML::TokeParser::Simple` and if that doesn't look like a big bucket of bugs waiting to happen, you've never programmed before.
 
-## UNIVERSAL::Cor methods
+## UNIVERSAL::Corinna methods
 
-But, people (understandably) want back-compat, so we have that silent "anonymous" class sitting between the Cor and non-Cor classes, but that means we have methods the non-Cor classes don't know about and when it calls the `->parents` method and gets something back which is radically different from what it expected, **BOOM**!
+But, people (understandably) want back-compat, so we have that silent "anonymous" class sitting between the Corinna and non-Corinna classes, but that means we have methods the non-Corinna classes don't know about and when it calls the `->parents` method and gets something back which is radically different from what it expected, **BOOM**!
 
 Or we take all of those methods out and shove them safely into our meta object, but now if the _Cor_ class wants to override them, it has to subclass the metaclass to provide new behavior and override the `meta` method to return the new subclass. So you have two classes for every class you want to write! What a damned headache!
 
 ## Destructors
 
-But let's look at destructors. Let's assume your Cor code has a `DESTRUCT` phase. The non-Cor code might or might not have a `DESTROY` method. You don't know if it does and the whole _point_ of OO is encapsulation (or isolation) and having to know internal details of an object is not a good thing. Further, even if the parent class does or does not have a destructor, there's no guarantee that this won't change in the future because its existence is generally not part of the class contract.
+But let's look at destructors. Let's assume your Corinna code has a `DESTRUCT` phase. The non-Corinna code might or might not have a `DESTROY` method. You don't know if it does and the whole _point_ of OO is encapsulation (or isolation) and having to know internal details of an object is not a good thing. Further, even if the parent class does or does not have a destructor, there's no guarantee that this won't change in the future because its existence is generally not part of the class contract.
 
 So let's look at this:
 
@@ -170,14 +170,14 @@ class Child isa Parent {
 }
 ```
 
-When your `$child` gets destroyed, Cor now has to track completely separate kinds of destructors and probably know to call `DESTRUCT` before `DESTROY`. It used to be that Perl simply called `DESTROY` if it was present and that's that (and remember that `DESTROY` overrides the parent method and you need to call the parent manually if you need to, another delightful encapsulation violation). But in Cor, it would call `DESTRUCT` and walk _up_ the inheritance tree to call all other `DESTRUCT` methods, creating a destruction object to pass to each one. The Cor needs to know about the _old_ type of OO and hunt for a `DESTROY` method and call that.
+When your `$child` gets destroyed, Corinna now has to track completely separate kinds of destructors and probably know to call `DESTRUCT` before `DESTROY`. It used to be that Perl simply called `DESTROY` if it was present and that's that (and remember that `DESTROY` overrides the parent method and you need to call the parent manually if you need to, another delightful encapsulation violation). But in Cor, it would call `DESTRUCT` and walk _up_ the inheritance tree to call all other `DESTRUCT` methods, creating a destruction object to pass to each one. The Corinna needs to know about the _old_ type of OO and hunt for a `DESTROY` method and call that.
 
 This means that putting any sort of cleanup behavior in `UNIVERSAL::Cor::DESTRUCT` would be a ticking timebomb because if that really did handle all of the cleanup itself, it could possibly render the invocant unsafe before we can call the parent `DESTROY` methods. I've looked at various ways of dealing with this and all of them kind of suck.
 
 ## Constructors
 
-If Cor inherits from non-Cor, what happens with the parent constructor call? Does Cor know to call the parent `new` method? It should, but what does it get back? A blessed hash, probably. Maybe something else. Cor ultimately would like to move away from blessed hashes, but it's not clear what that would mean if we're already using them all over the place.
+If Corinna inherits from non-Cor, what happens with the parent constructor call? Does Corinna know to call the parent `new` method? It should, but what does it get back? A blessed hash, probably. Maybe something else. Corinna ultimately would like to move away from blessed hashes, but it's not clear what that would mean if we're already using them all over the place.
 
 ## MOP
 
-Or consider the heuristics of trying to fetch a list of methods from the MOP. You can't tell what is a method or not in Perl because they're all subroutines that, by happenstance, assume the invocant is their first argument. So inheriting from non-Cor means that your MOP quite possibly becomes needlessly complex with heuristics to deal with this very common case. Probably more time would be spent fixing those heuristics for non-Cor than in developing Cor.
+Or consider the heuristics of trying to fetch a list of methods from the MOP. You can't tell what is a method or not in Perl because they're all subroutines that, by happenstance, assume the invocant is their first argument. So inheriting from non-Corinna means that your MOP quite possibly becomes needlessly complex with heuristics to deal with this very common case. Probably more time would be spent fixing those heuristics for non-Corinna than in developing Cor.

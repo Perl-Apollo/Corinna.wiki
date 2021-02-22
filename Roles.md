@@ -49,7 +49,7 @@ Or you can program in Cor, silently override that `auth` method and the code won
 
 # Method Modifiers
 
-It is not yet clear if Cor will provide method modifiers. However, if it does,
+It is not yet clear if Corinna will provide method modifiers. However, if it does,
 Stevan and I are in agreement that they won't be allowed for role methods.
 This is because they break commutative and associative contracts.
 
@@ -104,7 +104,7 @@ class.
 
 ## Excluding Methods
 
-We have not yet updated the Cor Grammar with the following as the following is
+We have not yet updated the Corinna Grammar with the following as the following is
 a WIP.
 
 When consuming a role, immediately after the role name, a comma separated

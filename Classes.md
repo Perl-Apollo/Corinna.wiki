@@ -4,7 +4,7 @@
 
 # Classes
 
-Based off of [our grammar](https://github.com/Ovid/Cor/wiki/Cor-Grammar), declaring a Cor class can be as simple as:
+Based off of [our grammar](https://github.com/Ovid/Cor/wiki/Cor-Grammar), declaring a Corinna class can be as simple as:
 
 ```perl
 class Foo {}
@@ -56,26 +56,26 @@ We are considering allowing a "descriptor" before the class keyword. Currently, 
 
 In the class declaration (the first line), the every namespace listed is allowed to have a version number after it. For the class declaration, this is the version of the class. For the parents or roles, this is the minimum version of the class which is required.
 
-Versions in Cor are defined as `VERSION ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}`. This raises some questions.
+Versions in Corinna are defined as `VERSION ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}`. This raises some questions.
 
-* What if we inherit from a non-Cor class which uses a different version scheme?
-* Same question for roles if we allow consumption of non-Cor roles.
+* What if we inherit from a non-Corinna class which uses a different version scheme?
+* Same question for roles if we allow consumption of non-Corinna roles.
 * How do we pin an exact version?
 * How do we omit unwanted versions?
 * Do we care about module authority?
 
 [A single version scheme is highly desirable](https://xdg.me/blog/version-numbers-should-be-boring/) and I believe that my version scheme, as presented, is possibly too limited.
 
-# Cor Behavior
+# Corinna Behavior
 
-Classes in Cor have the following behaviors:
+Classes in Corinna have the following behaviors:
 
 * Inherits by default from `UNIVERSAL::Cor`
-* Cannot inherit from non-Cor classes
+* Cannot inherit from non-Corinna classes
 * Use [C3 method resolution](https://en.wikipedia.org/wiki/C3_linearization)
 * Allows multiple inheritance (reluctantly)
 
-**Note**: originally we wrote that Cor should be allowed to inherit from non-Cor classes. However, this caused so many design problems that it's probably a very bad idea. Instead, if you want to fake inheritance, use an attribute and delegate (this syntax:
+**Note**: originally we wrote that Corinna should be allowed to inherit from non-Corinna classes. However, this caused so many design problems that it's probably a very bad idea. Instead, if you want to fake inheritance, use an attribute and delegate (this syntax:
 
 ```perl
 has $file   :new :isa(FileName);
@@ -84,4 +84,4 @@ has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($
 
 # `UNIVERSAL::Cor`
 
-The Cor base class. Moved to [UNIVERSAL::Cor](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).
+The Corinna base class. Moved to [UNIVERSAL::Cor](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).

@@ -3,7 +3,7 @@
 # Phases
 
 Just as Perl code has `BEGIN`, `CHECK`, `INIT`, and other "pseudo subs" that
-fire at different times, so too does Cor have class "phases". These special
+fire at different times, so too does Corinna have class "phases". These special
 "pseudo-methods" are called at particular times in the instance lifecyle.
 
 Every phase except `CONSTRUCT` has access to the `$self` variable. The phases
@@ -19,7 +19,7 @@ are called in the following order:
 
 # Single Inheritance
 
-Note that the following assumes that Cor is single inheritance. We may allow
+Note that the following assumes that Corinna is single inheritance. We may allow
 multiple inheritance for a later release of Cor, but for the first pass, roles
 provide a suitable replacement for MI.
 

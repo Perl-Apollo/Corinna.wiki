@@ -75,7 +75,7 @@ Enter `Cor`
 
 # Cor
 
-This Cor class does what the Moose and raw Perl does:
+This Corinna class does what the Moose and raw Perl does:
 
 ```perl
 class Customer {
@@ -84,7 +84,7 @@ class Customer {
 }
 ```
 
-It has numerous advantages over core Perl and Moo/se, but let's implement a naïve [LRU cache](https://www.geeksforgeeks.org/lru-cache-implementation/) in Cor to see what's going on.
+It has numerous advantages over core Perl and Moo/se, but let's implement a naïve [LRU cache](https://www.geeksforgeeks.org/lru-cache-implementation/) in Corinna to see what's going on.
 
 ```perl
 class Cache::LRU {
@@ -154,7 +154,7 @@ sub get {
 1;
 ```
 
-_Note: every example of a class that I've written in Cor has been shorter and easier to read than either core Perl or Moo/se._
+_Note: every example of a class that I've written in Corinna has been shorter and easier to read than either core Perl or Moo/se._
 
 First, let's look at the cache declaration:
 
@@ -164,7 +164,7 @@ First, let's look at the cache declaration:
 ```
 
 `has $cache` is similar to `my $cache`, except that it declares an _instance_
-variable and is only valid inside of a Cor block.
+variable and is only valid inside of a Corinna block.
 
 Because there is no variant of a `:new` attribute, this says "this is private
 and you may not pass it via the constructor".
@@ -233,7 +233,7 @@ your data, you must design your class to be subclassable.
 
 # Goals
 
-The goals of Cor are simple:
+The goals of Corinna are simple:
 
 * Bring modern OO to the Perl code
 * Still feel like Perl
@@ -246,7 +246,7 @@ small enough that it's attractive to P5P with less room for arguments. Second,
 if we juggle too many moving parts and we discover a terrible problem in our
 foundation, we might paint ourselves in a corner. So let's not do that.
 
-It's worth noting that the expressiveness of Cor is almost on par with that of
+It's worth noting that the expressiveness of Corinna is almost on par with that of
 Raku and is far, far clearer than most other languages. If done properly, Cor
 provides an OO model people would actually want to program in. And it may even
 provide us a road to a future Perl. Imagine this:

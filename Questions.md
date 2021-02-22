@@ -12,7 +12,7 @@ distinguish between an intentional undefined value and and an unset value.
 
 [Resolved, for now](https://github.com/Ovid/Cor/issues/13).
 
-In general, Cor wants immutable objects. In practice, sometimes this is
+In general, Corinna wants immutable objects. In practice, sometimes this is
 _hard_. For example, in the case of a Binary Tree, you want to be able to add
 a new node. Let's imagine an integer tree. How might we use that?
 
@@ -98,7 +98,7 @@ has $left :reader :writer :isa('BinaryTree');
 ```
 
 For the above, we have to allow the writer to accept a raw value or a binary
-tree. Cor is not (at this time) offering coercions or triggers. Further, given
+tree. Corinna is not (at this time) offering coercions or triggers. Further, given
 that so many languages have no problem with this, it's clearly not a
 requirement that we have coercions or triggers.
 
@@ -114,7 +114,7 @@ method set_left($child) { ... }
 
 I mean, that's clear, but Perl developers _really_ want to overload attributes
 to be both readers and writers. Having `left()` and `set_left()` isn't
-popular at all and Cor isn't going to satisfy anyone if we forbid one of the
+popular at all and Corinna isn't going to satisfy anyone if we forbid one of the
 most common Perl idioms.
 
 ## Failure #3: Argument List checking
@@ -146,7 +146,7 @@ method left($value=undef) {
 }
 ```
 
-But that's falling back to the `@_` array. This is legacy cruft that Cor is
+But that's falling back to the `@_` array. This is legacy cruft that Corinna is
 trying to leave behind. It's a constant source of bugs in Perl and having to
 _check_ the number of arguments is ridiculous in 2020 (the year I'm writing
 this).
@@ -170,12 +170,12 @@ method left ($child) {
 }
 ```
 
-Well, that's method overloading in disguise. What if Cor had a special-case
+Well, that's method overloading in disguise. What if Corinna had a special-case
 _just this once_ (famous last words)? If `left` is called without arguments,
 we received the value of `$left`, but if it's called _with_ arguments, we try
 to dispatch it to the `left` method.
 
-Internally that might be what Cor does anyway, but in this case, we're
+Internally that might be what Corinna does anyway, but in this case, we're
 explicit about overloading the writer by providing our own implementation.
 
 And that might imply that this is illegal (supplying the method when you
