@@ -63,7 +63,7 @@ For example, from the `Cache::LRU` code above:
     has $created :reader = time;
 
 The `has` keword declared the _slot variable_ `$created`. This variable contains
-the _slot_ (or data) for this calss. The `:reader` attribute tells the class
+the _slot_ (or data) for this class. The `:reader` attribute tells the class
 that there will be an accessor named `created`:
 
     my $cache = Cache::LRU->new( max_size => 40 );
