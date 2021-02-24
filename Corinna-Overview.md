@@ -74,7 +74,7 @@ below).
 
 # Grammar
 
-To avoid ambiguities in the grammar, we have defined one:
+To avoid ambiguities in the grammar, we have defined one (note that method modifiers may be v2)
 
 ```
 Corinna               ::= CLASS | ROLE
@@ -347,80 +347,6 @@ class Accumulator {
 Further, if there were no `sum()` method in the above class, but the `sum()`
 function was imported, calling `$accumulator->sum` would result in `method not
 found` error.
-
-## Method Modifiers
-
-Any `method` keyword can be prefixed by one of several modifiers. These
-modifiers may be combined into multiple modifiers such as:
-
-```
-has private override method foo ($arg)  { ... }
-common override      method bar ()      { ... }
-```
-
-The `has` and `common` modifiers are mutually exclusive.
-
-### `has`
-
-This is the default and it's optional. It's an instance method.
-
-```
-has method foo() { ... }
-# same as
-method foo() { ... }
-```
-
-### `common`
-
-This is a class method (you can call it at the class level, not just the
-instance level). Class methods can access class data, but not instance data.
-
-```
-common method foo() { ... }
-```
-
-### `override`
-
-This method must override a parent class method. If the parent class responds
-false to `$parent->can($method->name)`, this modifier will throw an exception.
-
-### `private`
-
-This method is file-scoped. It may only be called from the methods actually
-defined in this package. Even methods in consumed roles can not call this
-methods. Subclasses may also not call these methods.
-
-Anything outside of the class defining a private method which attempts to call
-that prviate method will generate a "method not found" error.
-
-```
-       private method some_instance_method () { ... }
-common private method some_class_method    () { ... }
-```
-
-That being said, a subclass can't create a method with the same name as a
-parent private method due to this:
-
-```
-class Parent {
-    private method do_it () { ... }
-    method do_something () {
-        $self->do_it;
-    }
-}
-
-class Child isa Parent {
-    method do_it () { ... }
-}
-```
-
-If you call `my $o = Child->new` and then call `$o->do_something;`, does
-`do_something` call the parent or child `do_it` method? The child doesn't know about
-the parent method, so it's allowed to have a semantically different `do_it`.
-For method resolution, do we make a special case for private methods?
-
-Thus, until (if) we resolve this, we'll need a new type of exception for a
-method you're not allowed to create.
 
 # CONSTRUCT/ADJUST/DESTRUCT Phasers
 
@@ -957,6 +883,85 @@ There are many things we can consider for v2.
 * Authority declarations
 * MOP
 * Trusts
+* All method modifiers (`private`, `common`, etc See below.)
+
+* Runtime role application
+## Method Modifiers
+
+**At the present time, method modifiers are likely v2**
+
+Any `method` keyword can be prefixed by one of several modifiers. These
+modifiers may be combined into multiple modifiers such as:
+
+```
+has private override method foo ($arg)  { ... }
+common override      method bar ()      { ... }
+```
+
+The `has` and `common` modifiers are mutually exclusive.
+
+### `has`
+
+This is the default and it's optional. It's an instance method.
+
+```
+has method foo() { ... }
+# same as
+method foo() { ... }
+```
+
+### `common`
+
+This is a class method (you can call it at the class level, not just the
+instance level). Class methods can access class data, but not instance data.
+
+```
+common method foo() { ... }
+```
+
+### `override`
+
+This method must override a parent class method. If the parent class responds
+false to `$parent->can($method->name)`, this modifier will throw an exception.
+
+### `private`
+
+This method is file-scoped. It may only be called from the methods actually
+defined in this package. Even methods in consumed roles can not call this
+methods. Subclasses may also not call these methods.
+
+Anything outside of the class defining a private method which attempts to call
+that prviate method will generate a "method not found" error.
+
+```
+       private method some_instance_method () { ... }
+common private method some_class_method    () { ... }
+```
+
+That being said, a subclass can't create a method with the same name as a
+parent private method due to this:
+
+```
+class Parent {
+    private method do_it () { ... }
+    method do_something () {
+        $self->do_it;
+    }
+}
+
+class Child isa Parent {
+    method do_it () { ... }
+}
+```
+
+If you call `my $o = Child->new` and then call `$o->do_something;`, does
+`do_something` call the parent or child `do_it` method? The child doesn't know about
+the parent method, so it's allowed to have a semantically different `do_it`.
+For method resolution, do we make a special case for private methods?
+
+Thus, until (if) we resolve this, we'll need a new type of exception for a
+method you're not allowed to create.
+
 
 # Contributors
 
