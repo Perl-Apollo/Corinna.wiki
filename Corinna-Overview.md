@@ -20,7 +20,7 @@ This is a version number for this document. Not for Corinna.
 
 4  2021/02/24
     - Move method modifiers to v2
-  
+
 3  2021/02/22
     - Move multiple features to "v2"
         - `:lazy` attributes for slots
@@ -53,7 +53,7 @@ its features.
 ```perl
 class Cache::LRU {
     use Hash::Ordered;
-    
+
     common $num_caches :reader               = 0;
     has    $cache      :handles(get) :builder;
     has    $max_size   :new          :reader = 20;
@@ -72,7 +72,7 @@ class Cache::LRU {
     method set ( $key, $value ) {
         if ( $cache->exists($key) ) {
             $cache->delete($key);
-        } 
+        }
         elsif ( $cache->keys > $max_size ) {
             $cache->shift;
         }
@@ -118,7 +118,7 @@ CLASS             ::= DESCRIPTOR? 'class' NAMESPACE
 DESCRIPTOR        ::= 'abstract'
 ROLE              ::= 'role' NAMESPACE
                       DECLARATION ROLE_BLOCK
-NAMESPACE         ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
+NAMESPACE         ::= IDENTIFIER { '::' IDENTIFIER } VERSION?
 DECLARATION       ::= { PARENTS | ROLES } | { ROLES | PARENTS }
 PARENTS           ::= 'isa' NAMESPACE  { ',' NAMESPACE }
 ROLES             ::= 'does' NAMESPACE { ',' NAMESPACE } ROLE_MODIFIERS?
@@ -434,7 +434,7 @@ class Box {
         return %args;
     }
 
-    # called after initialization. 
+    # called after initialization.
     # yes, this example is silly
     ADJUST (%args) { # same arguments as CONSTRUCT accepts, not returns
         if (exists $ENV{MAX_VOLUME} && $volume > $ENV{MAX_VOLUME}) {
@@ -495,7 +495,7 @@ values in the `CONSTRUCT` phaser:
 CONSTRUCT (%args) {
     if ( exists $args{side} ) {
         # you still probably want a check for something like
-        # if ( 1 == keys %args ) { ... } 
+        # if ( 1 == keys %args ) { ... }
         my $length    = delete $args{side};
         $args{height} = $length;
         $args{width}  = $length;
@@ -906,7 +906,7 @@ Watch this space ...
 
 There are many things we can consider for v2.
 
-* `:lazy` attributes for slots 
+* `:lazy` attributes for slots
 * `ADJUST` and `CONSTRUCT` for roles
 * Authority declarations
 * MOP
