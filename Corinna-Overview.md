@@ -936,9 +936,10 @@ false to `$parent->can($method->name)`, this modifier will throw an exception.
 
 ### `private`
 
-This method is file-scoped. It may only be called from the methods actually
-defined in this package. Even methods in consumed roles can not call this
-methods. Subclasses may also not call these methods.
+This method is block-scoped for the current class. This means it may only be
+called from the methods actually defined in this class and file. Even methods
+in consumed roles can not call this methods. Subclasses may also not call
+these methods.
 
 Anything outside of the class defining a private method which attempts to call
 that prviate method will generate a "method not found" error.
