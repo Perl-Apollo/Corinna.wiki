@@ -986,7 +986,7 @@ those I've left out.
 5.  2021/02/26
 
 - Add version number and Changes section
-- Remove :clearer. Internally we just just undef the variable
+- Remove :clearer. Internally we just just set the variable to what's needed
 - Change the focus of this document to v0.01.0, not v1.0.0
 
 ---
