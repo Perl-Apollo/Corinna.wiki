@@ -9,40 +9,8 @@ this document should be considered the correct one.
 
 This is "Corinna Overvew Version 4
 
-This is a version number for this document. Not for Corinna.
-
-# Changes
-
-5  2021/02/26
-
-- Add version number and Changes section
-- Remove :clearer. Internally we just just undef the variable
-- Change the focus of this document to v0.01.0, not v1.0.0
-
-4  2021/02/24
-
-- Move method modifiers to v2
-
-3  2021/02/22
-
-- Move multiple features to "v2"
-    - `:lazy` attributes for slots
-    - `ADJUST` and `CONSTRUCT` for roles
-    - Authority declarations
-    - MOP
-    - Trusts
-
-2  2021/02/21
-
-- Clarify DESTRUCT and ADJUST call order
-- Create better BUILDARGS example
-- Allow `has @var` and `has %var` if there are no attributes
-- Updated UNIVERSAL::Cor description
-
-1  2021/02/21
-
-- Corinna Overview document
-- Officially named "Cor" to "Corinna"
+This is a version number for this document. Not for Corinna. "Changes" are
+listed near the end of this document.
 
 # Name
 
@@ -1011,3 +979,45 @@ those I've left out.
 * Sawyer X
 * Stevan Little
 * Toby Inkster
+
+
+# Changes
+
+5.  2021/02/26
+
+- Add version number and Changes section
+- Remove :clearer. Internally we just just undef the variable
+- Change the focus of this document to v0.01.0, not v1.0.0
+
+---
+
+4.  2021/02/24
+
+- Move method modifiers to v2
+
+---
+
+3.  2021/02/22
+
+- Move multiple features to "v2"
+    - `:lazy` attributes for slots
+    - `ADJUST` and `CONSTRUCT` for roles
+    - Authority declarations
+    - MOP
+    - Trusts
+
+---
+
+2.  2021/02/21
+
+- Clarify DESTRUCT and ADJUST call order
+- Create better BUILDARGS example
+- Allow `has @var` and `has %var` if there are no attributes
+- Updated UNIVERSAL::Cor description
+
+---
+
+1.  2021/02/21
+
+- Corinna Overview document
+- Officially named "Cor" to "Corinna"
