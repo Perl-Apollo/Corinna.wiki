@@ -1,7 +1,7 @@
 # Disclaimer
 
 This is intended to be the "canonical" description of Corinna behavior for
-Corinna version v.0.01.0. It's now intended to be a guide towards an MVP, not
+Corinna version v.0.1.0. It's now intended to be a guide towards an MVP, not
 a full-and-complete guide to Corinna. If other documents on the wiki disagree,
 this document should be considered the correct one.
 
@@ -115,7 +115,7 @@ SIGNATURE        ::= METHODNAME '(' current sub argument structure + extra work 
 METHODNAMES      ::= METHODNAME { METHODNAME }
 METHODNAME       ::= [a-zA-Z_]\w*
 METHOD_MODIFIERS ::= METHOD_MODIFIER { METHOD_MODIFIER }
-METHOD_MODIFIER  ::= 'has' | 'private' | 'overrides' | 'multi' | 'common'
+METHOD_MODIFIER  ::= 'has' | 'private' | 'overrides' | 'multi' | 'common' | 'abstract'
 ```
 
 Note that because the `BLOCK` contains Perl, we've, er, punted a bit on that
@@ -779,7 +779,7 @@ automatically called when the object is stringified. No more manual string
 overloading.
 
 ```perl
-abstract class UNIVERSAL::Corinna v0.01 {
+abstract class UNIVERSAL::Corinna v0.1.0 {
     method new(%args)   { ... }
     method can ($method_name)  { ... }  # Returns a subref
     method does ($role_name)   { ... }  # Returns true if invocant consumes listed role
@@ -895,8 +895,8 @@ Any `method` keyword can be prefixed by one of several modifiers. These
 modifiers may be combined into multiple modifiers such as:
 
 ```
-has private override method foo ($arg)  { ... }
-common override      method bar ()      { ... }
+has private overrides method foo ($arg)  { ... }
+common overrides      method bar ()      { ... }
 ```
 
 The `has` and `common` modifiers are mutually exclusive.
@@ -918,6 +918,15 @@ instance level). Class methods can access class data, but not instance data.
 
 ```
 common method foo() { ... }
+```
+
+### `abstract`
+
+This method must be overridden in a subclass. It's a compile-time failure
+if it is  not. Can only be declared in an abstract class.
+
+```
+abstract method fumigate($args);
 ```
 
 ### `override`
@@ -987,7 +996,7 @@ those I've left out.
 
 - Add version number and Changes section
 - Remove :clearer. Internally we just just set the variable to what's needed
-- Change the focus of this document to v0.01.0, not v1.0.0
+- Change the focus of this document to v0.1.0, not v1.0.0
 
 ---
 
