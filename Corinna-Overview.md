@@ -1,8 +1,43 @@
 # Disclaimer
 
-This is intended to be the "canonical" description of Corinna behavior. If
-other documents on the wiki disagree, this document should be considered the
-correct one.
+This is intended to be the "canonical" description of Corinna behavior for
+Corinna version v.0.01.0. It's now intended to be a guide towards an MVP, not
+a full-and-complete guide to Corinna. If other documents on the wiki disagree,
+this document should be considered the correct one.
+
+# VERSION
+
+This is "Corinna Overvew Version 4
+
+This is a version number for this document. Not for Corinna.
+
+# Changes
+
+4  2021/02/26
+    - Add version number and Changes section
+    - Remove :clearer. Internally we just just undef the variable
+    - Change the focus of this document to v0.01.0, not v1.0.0
+
+4  2021/02/24
+    - Move method modifiers to v2
+  
+3  2021/02/22
+    - Move multiple features to "v2"
+        - `:lazy` attributes for slots
+        - `ADJUST` and `CONSTRUCT` for roles
+        - Authority declarations
+        - MOP
+        - Trusts
+
+2  2021/02/21
+    - Clarify DESTRUCT and ADJUST call order
+    - Create better BUILDARGS example
+    - Allow `has @var` and `has %var` if there are no attributes
+    - Updated UNIVERSAL::Cor description
+
+1  2021/02/21
+    - Corinna Overview document
+    - Officially named "Cor" to "Corinna"
 
 # Name
 
@@ -223,7 +258,6 @@ See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom
 |---|---|---|
 | `:builder`, `:builder($name)` | Creates a builder for the slot. | Conflicts: `=` defaults |
 | `:weak` | Weakens the variable in the slot | N/A |
-| `:clearer` | Clears the slots. Sets it to `undef` if no default value | Makes no sense without `:reader`? |
 
 ## Valid Combinations
 
@@ -238,17 +272,12 @@ Note that all of these allow the `:name(identifier) attribute.
 | has $x :reader; | No | Yes |
 | has $x :new; | Yes | No |
 | has $x; | No | No |
-| has $x :reader :clearer; | No | Yes |
 | has $x :reader :new; | Yes | Yes |
 | has $x :reader ; | No | Yes |
 | has $x :builder ; | No | No |
 | has $x = $default; | No | No |
-| has $x :reader :new :clearer; | Yes | Yes |
-| has $x :reader :clearer; | No | Yes |
 | has $x :reader :builder ; | No | Yes |
 | has $x :reader = $default; | No | Yes |
-| has $x :reader :builder :clearer; | No | Yes |
-| has $x :reader :clearer = $default; | No | Yes |
 
 ## Illegal:
 
@@ -256,7 +285,6 @@ We're working hard to ensure that you _can't_ create an illegal set of attribute
 
 * `:builder` and `= $default`
 * `:builder` or `= $default` with `:new`
-* `:clearer` without `:reader` (do we really care about this?)
 
 ## Detailed Slot Semantics
 
@@ -961,7 +989,6 @@ For method resolution, do we make a special case for private methods?
 
 Thus, until (if) we resolve this, we'll need a new type of exception for a
 method you're not allowed to create.
-
 
 # Contributors
 
