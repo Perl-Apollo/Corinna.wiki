@@ -7,7 +7,7 @@ this document should be considered the correct one.
 
 # VERSION
 
-This is "Corinna Overvew Version 4
+This is "Corinna Overvew Version 6
 
 This is a version number for this document. Not for Corinna. "Changes" are
 listed near the end of this document.
@@ -303,10 +303,13 @@ their defining `has` are lexically scoped to the block of the base class.
 # Methods
 
 Methods, unlike subroutines, must be called on classes or instances and have
-an implicit `$class` (for `common` methods) or `$self` (for non-`common`
-methods) variable injected into their scope. Until and unless we include a
-`multi` modifier (v2 at the soonest), it will be illegal to ever declare for a
-given class more than one method with the same name).
+an implicit `$class` (for `common` methods) or both `$class` and `$self` (for
+non-`common` methods) variable injected into their scope. Until and unless we
+include a `multi` modifier (v2 at the soonest), it will be illegal to ever
+declare for a given class more than one method with the same name).
+
+If you define `my $self` or `my $class` inside of a method which has those
+methods injected, you should get a "redefined" warning.
 
 Instance methods are declared with the `method` keyword.
 
@@ -992,6 +995,14 @@ those I've left out.
 
 
 # Changes
+
+6.  2021/02/27
+
+- Instance methods have both `$self` and `$class` injected.
+- Redeclaring `$self` and/or `$class` in methods which already have that
+  should generated a "redefined" warning
+
+---
 
 5.  2021/02/26
 
