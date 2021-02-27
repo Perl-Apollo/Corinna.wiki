@@ -14,7 +14,7 @@ Note that the `isa($type)` syntax is still up for debate.
 * [Point Object and Subclassing](#point-object-and-subclassing)
 * [Binary Tree](#binary-tree)
 * [Bank Account](#bank-account)
-* [CONSTRUCT, ADJUST, and DESTRUCT (BUILDARGS and BUILD)](#construct-adjust-and-destruct-buildargs-and-build)
+* [CONSTRUCT, ADJUST, and DESTRUCT (BUILDARGS and BUILD)](#construct--adjust-and-destruct-buildargs-and-build)
 * [Inheriting from non-Corinna classes](#inheriting-from-non-cor-classes)
 * [Attributes: No public reader](#attributes-no-public-reader)
 * [Attributes: Read only](#attributes-read-only)
@@ -264,17 +264,19 @@ class Box {
 
     # called before initialization. No instance variable has a value at this
     # time.
-    CONSTRUCT (@args) {
-        if ( @args == 1 ) {
-            my $num = $args[0];
-            @args = map { $_ => $num } qw<height width depth>;
+    CONSTRUCT (%args) {
+        if ( exists $args{side} ) {
+            my $length    = delete $args{sides};
+            $args{height} = $length;
+            $args{width}  = $length;
+            $args{depth}  = $length;
         }
-        return @args;
+        return %args;
     }
 
     # called after initialization. 
     # yes, this example is silly
-    ADJUST (@args) { # same arguments as CONSTRUCT
+    ADJUST (%args) { # same arguments as CONSTRUCT accepts, not returns
         if (exists $ENV{MAX_VOLUME} && $volume > $ENV{MAX_VOLUME}) {
             croak("$volume is too big! Too big! This ain't gonna work!");
         }
@@ -292,7 +294,7 @@ With the above, you can create a box and a cube (a box with all sides equal):
 ```perl
 say Box->num_boxes;   # 0
 my $box  = Box->new( height => 7, width => 3, depth => 42.2 );
-my $cube = Box->new(3); 
+my $cube = Box->new(side => 3); 
 say Box->num_boxes;   # 2
 say $box->num_boxes;  # 2
 say $cube->num_boxes; # 2
