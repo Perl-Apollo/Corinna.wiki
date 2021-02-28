@@ -2,6 +2,11 @@
 
 "Good enough" is not good enough.
 
+# README
+
+Please read the [README](https://github.com/Ovid/Cor/blob/master/README.md) to
+understand the overall approach here.
+
 # Corinna
 
 Corinna, previously called “Cor” is nothing less than an attempt to not only
