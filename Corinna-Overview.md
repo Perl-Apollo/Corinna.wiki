@@ -1,3 +1,7 @@
+# Title
+
+Corinna MVP (Minimum Viable Product)
+
 # Disclaimer
 
 This is intended to be the "canonical" description of Corinna behavior for
@@ -7,7 +11,7 @@ this document should be considered the correct one.
 
 # VERSION
 
-This is "Corinna Overvew Version 6
+This is Corinna MVP Version 7
 
 This is a version number for this document. Not for Corinna. "Changes" are
 listed near the end of this document.
@@ -28,7 +32,7 @@ class Cache::LRU {
     use Hash::Ordered;
 
     common $num_caches :reader               = 0;
-    has    $cache      :handles(get) :builder;
+    has    $cache      :handles(get)         = Hash::Ordered->new;
     has    $max_size   :new          :reader = 20;
     has    $created    :reader               = time;
 
@@ -39,8 +43,6 @@ class Cache::LRU {
     }
     ADJUST   (%args)        { $num_caches++ }
     DESTRUCT ($destruction) { $num_caches-- }
-
-    method _build_cache () { Hash::Ordered->new }
 
     method set ( $key, $value ) {
         if ( $cache->exists($key) ) {
@@ -65,6 +67,8 @@ avoid ambiguity, here is some terminology specific to Corinna:
   a given slot.
 * Slot modifiers: alternative ways of declaring a slot that have different
   meanings
+* `OBJECT` type: Calling `ref $corinna_object` should return `OBJECT`, a new
+  reftype.
 
 For example, from the `Cache::LRU` code above:
 
@@ -158,7 +162,7 @@ the slot. It's the slot attributes which handle everything else.
 * Forbidden in the constructor
 * Has no public reader or writer
 
-`has $x = $value;` supplies a default value. See also `:builder` below.
+`has $x = $value;` supplies a default value.
 
 Note that slots are lexically bound and cannot be seen in subclasses or in
 consumed role methods.
@@ -223,15 +227,6 @@ more complicated internal code.
 
 See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom-writers) for more explanation.
 
-## Data Modification
-
-(Arguably, the `:writer` attribute could go here)
-
-| Attribute | Meaning | Notes |
-|---|---|---|
-| `:builder`, `:builder($name)` | Creates a builder for the slot. | Conflicts: `=` defaults |
-| `:weak` | Weakens the variable in the slot | N/A |
-
 ## Valid Combinations
 
 The above seems to simplify this work quite a bit. Assuming `:writer` to be a
@@ -247,17 +242,8 @@ Note that all of these allow the `:name(identifier) attribute.
 | has $x; | No | No |
 | has $x :reader :new; | Yes | Yes |
 | has $x :reader ; | No | Yes |
-| has $x :builder ; | No | No |
 | has $x = $default; | No | No |
-| has $x :reader :builder ; | No | Yes |
 | has $x :reader = $default; | No | Yes |
-
-## Illegal:
-
-We're working hard to ensure that you _can't_ create an illegal set of attributes for a slot, but we still have a few).
-
-* `:builder` and `= $default`
-* `:builder` or `= $default` with `:new`
 
 ## Detailed Slot Semantics
 
@@ -308,6 +294,9 @@ non-`common` methods) variable injected into their scope. Until and unless we
 include a `multi` modifier (v2 at the soonest), it will be illegal to ever
 declare for a given class more than one method with the same name).
 
+Calling a method on an `OBJECT` type will tentatively require that the method
+in question be an actual `method` and not a `sub`.
+
 If you define `my $self` or `my $class` inside of a method which has those
 methods injected, you should get a "redefined" warning.
 
@@ -330,7 +319,8 @@ Note that a `$class` variable is injected into the above method.
 
 See "Class and Instance Methods/Slots" for more details.
 
-It's important to note that methods are not subroutines. Thus, this is not a problem in Corinna:
+It's important to note that methods are not subroutines. Thus, this is not a
+problem in Corinna:
 
 ```
 class Accumulator {
@@ -339,7 +329,7 @@ class Accumulator {
     has $numbers :reader = [];
 
     method add_number($number) {
-        push$numbers->@* => $number;
+        push $numbers->@* => $number;
     }
 
     method sum () {
@@ -391,12 +381,7 @@ class Box {
     has $created = time;
     has ( $height, $width, $depth ) :new :reader;
     has $after_construction = time;
-    has $volume :reader :builder;
-
-    # if you leave off 'private', this can be overridden in a subclass
-    private method _build_volume () {
-        return $height * $width * $depth;
-    }
+    has $volume :reader = $height * $width * $depth;
 
     # called before initialization. No instance variable required in the
     # constructor has a value at this
@@ -491,37 +476,33 @@ Let's look at a concrete example:
 ```
     common $num_boxes :reader = 0;
     has $created = time;
-    has $some_var :builder;
+    has $some_var;
 
     has ( $height, $width, $depth ) :new :reader;
 
     has $after_construction = time;
-    has $volume :reader :builder;
+    has $volume :reader = $height * $width * $depth;
     common $answer = 42;
 ```
 
-By the time we get to the line with the `:new` attribute,  `$num_boxes`,
-`$created`.
+By the time we get to the line with the `:new` attribute,  `$some-var` and
+`$created` will be initialized, but `$volume` and `$after_construction` will
+not. Then the `CONSTRUCT` method will be called.
 
-Then `CONSTRUCT` method will be called. If you do not provide one, a copy of
-the default `UNIVERSAL::Cor::CONSTRUCT` phaser will be flattened into your
-class.  If the return value of `CONSTRUCT` does not contain keys for `height`,
-`width`, and `depth`, an error will be thrown. If those keys are present, they
-will be used to assign to their respective slot variables. Any extra keys are
-ignored if you have subclasses as those might be passed to child `CONSTRUCT`
-phasers to initialize them.
+If you do not provide one, default `CONSTRUCT` phaser will be flattened into
+your class.  If the return value of `CONSTRUCT` does not contain keys for
+`height`, `width`, and `depth`, an error will be thrown. If those keys are
+present, they will be used to assign to their respective slot variables. Any
+extra keys are ignored if you have subclasses as those might be passed to
+child `CONSTRUCT` phasers to initialize them.
 
-The `$after_construction` construction variable will not have a value when
-`CONSTRUCT` is called, nor will the $volume.
+As mentioned, the `$after_construction` construction variable will not have a
+value when `CONSTRUCT` is called, nor will the $volume.
 
 The `$answer` variable will not have a value if `CONSTRUCT` is called for the
 _first_ time because this is a class variable. Subsequent calls to `CONSTRUCT`
 will have that variable defined, but it's relying on the value of variables
 without `:new` in the `CONSTRUCT` is not recommended.
-
-Regarding the last point, there is nothing stopping the `:builder` on
-`$other_var` from setting those other variables, but this is strongly not
-recommended.
 
 As an aside, for altering our constructor to accept `side => $value` in
 Moo/se, this is how it might be done:
@@ -945,7 +926,7 @@ in consumed roles can not call this methods. Subclasses may also not call
 these methods.
 
 Anything outside of the class defining a private method which attempts to call
-that prviate method will generate a "method not found" error.
+that private method will generate a "method not found" error.
 
 ```
        private method some_instance_method () { ... }
@@ -976,6 +957,155 @@ For method resolution, do we make a special case for private methods?
 Thus, until (if) we resolve this, we'll need a new type of exception for a
 method you're not allowed to create.
 
+# No :builder for the MVP
+
+For a more detailed background, [read this
+article](https://ovid.github.io/articles/the-problem-with-builder.html).
+
+In short, slots are not encapsulated if children can override the parent value
+and the parent isn't able to ensure that the new value is correct.
+
+People have asked "how can I override a parent attribute in my subclass
+without an overrideable builder?"
+
+There are multiple approaches to this. Here's one.
+
+First, imagine a trivial Moose `Collection` class that allows you to call
+`_build__index`. The example is silly, but it makes it easy to demonstrate
+the issue. Further, people might argue that you _shouldn't_ do this, but in
+reality people do this sort of thing all the time, so let's at least make it
+safer.
+
+In our example, if a child overrides `_build__index` to return a value
+_greater_ than the number of elements in `items`, this class is broken (if
+it's not immediately obvious why, then that should be a clue as to why
+overridding parent slots is a bad idea).
+
+```perl
+package Collection {
+    use Moose;
+
+    # this is a personal module which gives me a "saner" Perl
+    # environment
+    use Less::Boilerplate;
+    use Types::Standard qw(Int ArrayRef);
+    has _index => (
+        is      => 'rw',
+        isa     => Int->where('$_ >= 0'),
+        builder => '_build__index',
+    );
+
+    # default, but maybe someone wants a different default
+    sub _build__index { 0 }
+
+    has items => (
+        is       => 'ro',
+        isa      => ArrayRef,
+        required => 1,
+    );
+
+    sub BUILD ( $self, @ ) {
+        my @items = $self->items->@*;
+        my $type = ref $items[0];
+        foreach my $item (@items) {
+            if ( not defined $item ) {
+                croak("items() does not allow undefined values");
+            }
+            if ( ref $item ne $type ) {
+                croak("All items in collection must be of the same type");
+            }
+        }
+    }
+
+    sub num_items ($self) {
+        return scalar $self->items->@*;
+    }
+
+    sub next ($self) {
+        my $i = $self->_index;
+        return if $i >= $self->num_items;
+        $self->_index( $i + 1 );
+        return $self->items->[$i];
+    }
+
+    sub reset ($self) {
+        $self->_index(0);
+    }
+}
+```
+
+For v0.1.0 of Corinna, it's still trivial to override that, but we do so in
+`ADJUST`:
+
+```perl
+class CollectionWithoutBuilder {
+    has $index;
+    has $items :new;
+
+    ADJUST (%args) {
+        $index = $self->_default_index;
+    }
+    method _default_index () { 0 }
+
+    # other methods here
+}
+```
+
+As you can see, it's trivial to provide the same behavior as `:builder`, but
+now we have fine-grained control over when it's called (something that's hard
+to do in Moo/se).
+
+Contrast that to what we had before:
+
+```perl
+class CollectionWithBuilder {
+    has $index :builder;
+    has $items :new;
+
+    method _build_index () { 0 }
+
+    # other methods here
+}
+```
+
+The above is arguably wrong because `$index` would be initialized before
+`$items`, but it depends on `$items` being defined so that we can check its
+upper-bounds. We don't do it here because we've hard-coded the value of zero,
+but our children can easily replace that.
+
+However, the `CollectionWithoutBuilder` class is still broken because we
+allowwed the child to override the `$index`, but we don't validate it. So
+let's do that:
+
+```perl
+class Collection {
+    has $index;
+    has $items :new;
+
+    ADJUST (%args) {
+        $index = $self->_default_index;
+        if ( $index < 0 || $index > $items->@* - 1 ) {
+            croak(...);
+        }
+    }
+
+    method _default_index () { 0 }
+
+    # other methods here
+}
+```
+
+Now, children can _safely_ override that value because our code breaks if we
+supply an incorrect value. And in this particular case, the order in which our
+slot variables are declared is no longer relevant. If our checks become more
+complicated, we have one canonical place to insert them.
+
+(Note: we'd also want checks on `$items` for the above, but those were omitted
+to focus on the main issue)
+
+This is not to say that `:builder` or an analogue won't be in future versions,
+but we do not plan to support it for the MVP.
+
 # Contributors
 
 Note: the following list is generally of people who have commented enough
@@ -995,6 +1125,11 @@ those I've left out.
 
 
 # Changes
+
+7.  2021/03/01
+
+- `:builder` has been removed from the MVP. [See this
+  article](https://ovid.github.io/articles/the-problem-with-builder.html).
 
 6.  2021/02/27
 
