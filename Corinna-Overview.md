@@ -970,7 +970,7 @@ without an overrideable builder?"
 
 There are multiple approaches to this. Here's one.
 
-First, imagine a trivial Moose `Collection` class that allows you to call
+First, imagine a simple Moose `Collection` class that allows you to call
 `_build__index`. The example is silly, but it makes it easy to demonstrate
 the issue. Further, people might argue that you _shouldn't_ do this, but in
 reality people do this sort of thing all the time, so let's at least make it
@@ -1034,7 +1034,7 @@ package Collection {
 }
 ```
 
-For v0.1.0 of Corinna, it's still trivial to override that, but we do so in
+For `v0.1.0` of Corinna, it's still easy to override that, but we do so in
 `ADJUST`:
 
 ```perl
@@ -1051,9 +1051,9 @@ class CollectionWithoutBuilder {
 }
 ```
 
-As you can see, it's trivial to provide the same behavior as `:builder`, but
-now we have fine-grained control over when it's called (something that's hard
-to do in Moo/se).
+As you can see, we provide the same behavior as `:builder`, but now we have
+fine-grained control over when it's called (something that's hard to do in
+Moo/se).
 
 Contrast that to what we had before:
 
