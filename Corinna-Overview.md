@@ -1074,8 +1074,8 @@ upper-bounds. We don't do it here because we've hard-coded the value of zero,
 but our children can easily replace that.
 
 However, the `CollectionWithoutBuilder` class is still broken because we
-allowwed the child to override the `$index`, but we don't validate it. So
-let's do that:
+allowed the child to override the `$index`, but we don't validate it. So let's
+do that:
 
 ```perl
 class Collection {
