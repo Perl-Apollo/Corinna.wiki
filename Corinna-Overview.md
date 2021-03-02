@@ -31,10 +31,10 @@ its features.
 class Cache::LRU {
     use Hash::Ordered;
 
-    common $num_caches :reader               = 0;
-    has    $cache      :handles(get)         = Hash::Ordered->new;
-    has    $max_size   :new          :reader = 20;
-    has    $created    :reader               = time;
+    common $num_caches :reader       = 0;
+    has    $cache      :handles(get) = Hash::Ordered->new;
+    has    $max_size   :new  :reader = 20;
+    has    $created    :reader       = time;
 
     CONSTRUCT(%args) {
         if ( exists $args{max_size} && $args{max_size} < 1 ) {
