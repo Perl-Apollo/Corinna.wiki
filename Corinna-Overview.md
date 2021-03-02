@@ -1113,10 +1113,12 @@ about Corinna to have influenced my thinking about it, if not the actual
 design. They're presented in alphabetical order. My humblest apologies for
 those I've left out.
 
+* Chris Prather
 * Damian Conway
 * Dan Book
 * Darren Duncan
 * Graham Knop
+* John Napiorkowski
 * Matt S Trout
 * Paul Evans
 * Sawyer X
