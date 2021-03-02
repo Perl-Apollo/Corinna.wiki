@@ -90,11 +90,9 @@ It has numerous advantages over core Perl and Moo/se, but let's implement a naï
 class Cache::LRU {
     use Hash::Ordered;
     
-    has $cache    :handles(get)  :builder;
-    has $max_size :new :reader :isa(PositiveInt) = 20;
-    has $created  :reader = time;
-
-    method _build_cache () { Hash::Ordered->new }
+    has $cache    :handles(get) = Hash::Ordered->new;
+    has $max_size :new :reader  = 20;
+    has $created  :reader       = time;
 
     method set ( $key, $value ) {
         if ( $cache->exists($key) ) {
