@@ -4,13 +4,13 @@
 
 In OO programming, you have the _class_ and _instances_ of that class. Most of the time we operate at the instance level, but there are times we need to operate at the class level before you have an instance. 
 
-# `shared` methods and variables
+# `common` methods and variables
 
-We propose the modifier/keyword `shared` to indicate class methods or variables are shared across the class and all instances of this class.
+We propose the modifier/keyword `common` to indicate class methods or variables are shared across the class and all instances of this class.
 
 ```perl
-shared $foo;               # class data
-shared method foo () {...} # class method
+common $foo;               # class data
+common method foo () {...} # class method
 ```
 
 # Example
@@ -20,15 +20,15 @@ In Perl, the most common class method is `new`. However, there are other times w
 ```perl
 class SomeFactory {
     has    $some_var;
-    shared $counter = 0;
+    common $counter = 0;
 
-    shared method create($type) {
+    common method create($type) {
         my $target = $class->get_factory_type($type);
         $counter++;
         return $target->new;
     }
 
-    shared method get_factory_type($type) { ... }
+    common method get_factory_type($type) { ... }
 }
 ```
 
@@ -38,12 +38,12 @@ In the `create` and `get_factory_type` methods, we have access to the `$counter`
 
 # Roles
 
-Note that `shared` data and methods are attached to classes, not roles. Thus, if we have this:
+Note that `common` data and methods are attached to classes, not roles. Thus, if we have this:
 
 ```perl
 role DoesSomething {
-    shared $count = 0;
-    shared method foo () {...}
+    common $count = 0;
+    common method foo () {...}
 }
 
 class First  does DoesSomething {...}
@@ -58,9 +58,9 @@ The `First` and `Second` classes each have separate `$count` and `foo` methods. 
 ```perl
 class Foo {
     has    $instance_data;
-    shared $class_data;
+    common $class_data;
 
-    shared method foo () {
+    common method foo () {
         ...
     }
 
@@ -82,7 +82,7 @@ Generally speaking, a method is an instance or class method. An overriding metho
 
 # Why not use subs?
 
-For some this `shared` behavior might seem like an over complication. Why not just do this?
+For some this `common` behavior might seem like an over complication. Why not just do this?
 
 ```perl
 sub create ($class, $type) {
