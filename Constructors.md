@@ -31,10 +31,10 @@ Nothing is set in stone.
 1. All Corinna constructors take a an even-sized list of named arguments.
 2. A single argument hashref, as allowed in Moose, is _not_ allowed unless a `CONSTRUCT` phase intercepts it and rewrites it to an even-sized list.
 3. The constructor is named `new`.
-4. Slots (instance variables) are assigned values from constructor arguments according to their corresponding `:new(...)` attributes. This is done internally via the `NEW` method.
+4. Slots (instance variables) are assigned values from constructor arguments according to their corresponding `:new` attributes. This is done internally via the `NEW` method.
 5. Unknown attributes passed to the constructor are fatal unless a `CONSTRUCT` phase is supplied to handle (and remove) those arguments
-6. _Before_ the constructor is called, we invoke an implicit `CONSTRUCT` phase from the `UNIVERSAL::Cor` class. The `CONSTRUCT` block is required to return an even-sized list of key/value pairs.
-7. _After_ the constructor is called, we invoke an implicit `ADJUST` phase from the `UNIVERSAL::Cor` class
+6. _Before_ the constructor is called, we invoke an implicit `CONSTRUCT` phase from the `UNIVERSAL::Corinna` class. The `CONSTRUCT` block is required to return an even-sized list of key/value pairs.
+7. _After_ the constructor is called, we invoke an implicit `ADJUST` phase from the `UNIVERSAL::Corinna` class
 8. Constructor arguments are named after the slot identifier, unless a `:name($new_name)` attribute is supplied.
 
 # Explanation

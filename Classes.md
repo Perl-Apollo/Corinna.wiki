@@ -70,7 +70,7 @@ Versions in Corinna are defined as `VERSION ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIG
 
 Classes in Corinna have the following behaviors:
 
-* Inherits by default from `UNIVERSAL::Cor`
+* Inherits by default from `UNIVERSAL::Corinna`
 * Cannot inherit from non-Corinna classes
 * Use [C3 method resolution](https://en.wikipedia.org/wiki/C3_linearization)
 * Allows multiple inheritance (reluctantly)
@@ -82,6 +82,6 @@ has $file   :new :isa(FileName);
 has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
 ```
 
-# `UNIVERSAL::Cor`
+# `UNIVERSAL::Corinna`
 
-The Corinna base class. Moved to [UNIVERSAL::Cor](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).
+The Corinna base class. Moved to [UNIVERSAL::Corinna](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Corinna).

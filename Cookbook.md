@@ -392,7 +392,7 @@ extends 'HTML::TokeParser::Simple';
 
 
 For the first pass, [we might not allow Corinna to inherit from non-Cor
-classes](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor).  If I want a Cor
+classes](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Corinna).  If I want a Cor
 class to inherit from
 [HTML::TokeParser::Simple](https://metacpan.org/pod/HTML::TokeParser::Simple)
 to provide a better interface, I can't, but it's easy to emulate with

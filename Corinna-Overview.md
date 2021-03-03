@@ -366,7 +366,7 @@ return instance
 Upon destruction:
 
 ```
-Call DESTRUCT with a UNIVERSAL::Cor::DESTRUCTION instance
+Call DESTRUCT with a UNIVERSAL::Corinna::DESTRUCTION instance
 undefine all variables in reverse order declared
 ```
 
@@ -560,12 +560,12 @@ DESTRUCT($destruct_object) {
 }
 ```
 
-The `DESTRUCT` method accept a `UNIVERSAL::Cor::DESTRUCTION` instance (class
+The `DESTRUCT` method accept a `UNIVERSAL::Corinna::DESTRUCTION` instance (class
 anme TBD). This class looks like this (conceptually. We might not allow people
 to instantiate it directly).
 
 ```
-class UNIVERSAL::Cor::DESTRUCTION {
+class UNIVERSAL::Corinna::DESTRUCTION {
     common $in_global_destruction :reader :new;
     has $construct_args              :reader :new;
 }
@@ -746,14 +746,18 @@ At the present time, roles should support `DESTRUCT` phasers. It should be
 guaranteed at the time that the role is called that any slots it relies on
 should have been defined. This is less clear for `ADJUST` and `CONSTRUCT`.
 
-# UNIVERSAL::Cor
+# UNIVERSAL::Corinna
 
-All Corinna classes have `UNIVERSAL::Cor` as their ultimate base class.
+**Note**: the following is up in the air. If we can skip requiring a different
+base class (as of this writing `Object::Pad` does not need one), then we might
+be able to inherit from non-Corinna objects.
+
+All Corinna classes have `UNIVERSAL::Corinna` as their ultimate base class.
 Default phasers for `CONSTRUCT`, `ADJUST`, and `DESTRUCT` are flattened into
 any Corinna class which does not provide an implementation for them.  This
-implies that `UNIVERSAL::Cor` should be a role, but it is not. The phasers
+implies that `UNIVERSAL::Corinna` should be a role, but it is not. The phasers
 have special behaviors to avoid some of the ugly workarounds found in Moose.
-We do not want `UNIVERSAL::Cor` to be a role because sequencing of phasers and
+We do not want `UNIVERSAL::Corinna` to be a role because sequencing of phasers and
 methods is extremely important.
 
 This is a first-pass suggestion of the Corinna object behavior. It provides some
@@ -840,7 +844,7 @@ inheritance is preferred.
 
 Also, Corinna classses cannot inherit from non-Corinna classes due to
 difficulties with establishing the base class (`UNIVERSAL` or
-`UNIVERSAL::Cor`?). However, delegation is generally a trivial workaround.
+`UNIVERSAL::Corinna`?). However, delegation is generally a trivial workaround.
 
 # Types
 
@@ -1128,6 +1132,11 @@ those I've left out.
 
 # Changes
 
+8.
+
+- Renamed `UNIVERSAL::Corinna` to `UNIVERSAL::Corinna`.
+- Speculated that we might not need a base class
+
 7.  2021/03/01
 
 - `:builder` has been removed from the MVP. [See this
@@ -1171,7 +1180,7 @@ those I've left out.
 - Clarify DESTRUCT and ADJUST call order
 - Create better BUILDARGS example
 - Allow `has @var` and `has %var` if there are no attributes
-- Updated UNIVERSAL::Cor description
+- Updated UNIVERSAL::Corinna description
 
 ---
 

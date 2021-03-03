@@ -1,8 +1,8 @@
 [Click here to provide feedback](https://github.com/Ovid/Cor/issues/8).
 
-# `UNIVERSAL::Cor`
+# `UNIVERSAL::Corinna`
 
-All classes in Corinna inherit implicitly from `UNIVERSAL::Cor`. This class, in turn, inherits from `UNIVERSAL`. This is to ensure Corinna OO does not break non-Corinna OO.
+All classes in Corinna inherit implicitly from `UNIVERSAL::Corinna`. This class, in turn, inherits from `UNIVERSAL`. This is to ensure Corinna OO does not break non-Corinna OO.
 
 ```perl
 abstract class UNIVERSAL::Corinna isa UNIVERSAL {...}
@@ -15,7 +15,7 @@ has $file   :new :isa(FileName);
 has $parser :handles(get_token, get_tag, peek) = HTML::TokeParser::Simple->new($file);
 ```
 
-# `UNIVERSAL::Cor`
+# `UNIVERSAL::Corinna`
 
 This is a first-pass suggestion of the Corinna object behavior. It does provide a lot of behavior, but hopefully with sensible defaults that are easy to override. In particular, it might be nice to have the `to_string` be automatically called when the object is stringified. No more manual string overloading!
 
@@ -96,9 +96,9 @@ For `CONSTRUCT`, `ADJUST`, `NEW`, or `DESTRUCT` phases, see [Constructors](https
 
 Note: we want to have backwards compatibility, but for the first pass, there are issues with it and will complicate our work.
 
-Every time I've tried to construct a scenario where we can safely inherit from non-Corinna classes, things are difficult. If you inherit from one, your base class is now `UNIVERSAL`, not `UNIVERSAL::Cor` and everything blows up.
+Every time I've tried to construct a scenario where we can safely inherit from non-Corinna classes, things are difficult. If you inherit from one, your base class is now `UNIVERSAL`, not `UNIVERSAL::Corinna` and everything blows up.
 
-Or you can inherit from a non-Corinna class and maybe have Perl walk the inheritance chain until it finds all parent classes inheriting from `UNIVERSAL` and swap that with `UNIVERSAL::Cor`. But then those "non-Cor" classes just might provide methods which override the `UNIVERSAL::Cor` methods and all sorts of lovely breakage occurs. Inheritance is a mess (which is why Dr. Alan Kay, the inventor of the term "Object Oriented", doesn't really consider inheritance to be a core thing needed for OO).
+Or you can inherit from a non-Corinna class and maybe have Perl walk the inheritance chain until it finds all parent classes inheriting from `UNIVERSAL` and swap that with `UNIVERSAL::Corinna`. But then those "non-Cor" classes just might provide methods which override the `UNIVERSAL::Corinna` methods and all sorts of lovely breakage occurs. Inheritance is a mess (which is why Dr. Alan Kay, the inventor of the term "Object Oriented", doesn't really consider inheritance to be a core thing needed for OO).
 
 So I _thought_ we could do this:
 
@@ -172,7 +172,7 @@ class Child isa Parent {
 
 When your `$child` gets destroyed, Corinna now has to track completely separate kinds of destructors and probably know to call `DESTRUCT` before `DESTROY`. It used to be that Perl simply called `DESTROY` if it was present and that's that (and remember that `DESTROY` overrides the parent method and you need to call the parent manually if you need to, another delightful encapsulation violation). But in Cor, it would call `DESTRUCT` and walk _up_ the inheritance tree to call all other `DESTRUCT` methods, creating a destruction object to pass to each one. The Corinna needs to know about the _old_ type of OO and hunt for a `DESTROY` method and call that.
 
-This means that putting any sort of cleanup behavior in `UNIVERSAL::Cor::DESTRUCT` would be a ticking timebomb because if that really did handle all of the cleanup itself, it could possibly render the invocant unsafe before we can call the parent `DESTROY` methods. I've looked at various ways of dealing with this and all of them kind of suck.
+This means that putting any sort of cleanup behavior in `UNIVERSAL::Corinna::DESTRUCT` would be a ticking timebomb because if that really did handle all of the cleanup itself, it could possibly render the invocant unsafe before we can call the parent `DESTROY` methods. I've looked at various ways of dealing with this and all of them kind of suck.
 
 ## Constructors
 
