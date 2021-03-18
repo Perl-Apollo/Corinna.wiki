@@ -566,8 +566,8 @@ to instantiate it directly).
 
 ```
 class UNIVERSAL::Corinna::DESTRUCTION {
-    common $in_global_destruction :reader :new;
-    has $construct_args              :reader :new;
+    has $in_global_destruction :reader :new;
+    has $construct_args        :reader :new;
 }
 ```
 
