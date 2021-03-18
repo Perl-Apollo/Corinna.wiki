@@ -566,8 +566,12 @@ to instantiate it directly).
 
 ```
 class UNIVERSAL::Corinna::DESTRUCTION {
-    has $in_global_destruction :reader :new;
-    has $construct_args        :reader :new;
+    has $construct_args :reader :new;
+
+    method in_global_destruction () {
+        # requires 5.14
+        return 'DESTRUCT' eq ${^GLOBAL_PHASE};
+    }
 }
 ```
 
