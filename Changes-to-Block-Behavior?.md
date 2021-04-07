@@ -1,3 +1,5 @@
+[Use this ticket to provide feedback](https://github.com/Ovid/Cor/issues/25).
+
 Inside of a Corinna class, or a hypothetical `module` keyword (similar to Corinna, but for procedural code), we can "fix" some things about Perl.
 
 ```perl
