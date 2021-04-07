@@ -1,1 +1,1 @@
-Cor—Bringing Modern OO to Perl
+Corinna—Bringing Modern OO to Perl
