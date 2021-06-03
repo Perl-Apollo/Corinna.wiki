@@ -40,6 +40,8 @@ The "canonical" description of Corinna is at [Corinna Overview](https://github.c
 * [Open Questions](https://github.com/Ovid/Cor/wiki/Questions)
 * [Things we're not implementing right now](https://github.com/Ovid/Cor/wiki/Cor-v2)
 
+If you're curious, [the original proposal is here](https://gist.github.com/Ovid/68b33259cb81c01f9a51612c7a294ede). We've come a long way since then.
+
 # Miscellaneous
 
 * [Video of first presentation](https://www.video.uni-erlangen.de/clip/id/12886)
