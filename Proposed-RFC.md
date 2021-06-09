@@ -14,7 +14,7 @@ This is an incomplete WIP that will be worked on as I have time.
 
 # Abstract
 
-It's time to bring modern OOP to the Perl core.
+It's time to bring modern OOP to the Perl core, but we still plant to keep Perl being Perl.
 
 # Motivation
 
@@ -22,39 +22,88 @@ Depending on how you what you call an OOP system, the CPAN appears to have 80+ c
 
 * What problem are we trying to solve?
 
-We're trying to solve the ever-present problems with "what OOP system do I use?" Further, OOP best practices have been evolving for decades and are relatively understood. Amongst them are:
-
-> * Proper encapsulation
-> * Immutability
-> * Minimal interface
-
-
+We're trying to solve the ever-present problems with "what OOP system do I use?" coupled with "Perl looks ancient."
 
 * Why doesn't the existing syntax/functionality cover it?
 
+While we don't propose changing or removing `bless`, it's the "assembly language of OO." It allows you to build powerful things on top of it, but every who does is spending time repeating lots of boilerplate code and rewriting the same bugs over and over.
 
+Of the existing CPAN modules, Moo/se seems to have won, but they have numerous issues, partly due to limitations imposed by the Perl language itself.
 
 # Rationale
 
 * Why does the new syntax/functionality solve the problem described above?
+
+The syntax of Corinna is clear, concise, and makes it easier to write safe code, along with avoiding some of the mistakes inherent in Moo/se.
+
 * Why choose this solution, and reject others?
+
+As we understand it, Moose has already been rejected because it would pull in a large number of modules into the Perl core and P5P does not wish to maintain them.
+
+Moo is faster and smaller, but thanks to how the `meta` method works, it's easy to try metaprogramming and get your Moo class inflated to Moose. Thus, including Moo in the core would force us to either include Moose or to break backwards compatibility.
+
+Further, Moo/se:
+
+> * Uses blessed hashrefs and this doesn't encapsulate/isolate your data
+> * The attributes make it hard to _not_ expose them to consumers, making it more difficult to minimize your contract
+> * It's natural to write mutable objects in Moo/se, creating reference structures with strange action at a distance
+> * Moo/se _encourages_ creating "builders" which allow [subclasses to override parent class data which should be private](https://ovid.github.io/articles/the-problem-with-builder.html)
+> * Due to legacy code, we have to allow both hashrefs and key value pairs in constructors, unnecessarily complicating the implementation and breaking poorly-implemented `BUILDARGS`.
+
+There's more which can be said, but the Moo/se have taught us a huge amount about what we would like in OO, but come with considerable baggage. I'm sure we can easily troll through the innumerable alternatives on the CPAN and find similar issues.
 
 # Specification
 
-Perl doesn't have a formal specification. Effectively it's defined by the documentation and the regression tests. Likely the best way to specify a new feature **is** to write the documentation for it.
+The specification would be daunting for the RFC. It's largely based on [our MVC description](https://github.com/Ovid/Cor/wiki/Corinna-Overview) and the [Object::Pad](https://metacpan.org/pod/Object::Pad) test suite.
 
-You don't need to know the internals to do this - hence the *Author* can contribute directly by working on these, with the *Sponsor* acting as a mentor and guide as needed.
+The primary grammar looks like:
+
+```
+Corinna     ::= CLASS | ROLE
+CLASS       ::= DESCRIPTOR? 'class' NAMESPACE
+                DECLARATION BLOCK
+DESCRIPTOR  ::= 'abstract'
+ROLE        ::= 'role' NAMESPACE
+                DECLARATION BLOCK
+NAMESPACE   ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
+DECLARATION ::= { PARENTS | ROLES } | { ROLES | PARENTS }
+PARENTS     ::= 'isa' NAMESPACE  { ',' NAMESPACE }
+ROLES       ::= 'does' NAMESPACE { ',' NAMESPACE }
+IDENTIFIER  ::= [:alpha:] {[:alnum:]}
+VERSION     ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}
+DIGIT       ::= [0-9]
+BLOCK       ::= # Perl +/- Extras
+```
+
+The method grammar (skipping some bits to avoid defining a grammar for Perl):
+
+```
+METHOD     ::= MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
+SIGNATURE  ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
+METHODNAME ::= [a-zA-Z_]\w*
+MODIFIERS  ::= MODIFIER { MODIFIER }
+MODIFIER   ::= 'has' | 'private' | 'overrides' | 'abstract' | 'common'
+```
 
 # Backwards Compatibility
 
-If proposing syntax changes, think in terms of "can this be detected by"/"misunderstood by":
+Currently, the Corinna's syntax is backwards-compatible because the code does not parse on older Perls that `use strict`;
 
-* Static tooling inspecting source code
-* The Perl interpreter at compile time
-* Only as a runtime error
-* Subtle runtime behaviour changes that can't be warned about and break things
+```
+$ perl -Mstrict -Mwarnings -E 'class Foo { has $x; }'
+Global symbol "$x" requires explicit package name (did you forget to declare "my $x"?) at -e line 1.
+syntax error at -e line 1, near "; }"
+Execution of -e aborted due to compilation errors.
+```
 
-and how does this affect things like
+Various incantations all cause the same failures. If `strict` is not used, you will get runtime failures with strange error messages due to indirect object syntax:
+
+```
+$ perl -e 'class Foo { has $x }'
+Can't call method "has" on an undefined value at -e line 1.
+```
+
+If you use `strict` but you have an empty class or role body, you will also get errors about indirect object syntax because Perl will think the block delimiters, `{ ... }` are a hashref and not a block.
 
 * [`B::Deparse`](https://metacpan.org/pod/B::Deparse)
 * [`Devel::Cover`](https://metacpan.org/pod/Devel::Cover)
