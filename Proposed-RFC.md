@@ -45,7 +45,7 @@ Moo is faster and smaller, but thanks to how the `meta` method works, it's easy 
 Further, Moo/se:
 
 > * Uses blessed hashrefs and this doesn't encapsulate/isolate your data
-> * The attributes make it hard to _not_ expose them to consumers, making it more difficult to minimize your contract
+> * The attributes make it hard to _not_ expose them to consumers (including subclasses), making it more difficult to minimize your contract
 > * It's natural to write mutable objects in Moo/se, creating reference structures with strange action at a distance
 > * Moo/se _encourages_ creating "builders" which allow [subclasses to override parent class data which should be private](https://ovid.github.io/articles/the-problem-with-builder.html)
 > * Due to legacy code, we have to allow both hashrefs and key value pairs in constructors, unnecessarily complicating the implementation and breaking poorly-implemented `BUILDARGS`.
