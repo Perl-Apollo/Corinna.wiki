@@ -22,7 +22,13 @@ Depending on how you what you call an OOP system, the CPAN appears to have 80+ c
 
 * What problem are we trying to solve?
 
-We're trying to solve the ever-present problems with "what OOP system do I use?"
+We're trying to solve the ever-present problems with "what OOP system do I use?" Further, OOP best practices have been evolving for decades and are relatively understood. Amongst them are:
+
+> * Proper encapsulation
+> * Immutability
+> * Minimal interface
+
+
 
 * Why doesn't the existing syntax/functionality cover it?
 
