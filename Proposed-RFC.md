@@ -87,7 +87,7 @@ MODIFIER   ::= 'has' | 'private' | 'overrides' | 'abstract' | 'common'
 
 # Backwards Compatibility
 
-Currently, the Corinna's syntax is backwards-compatible because the code does not parse on older Perls that `use strict`;
+Currently, Corinna's syntax is generally backwards-compatible because the code does not parse on older Perls that `use strict`;
 
 ```
 $ perl -Mstrict -Mwarnings -E 'class Foo { has $x; }'
