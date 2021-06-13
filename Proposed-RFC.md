@@ -113,7 +113,7 @@ As for tooling, we hope that [`B::Deparse`](https://metacpan.org/pod/B::Deparse)
 
 [`PPI`](https://metacpan.org/pod/PPI) (and thus [`Perl::Critic`](https://metacpan.org/pod/Perl::Critic) and friends) will be impacted, but we have defined a regular grammar for Corinna, making parsing much easier.
 
-Also, is it possible to emulate this for earlier Perl versions (or at least, a useful and correct subset), even if slow? And if **not**, what sort of API or functionality is missing that if added would make similar future "polyfill"s possible?
+Paul "LeoNerd" Evans intends to release `Syntax::Keyword::Class`. That would allow Corinna to be accessible to Perls as old as v5.14.0 (when pluggable keyword syntax became a thing).
 
 # Security Implications
 
