@@ -111,6 +111,14 @@ has $created :handles(*) = DateTime->now;
 
 The special `handles(*)` syntax says "if I don't have a method for this, try to call it on the `$created` object. If more than one slot has `handles(*)` (thus, simulating MI), we try the slots in the order defined.
 
+## Constructors take an even-sized list of key/value pairs.
+
+```perl
+my $thing = Object->new( name => 'foo' );
+my $thing = Object->new( { name => 'foo' } );    # illegal
+my $thing = Object->new('foo');                  # illegal
+```
+
 # Terminology
 
 Many terms used to describe various OO systems in Perl are overloaded. To
