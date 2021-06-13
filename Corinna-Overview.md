@@ -11,7 +11,7 @@ this document should be considered the correct one.
 
 # VERSION
 
-This is Corinna MVP Version 7
+This is Corinna MVP Version 8
 
 This is a version number for this document. Not for Corinna. "Changes" are
 listed near the end of this document.
