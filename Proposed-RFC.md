@@ -135,9 +135,9 @@ class Cache::LRU v0.1.0 {
     has    $max_size   :new  :reader = 20;
     has    $created    :reader       = time;
 
-    ADJUST (%args) { # called after new()
+    ADJUST { # called after new()
         $num_caches++;
-        if ( $self->max_size} < 1 ) {
+        if ( $max_size} < 1 ) {
             croak(...);
         }
     }
