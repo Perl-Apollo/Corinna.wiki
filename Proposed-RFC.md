@@ -14,43 +14,37 @@ This is an incomplete WIP that will be worked on as I have time.
 
 # Abstract
 
-It's time to bring modern OOP to the Perl core, but we still plant to keep Perl being Perl.
+It's time to bring modern OOP to the Perl core, but we still plan to keep Perl being Perl.
 
 # Motivation
 
 Depending on how you what you call an OOP system, the CPAN appears to have 80+ contenders. It's a bewildering array of buggy, half-implemented systems. Even the best of them have limitations, largely imposed by the Perl language itself. If you've not already done so, I strongly recommend reading [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html). That explains our mess in spades.
 
-* What problem are we trying to solve?
+We're trying to solve the ever-present problem with "what OOP system do I use?" coupled with "Perl looks ancient."
 
-We're trying to solve the ever-present problems with "what OOP system do I use?" coupled with "Perl looks ancient."
-
-* Why doesn't the existing syntax/functionality cover it?
-
-While we don't propose changing or removing `bless`, it's the "assembly language of OO." It allows you to build powerful things on top of it, but every who does is spending time repeating lots of boilerplate code and rewriting the same bugs over and over.
+Existing syntax is hurting Perl, not helping int. While we don't propose changing or removing `bless`, it's the "assembly language of OO." It allows you to build powerful things on top of it, but every who does is spending time repeating lots of boilerplate code, rewriting the same bugs, and implementing different OO systems with different semantics, making it harder for a developer to learn the quirks.
 
 Of the existing CPAN modules, Moo/se seems to have won, but they have numerous issues, partly due to limitations imposed by the Perl language itself.
 
 # Rationale
 
-* Why does the new syntax/functionality solve the problem described above?
+The syntax of Corinna is clear, concise, and makes it easier to write safe code, along with avoiding some of the mistakes inherent in Moo/se. Further, by having a clear set of semantics up front, one developers "learn" Corinna syntax, it's the same everywhere. Java was designed to be portable across architectures. Corinna is designed to be portable across developers.
 
-The syntax of Corinna is clear, concise, and makes it easier to write safe code, along with avoiding some of the mistakes inherent in Moo/se.
-
-* Why choose this solution, and reject others?
-
-As we understand it, Moose has already been rejected because it would pull in a large number of modules into the Perl core and P5P does not wish to maintain them.
+But why not another system? As we understand it, Moose has already been rejected because it would pull in a large number of modules into the Perl core and P5P does not wish to maintain them.
 
 Moo is faster and smaller, but thanks to how the `meta` method works, it's easy to try metaprogramming and get your Moo class inflated to Moose. Thus, including Moo in the core would force us to either include Moose or to break backwards compatibility.
 
 Further, Moo/se:
 
-> * Uses blessed hashrefs and this doesn't encapsulate/isolate your data
-> * The attributes make it hard to _not_ expose them to consumers (including subclasses), making it more difficult to minimize your contract
-> * It's natural to write mutable objects in Moo/se, creating reference structures with strange action at a distance
-> * Moo/se _encourages_ creating "builders" which allow [subclasses to override parent class data which should be private](https://ovid.github.io/articles/the-problem-with-builder.html)
-> * Due to legacy code, we have to allow both hashrefs and key value pairs in constructors, unnecessarily complicating the implementation and breaking poorly-implemented `BUILDARGS`.
+* Uses blessed hashrefs and this doesn't encapsulate/isolate your data
+* The attributes make it hard to _not_ expose them to consumers (including subclasses), making it more difficult to minimize your contract
+* It's natural to write mutable objects in Moo/se, creating reference structures with strange action at a distance
+* Moo/se _encourages_ creating "builders" which allow [subclasses to override parent class data which should be private](https://ovid.github.io/articles/the-problem-with-builder.html)
+* Due to legacy code, we have to allow both hashrefs and key value pairs in constructors, unnecessarily complicating the implementation and breaking poorly-implemented `BUILDARGS`.
 
-There's more which can be said, but the Moo/se have taught us a huge amount about what we would like in OO, but come with considerable baggage. I'm sure we can easily troll through the innumerable alternatives on the CPAN and find similar issues.
+There's more which can be said, but the Moo/se issues have taught us a huge amount about what we would like in OO, but come with considerable baggage. I'm sure we can easily troll through the innumerable alternatives on the CPAN and find similar issues.
+
+Stevan Little's [Moxie](https://metacpan.org/pod/Moxie) is of great interest, but the syntax is unfortunate and it's still tied to Perl's limitations.
 
 # Specification
 
@@ -87,7 +81,7 @@ MODIFIER   ::= 'has' | 'private' | 'overrides' | 'abstract' | 'common'
 
 # Backwards Compatibility
 
-Currently, Corinna's syntax is generally backwards-compatible because the code does not parse on older Perls that `use strict`;
+Currently, Corinna's syntax is generally backwards-compatible because the code does not parse on older Perls that `use strict`. This is helped tremendously by requiring a postfix block syntax which encapsulates the changes, rather than the standard `class Foo is Bar; has ...` syntax.
 
 ```
 $ perl -Mstrict -Mwarnings -E 'class Foo { has $x; }'
@@ -103,44 +97,69 @@ $ perl -e 'class Foo { has $x }'
 Can't call method "has" on an undefined value at -e line 1.
 ```
 
-If you use `strict` but you have an empty class or role body, you will also get errors about indirect object syntax because Perl will think the block delimiters, `{ ... }` are a hashref and not a block.
+In a pathological case, you use `strict` but you have an empty class or role body, you will also get errors due to indirect object syntax because Perl will think the block delimiters, `{ ... }` are a hashref and not a block.
 
-* [`B::Deparse`](https://metacpan.org/pod/B::Deparse)
-* [`Devel::Cover`](https://metacpan.org/pod/Devel::Cover)
-* [`Devel::NYTProf`](https://metacpan.org/pod/Devel::NYTProf)
-* [`PPI`](https://metacpan.org/pod/PPI) (hence [`Perl::Critic`](https://metacpan.org/pod/Perl::Critic) etc)
+As for tooling, we hope that [`B::Deparse`](https://metacpan.org/pod/B::Deparse), [`Devel::Cover`](https://metacpan.org/pod/Devel::Cover), and [`Devel::NYTProf`](https://metacpan.org/pod/Devel::NYTProf), won't be impacted too strongly. However, this has not yet been tested.
+
+[`PPI`](https://metacpan.org/pod/PPI) (and thus [`Perl::Critic`](https://metacpan.org/pod/Perl::Critic) and friends) will be impacted, but we have defined a regular grammar for Corinna, making parsing much easier.
 
 Also, is it possible to emulate this for earlier Perl versions (or at least, a useful and correct subset), even if slow? And if **not**, what sort of API or functionality is missing that if added would make similar future "polyfill"s possible?
 
 # Security Implications
 
-CVEs are not fun. Try to foresee problems.
+Most of what we plan leverages Perl's current capabilities, but with a different grammar. We don't anticipate particular security issues. In fact, due to increased encapsulation, Corinna might actually be a bit more secure (in terms of data it exposes).
 
 # Examples
 
-PEPs have this as "How to Teach This". That's a valid goal, but there are different audiences (from newcomers, to experienced Perl programmers unfamiliar with your plan).
+Here is an LRU cache demonstrating many of the features of Corinna (but not roles):
 
-Most of us are not experienced teachers, but many folks reading your RFC are experienced programmers. So probably the best way to demonstrate the benefits of your proposal is to take some existing code in the core or on CPAN (and not your own code) and show how using your new feature can improve it (easier to read, less buggy, etc)
+```perl
+use feature 'class';
+
+class Cache::LRU v0.1.0 {
+    use Hash::Ordered;
+    use Carp 'croak';
+
+    common $num_caches :reader       = 0;
+    has    $cache      :handles(get) = Hash::Ordered->new;
+    has    $max_size   :new  :reader = 20;
+    has    $created    :reader       = time;
+
+    ADJUST (%args) { # called after new()
+        $num_caches++;
+        if ( $self->max_size} < 1 ) {
+            croak(...);
+        }
+    }
+    DESTRUCT ($destruction) { $num_caches-- }
+
+    method set ( $key, $value ) {
+        if ( $cache->exists($key) ) {
+            $cache->delete($key);
+        }
+        elsif ( $cache->keys > $max_size ) {
+            $cache->shift;
+        }
+        $cache->set( $key, $value );  # new values in front
+    }
+}
+```
 
 # Prototype Implementation
 
-Is there something that shows the idea is feasible, and lets other people
-play with it? Such as
+Paul "LeoNerd" Evans has been using [Object::Pad](https://metacpan.org/pod/Object::Pad) as a test bed for many of these ideas, though he's included many things we don't intend for V1. However, we understand that Object::Pad is already stable enough that at least [one company is using it in production](https://metacpan.org/pod/Myriad).
 
-* A module on CPAN
-* A source filter
-* Hack the core C code - fails tests, but lets folks play
+# FAQ
 
-# Rejected Ideas
+## Why not Moo/se or alternatives in the core?
 
-Why this solution/this syntax was better than the obvious alternatives.
+The MVP for Corinna is designed to be the smallest possible _useful_ OOP that we can get into the Perl core. We don't want to do too much in the MVP, lest we get tied down with bad design decisions we can't easily walk back. The best alternatives we see now are very feature complete and thus might violate the idea of "minimum" viable concept.
 
-We've seen before that there will be **F**requently **A**sked **Q**uestions.
-eg *Why not have different behaviour in void context?*
+P5P has (as we understand it) already rejected Moose in the core due to its huge non-core dependency list. Moo in the core would have to break backwards-compatibility with the `meta` method, leading to potential wide scale breakage of the darkpan.
 
-Likely the answer is in the previous discussion **somewhere**, but most people won't stop to read all the comments. It needs to be easy to find, and updated as it becomes clear which questions are common.
+Further, even with [Moxie](https://metacpan.org/pod/Moxie), we find that the implementation is limited by the syntax of the Perl language itself. There are no true methods. It's tied to a blessed hashref, making it easy to violate encapsulation (and this is needed because without public readers/writers, the instance needs to reach into the hashref to get its data). The syntax is still a bit clumsy, requiring readers/writers to be declared separately from their slots.
 
-Hence it **needs** to be in the RFC itself. Without this, the RFC process as a whole won't scale.
+We actually find [Zydeco](https://metacpan.org/pod/Zydeco) and [Dios](https://metacpan.org/pod/Dios) interesting, but the scope of those projects is probably far larger than what could go into the core (and we haven't reviewed them thoroughly enough to sure their appropriate).
 
 # Open Issues
 
@@ -148,6 +167,6 @@ Use this to summarise any points that are still to be resolved.
 
 # Copyright
 
-Copyright (C) 2038, A.U. Thor.
+Copyright (C) 2021, Curtis "Ovid" Poe
 
 This document and code and documentation within it may be used, redistributed and/or modified under the same terms as Perl itself.
