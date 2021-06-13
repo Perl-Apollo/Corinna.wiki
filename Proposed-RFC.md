@@ -60,8 +60,8 @@ DESCRIPTOR  ::= 'abstract'
 ROLE        ::= 'role' NAMESPACE
                 DECLARATION BLOCK
 NAMESPACE   ::= IDENTIFIER { '::' IDENTIFIER } VERSION? 
-DECLARATION ::= { PARENTS | ROLES } | { ROLES | PARENTS }
-PARENTS     ::= 'isa' NAMESPACE  { ',' NAMESPACE }
+DECLARATION ::= { PARENT | ROLES } | { ROLES | PARENT }
+PARENT      ::= 'isa' NAMESPACE
 ROLES       ::= 'does' NAMESPACE { ',' NAMESPACE }
 IDENTIFIER  ::= [:alpha:] {[:alnum:]}
 VERSION     ::= 'v' DIGIT {DIGIT} '.' DIGIT {DIGIT} '.' DIGIT {DIGIT}
@@ -76,7 +76,13 @@ METHOD     ::= MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
 SIGNATURE  ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
 METHODNAME ::= [a-zA-Z_]\w*
 MODIFIERS  ::= MODIFIER { MODIFIER }
-MODIFIER   ::= 'has' | 'private' | 'overrides' | 'abstract' | 'common'
+MODIFIER   ::= 'has' | 'private' | 'overrides' | 'abstract' | 'common' 
+```
+
+There are a few things worth noting, First, there is only single inheritance. Code reuse of OO behavior is done via compositing roles or delegation. Corinna offers native support for delegation:
+
+```
+has $created :handles(...) = DateTime->now;
 ```
 
 # Backwards Compatibility
