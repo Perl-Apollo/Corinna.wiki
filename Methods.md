@@ -21,7 +21,7 @@ METHOD     ::= MODIFIERS 'method' SIGNATURE '{' (perl code) '}'
 SIGNATURE  ::= METHODNAME '(' current sub argument structure + extra work from Dave Mitchell ')'
 METHODNAME ::= [a-zA-Z_]\w*
 MODIFIERS  ::= MODIFIER { MODIFIER }
-MODIFIER   ::= 'has' | 'private' | 'overrides' | 'multi' | 'abstract' | 'shared'
+MODIFIER   ::= 'has' | 'private' | 'overrides' | 'multi' | 'abstract' | 'common'
 ```
 
 This means that more than one modifier might be present:
