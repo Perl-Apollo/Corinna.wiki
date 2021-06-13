@@ -137,7 +137,7 @@ class Cache::LRU v0.1.0 {
 
     ADJUST { # called after new()
         $num_caches++;
-        if ( $max_size} < 1 ) {
+        if ( $max_size < 1 ) {
             croak(...);
         }
     }
