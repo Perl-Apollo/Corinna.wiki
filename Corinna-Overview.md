@@ -30,18 +30,19 @@ its features.
 ```perl
 class Cache::LRU {
     use Hash::Ordered;
+    use Carp 'croak';
 
     common $num_caches :reader       = 0;
     has    $cache      :handles(get) = Hash::Ordered->new;
     has    $max_size   :new  :reader = 20;
     has    $created    :reader       = time;
 
-    CONSTRUCT(%args) {
-        if ( exists $args{max_size} && $args{max_size} < 1 ) {
+    ADJUST {
+        if ( $max_size < 1 ) {
             croak(...);
         }
+        $num_caches++;
     }
-    ADJUST   (%args)        { $num_caches++ }
     DESTRUCT ($destruction) { $num_caches-- }
 
     method set ( $key, $value ) {
@@ -228,14 +229,14 @@ Attributes are for object construction and data modification, and helpers
 
 ## Object Construction
 
+[Full pseudo-code with precise details of object construction is here](https://gist.github.com/Ovid/accb0c7c8444bdd150b5c7509809477f).
+
 Slots are defined via `has $varname;`. This does _nothing_ outside of
 declaring the slot. Nothing at all. Instead, if we wish to specify arguments
 for the constructor, we use the `:new` syntax.
 
 All _slot variable_ values are assigned (if appropriate) in the order they are
-declared.  However, as soon as Corinna reaches a variable with a `:new`
-attribute, assigning to variables halts until after the `CONSTRUCT` phaser is
-called. See `CONSTRUCT` elsewhere in this document.
+declared.
 
 ```perl
 has $name :new;
@@ -396,36 +397,10 @@ Further, if there were no `sum()` method in the above class, but the `sum()`
 function was imported, calling `$accumulator->sum` would result in `method not
 found` error.
 
-# CONSTRUCT/ADJUST/DESTRUCT Phasers
+# ADJUST/DESTRUCT Phasers
 
-These are phases, not methods. They are analogous to the Moo/se `BUILDARGS`,
-`BUILD`, and `DEMOLISH` methods. However, the names are changed to make it
+These are phases, not methods. They are analogous to the Moo/se `BUILD`, and `DEMOLISH` methods. However, the names are changed to make it
 clear to developers that their semantics are different.
-
-Pseudo-code of the phases of a class start when `->new` is called.
-
-```
-Create an instance
-foreach class/instance variable in order declared {
-    if :new is found {
-        gather remaining :new variables into %args for CONSTRUCT
-        call CONSTRUCT(%args)
-    }
-    initialize if not initialized via CONSTRUCT
-}
-call ADJUST
-return instance
-```
-
-Upon destruction:
-
-```
-Call DESTRUCT with a UNIVERSAL::Corinna::DESTRUCTION instance
-undefine all variables in reverse order declared
-```
-
-Of the above, we currently only intend to support hooking into the
-`CONSTRUCT`, `ADJUST`, and `DESTRUCT, phases.
 
 The following discussion will reference this `Box` class:
 
@@ -651,7 +626,7 @@ class Foo {
     # counter is the number of instances of this class
     common has $counter :reader = 0;
 
-    ADJUST (%args) { 
+    ADJUST {
         if ( $counter >= $max ) {
             croak("You cannot have more than $max instances of this class");
         }
@@ -689,7 +664,7 @@ Here are some alternatives and why they were rejected:
 
 # Inheritance
 
-At the present time, single inheritance with C3 MRO is assumed.
+At the present time, single inheritance is assumed.
 
 Also, Corinna classses cannot inherit from non-Corinna classes due to
 difficulties with establishing the base class (`UNIVERSAL` or
@@ -703,7 +678,7 @@ has $created :handles(*) = DateTime->now;
 # Performance
 
 It's very hard to say because Paul Evan's
-[Object::Pad](https://metacpan.org/pod/Object::Pad) has been the main testbed
+[Object::Pad](https://metacpan.org/pod/Object::Pad) has been the main test bed
 for these ideas. However, my local benchmarks have shown that while object
 construction appears to be a touch slower than core Perl, object runtime was
 faster. I assume this is due to having a pad lookup rather than hash
@@ -1019,7 +994,7 @@ those I've left out.
 
 - Move multiple features to "v2"
     - `:lazy` attributes for slots
-    - `ADJUST` and `CONSTRUCT` for roles
+    - `ADJUST` for roles
     - Authority declarations
     - MOP
     - Trusts
