@@ -7,6 +7,7 @@ Their names are listed in alphabetical order.
 * Chris Prather (perigrin)
 * Dagfinn Ilmari Mannsåker (ilmari)
 * Damian Conway (dconway)
+* Darren Duncan (duncand)
 * Graham Knop (haarg)
 * Dan Book (Grinnz)
 * Joel Berger (jberger)
@@ -14,7 +15,7 @@ Their names are listed in alphabetical order.
 * Matt S Trout (mst)
 * Paul Evans (LeoNerd)
 * Sawyer X
-* Stevan Little
+* Stevan Little (stvn)
 
 Please let me (Ovid) know if:
 
