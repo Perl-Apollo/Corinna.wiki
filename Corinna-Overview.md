@@ -437,21 +437,13 @@ class Box {
     has $after_construction = time;
     has $volume :reader = $height * $width * $depth;
 
-    # called before initialization. No instance variable required in the
-    # constructor has a value at this
-    CONSTRUCT (%args) {
-        if ( exists $args{side} ) {
-            my $length    = delete $args{sides};
-            $args{height} = $length;
-            $args{width}  = $length;
-            $args{depth}  = $length;
-        }
-        return %args;
+    common method new_cube ($side) {
+        return $class->new( height => $side, width => $side, depth => $side );
     }
 
     # called after initialization.
     # yes, this example is silly
-    ADJUST (%args) { # same arguments as CONSTRUCT accepts, not returns
+    ADJUST {
         if (exists $ENV{MAX_VOLUME} && $volume > $ENV{MAX_VOLUME}) {
             croak("$volume is too big! Too big! This ain't gonna work!");
         }
@@ -464,133 +456,18 @@ class Box {
 }
 ```
 
-## CONSTRUCT
-
-The `CONSTRUCT` phaser is used when you want to change the behavior of
-constructor arguments. Every `CONSTRUCT` method accepts an even-sized list of
-arguments and is expected to return an even-sized list. The even-sized list
-passed to `CONSTRUCT` is whatever was passed to the `new` constructor:
-
-```
-my $box = Box->new(...);
-```
-
-If you wish to provide a single value constructor, you must create a
-constructor not named `new`:
-
-```
-my $cube = Box->new_cube(7);
-```
-
-All `CONSTRUCT` phasers are called from parents to children. If multipler
-inheritance is allowed, it will be in reverse MRO order. There is no need to
-explicitly handle this. Simply create your phaser and be done with it.
-
-For example, imagine you have a `Box` class:
-
-```
-my $box  = Box->new( height => 7, width => 13, depth => 22.5 );
-say $box->volume;    # 2047.5
-```
-
-But you would like to special case a cube.  You can pass a single argument and
-that will be used for the heigth, width, and depth:
-
-```
-my $cube = Box->new( side => 15 );
-say $box->volume;    # 3375
-```
-
-You can do this by mapping the `side => 15` argument to the appropriate
-values in the `CONSTRUCT` phaser:
-
-```
-# called before initialization. No instance variable required in the
-# constructor has a value at this
-CONSTRUCT (%args) {
-    if ( exists $args{side} ) {
-        # you still probably want a check for something like
-        # if ( 1 == keys %args ) { ... }
-        my $length    = delete $args{side};
-        $args{height} = $length;
-        $args{width}  = $length;
-        $args{depth}  = $length;
-    }
-    return %args;
-}
-```
-
-Note that none of the instance variables required in the constructor will have
-a value at this time.  However, class and instance variable declared _before_
-these variables will have values, while ones after it will not
-have values.
-
-Let's look at a concrete example:
-
-```
-    common $num_boxes :reader = 0;
-    has $created = time;
-    has $some_var;
-
-    has ( $height, $width, $depth ) :new :reader;
-
-    has $after_construction = time;
-    has $volume :reader = $height * $width * $depth;
-    common $answer = 42;
-```
-
-By the time we get to the line with the `:new` attribute,  `$some-var` and
-`$created` will be initialized, but `$volume` and `$after_construction` will
-not. Then the `CONSTRUCT` method will be called.
-
-If you do not provide one, default `CONSTRUCT` phaser will be flattened into
-your class.  If the return value of `CONSTRUCT` does not contain keys for
-`height`, `width`, and `depth`, an error will be thrown. If those keys are
-present, they will be used to assign to their respective slot variables. Any
-extra keys are ignored if you have subclasses as those might be passed to
-child `CONSTRUCT` phasers to initialize them.
-
-As mentioned, the `$after_construction` construction variable will not have a
-value when `CONSTRUCT` is called, nor will the $volume.
-
-The `$answer` variable will not have a value if `CONSTRUCT` is called for the
-_first_ time because this is a class variable. Subsequent calls to `CONSTRUCT`
-will have that variable defined, but it's relying on the value of variables
-without `:new` in the `CONSTRUCT` is not recommended.
-
-As an aside, for altering our constructor to accept `side => $value` in
-Moo/se, this is how it might be done:
-
-```
-around 'BUILDARGS' => sub {
-    my ($orig, $class) = (shift, shift);
-    my $args = $class->$orig(@_);
-    if ( exists $args->{side} ) {
-        my $length    = delete $args->{side};
-        $args->{height} = $length;
-        $args->{width}  = $length;
-        $args->{depth}  = $length;
-    }
-    return $args;
-};   # <--- don't forget that semicolon again!
-```
-When the `CONSTRUCT` phaser returns it values, they get assigned where
-appropriate, and the rest of the variables are assigned.
-
 ## ADJUST
 
 The `ADJUST` phaser is called after object construction, but immediately before the
 instance is returned from `new`. The default implementation does nothing. It
 is called from parent to child, in reverse MRO order.
 
-It receives the same arguments as `CONSTRUCT`. Note that keys are unchanged,
-but if any values were references and they were altered in `CONSTRUCT`, they
-will be altered in `ADJUST`, too. We don't do deep cloning here.
+This phaser has access to all instance variables, including `$self` and `$class`.
 
 In our `Box` example:
 
 ```
-ADJUST (%args) { # same arguments as CONSTRUCT accepts, not returns
+ADJUST {
     if (exists $ENV{MAX_VOLUME} && $volume > $ENV{MAX_VOLUME}) {
         croak("$volume is too big! Too big! This ain't gonna work!");
     }
@@ -602,7 +479,8 @@ Return values from `ADJUST` are discarded.
 
 ## DESTRUCT
 
-All `DESTRUCT` phasers are called from children to parents in MRO order.
+All `DESTRUCT` phasers are called from children to parents in MRO order (this
+might need to become a method, not a phaser, due to passing in an object).
 
 This phaser is called during instance and global destruction. It allows you
 to take additional, important action. In the `Box` class, we merely reduce the
@@ -615,7 +493,7 @@ DESTRUCT($destruct_object) {
 ```
 
 The `DESTRUCT` method accept a `UNIVERSAL::Corinna::DESTRUCTION` instance (class
-anme TBD). This class looks like this (conceptually. We might not allow people
+name TBD). This class looks like this (conceptually. We might not allow people
 to instantiate it directly).
 
 ```
@@ -648,40 +526,24 @@ bit unusual to make it clear this isn't standard behavior. This is the part of
 the Corinna specification I am the least comfortable with.
 
 ```
-ROLES          ::= 'does' NAMESPACE { ',' NAMESPACE } ROLE_MODIFIERS?
-# role grammar is not final
-ROLE_MODIFIERS ::= '<' ROLE_MODIFIER {ROLE_MODIFIER} '>'
-ROLE_MODIFIER  ::= ALIAS | EXCLUDE | RENAME
-ALIAS          ::= 'alias'   ':' METHOD
-EXCLUDE        ::= 'exclude' ':' METHOD
-RENAME         ::= 'rename'  ':' METHOD '=>' METHODNAME
+ROLES          ::= 'does' NAMESPACE { ',' NAMESPACE }
 ```
 
 So a class could do something like this:
 
 ```
-class MyClass does MyRole <exclude: foo,
-                           exclude: bar,
-                           alias: one => uno,
-                           rename: this => that> {
+class MyClass does MyRole, MyOtherRole {
     # class body here
 }
 ```
-
-The `exclude` simply removes that method from this role application.
-
-The `alias` gives an alias for a method name, but does not remove it from the
-role.
-
-The `rename` is a combination of `exclude` and `alias`.
 
 Here's a simple role:
 
 ```
 roles Role::Serializable::JSON {
     use Some::JSON::Module 'to_json';
-    requires 'to_hashref';
-    has $some_arbitrary_var; # unused here
+    method to_hashref ();     # requires
+    has $some_arbitrary_var;  # unused here
 
     method to_json () {
         my $hashref = $self->to_hashref;
@@ -718,7 +580,7 @@ The formal model also states that trait composition must be associative
 In other words, no matter how you mix and match your roles, if a a given _set_
 of consumed roles is identical, their semantics must be identical.
 
-Note that for the above, a role is defined by its namespace _plus_ the set of
+For future versions of Corinna, a role should be defined by its namespace _plus_ the set of
 methods it provides. For example, if we exclude a role method:
 
 ```
@@ -731,87 +593,19 @@ that role includes the `some_method` method.
 What this means is that Corinna avoids the thorny trap of Moose's [Composition
 Edge
 Cases](https://metacpan.org/pod/release/DROLSKY/Moose-1.21/lib/Moose/Spec/Role.pod#Composition-Edge-Cases).
-For example, in Moose,
-
-In short, Moose is associative if and only if you do not have multiple methods
-with the same name. In Moose, if a role providing method M consumes one other
-role which also provides method M, we have a conflict:
-
-```
-package Some::Role;
-use Moose::Role;
-sub bar { __PACKAGE__ }
-
-package Some::Other::Role;
-use Moose::Role;
-with 'Some::Role';
-sub bar { __PACKAGE__ }
-
-package Some::Class;
-use Moose;
-with 'Some::Other::Role';
-
-package main;
-my $o = Some::Class->new;
-print $o->bar;
-```
-
-However, if the role consumes two or more other roles which provide the same
-method, we don't have a conflict:
-
-```
-package Some::Role;
-use Moose::Role;
-sub bar { __PACKAGE__ }
-
-package Some::Other::Role;
-use Moose::Role;
-sub bar { __PACKAGE__ }
-
-package Another::Role;
-use Moose::Role;
-with qw(Some::Role Some::Other::Role);
-sub bar { __PACKAGE__ }
-
-package Some::Class;
-use Moose;
-with 'Another::Role';
-
-package main;
-my $o = Some::Class->new;
-print $o->bar;
-```
-
-This is because, in Moose, when you have two or more roles consumed, any
-conflicting methods are excluded and considered to be requirements.
-
-Corinna skips this confusion by going back to the original trait behavior as
-defined by the trait researchers (and confirmed by Ovid in email to them): a
-class providing method M which consumes a role or set of roles providing
-a method M must explicitly resolve the conflict:
-
-```
-class Some::Class does Some::Role <exlude: M> {
-    method M () {...}
-}
-```
-
-Failure to do so is a compile-time failure.
 
 ## DESTRUCT
 
 At the present time, roles should support `DESTRUCT` phasers. It should be
 guaranteed at the time that the role is called that any slots it relies on
-should have been defined. This is less clear for `ADJUST` and `CONSTRUCT`.
+should have been defined. This is less clear for `ADJUST`.
 
 # UNIVERSAL::Corinna
 
-**Note**: the following is up in the air. If we can skip requiring a different
-base class (as of this writing `Object::Pad` does not need one), then we might
-be able to inherit from non-Corinna objects.
+**Note**: the following is a WIP.
 
 All Corinna classes have `UNIVERSAL::Corinna` as their ultimate base class.
-Default phasers for `CONSTRUCT`, `ADJUST`, and `DESTRUCT` are flattened into
+Default phasers for `ADJUST`, and `DESTRUCT` are flattened into
 any Corinna class which does not provide an implementation for them.  This
 implies that `UNIVERSAL::Corinna` should be a role, but it is not. The phasers
 have special behaviors to avoid some of the ugly workarounds found in Moose.
@@ -836,12 +630,10 @@ abstract class UNIVERSAL::Corinna v0.1.0 {
     # suggested. These can be overridden
     method to_string ()    { ... }    # overloaded?
     method clone (%kv)     { ... }    # shallow
-    method object_id()     { ... }    # unique UUID
-    common method meta () { .. }
+    method meta () { .. }
 
     # these are "phases" and not really methods. They're like `BEGIN`, `CHECK`
     # and friends, but for classes
-    CONSTRUCT       { ... }    # similar to Moose's BUILDARGS
     ADJUST          { ... }    # similar to Moose's BUILD
     DESTRUCT        { ... }    # similar to Moose's DEMOLISH
 }
@@ -859,13 +651,13 @@ class Foo {
     # counter is the number of instances of this class
     common has $counter :reader = 0;
 
-    CONSTRUCT (%args) {
+    ADJUST (%args) { 
         if ( $counter >= $max ) {
             croak("You cannot have more than $max instances of this class");
         }
+        $counter++;
     }
-    ADJUST    (%args)        { $counter++ }
-    DESTRUCT  ($destruction) { $counter++ }
+    DESTRUCT ($destruction) { $counter-- }
 
     common method remaining() { return $max - $counter }
 }
@@ -897,18 +689,16 @@ Here are some alternatives and why they were rejected:
 
 # Inheritance
 
-At the present time, multiple inheritance with C3 MRO is assumed. Single
-inheritance is preferred.
+At the present time, single inheritance with C3 MRO is assumed.
 
 Also, Corinna classses cannot inherit from non-Corinna classes due to
 difficulties with establishing the base class (`UNIVERSAL` or
-`UNIVERSAL::Corinna`?). However, delegation is generally a trivial workaround.
+`UNIVERSAL::Corinna`?). However, delegation is generally a trivial workaround. We
+intend special-case code for this:
 
-# Types
-
-Types were part of the original scope of work. They've been omitted because
-the work with types spans the entire language and any attempt by Corinna to
-address these issue
+```perl
+has $created :handles(*) = DateTime->now;
+```
 
 # Performance
 
@@ -926,11 +716,11 @@ Watch this space ...
 There are many things we can consider for v2.
 
 * `:lazy` attributes for slots
-* `ADJUST` and `CONSTRUCT` for roles
+* `ADJUST` for roles
 * Authority declarations
 * MOP
 * Trusts
-* All method modifiers (`private`, `common`, etc See below.)
+* All method modifiers (`private`, `common`, etc. See below.)
 
 * Runtime role application
 ## Method Modifiers
@@ -1144,7 +934,7 @@ class Collection {
     has $index;
     has $items :new;
 
-    ADJUST (%args) {
+    ADJUST {
         $index = $self->_default_index;
         if ( $index < 0 || $index > $items->@* - 1 ) {
             croak(...);
@@ -1158,7 +948,7 @@ class Collection {
 ```
 
 Now, children can _safely_ override that value because our code breaks if we
-supply an incorrect value. And in this particular case, the order in which our
+supply an incorrect value (ignoring the lack of types). And in this particular case, the order in which our
 slot variables are declared is no longer relevant. If our checks become more
 complicated, we have one canonical place to insert them.
 
@@ -1190,9 +980,12 @@ those I've left out.
 
 # Changes
 
-8.
+8. 2021/06/13
 
-- Renamed `UNIVERSAL::Corinna` to `UNIVERSAL::Corinna`.
+- Remove `CONSTRUCT` phaser.
+- Show forward declarations for role requirements.
+- Listed restrictions in the MVP
+- Renamed `UNIVERSAL::Cor` to `UNIVERSAL::Corinna`.
 - Speculated that we might not need a base class
 
 7.  2021/03/01
