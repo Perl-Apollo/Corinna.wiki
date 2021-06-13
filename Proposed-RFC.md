@@ -13,7 +13,7 @@ This is an incomplete WIP that will be worked on as we have time. It is VERY alp
     Author:  Curtis "Ovid" Poe <curtis.poe@gmail.com>
     Sponsor:
     ID:      OVID
-    Status:  Exploratory
+    Status:  Proposal
     Title:   Corinna—Bring Modern Object-Oriented Programming (OOP) to the Perl core
 
 # Abstract
