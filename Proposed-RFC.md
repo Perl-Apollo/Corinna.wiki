@@ -169,7 +169,7 @@ P5P has (as we understand it) already rejected Moose in the core due to its huge
 
 Further, even with [Moxie](https://metacpan.org/pod/Moxie), we find that the implementation is limited by the syntax of the Perl language itself. There are no true methods. It's tied to a blessed hashref, making it easy to violate encapsulation (and this is needed because without public readers/writers, the instance needs to reach into the hashref to get its data). The syntax is still a bit clumsy, requiring readers/writers to be declared separately from their slots.
 
-We actually find [Zydeco](https://metacpan.org/pod/Zydeco) and [Dios](https://metacpan.org/pod/Dios) interesting, but the scope of those projects is probably far larger than what could go into the core (and we haven't reviewed them thoroughly enough to sure their appropriate).
+We actually find [Zydeco](https://metacpan.org/pod/Zydeco) and [Dios](https://metacpan.org/pod/Dios) interesting, but the scope of those projects is probably far larger than what could go into the core (and we haven't reviewed them thoroughly enough to sure they're appropriate).
 
 # Open Issues
 
