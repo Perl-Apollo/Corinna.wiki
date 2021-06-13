@@ -56,6 +56,58 @@ class Cache::LRU {
 }
 ```
 
+# MVP Restrictions
+
+TIMTOWTDI is great until it's not. For the MVP of Corinna, we're going to shoot for TIOWTDI (there is one way to do it). This will help us avoid ambiguity and, in many cases, offer a "slimmed down" OOP system. If we offer too much up front, people might start relying on that in their code. If it turns out to be a mistake, we might be stuck (witness [the behavior of SUPER](http://modernperlbooks.com/mt/2009/09/when-super-isnt.html). 
+
+None of these need to be permanent, but changes to Corinna should go through [the P5P RFC process](https://github.com/Perl/RFCs).
+
+Here are some restrictions in Corinna:
+
+## Single inheritance
+
+Single inheritance is much easier to implement and makes MRO heuristic issues go away. OOP code reuse is via roles and delegation.
+
+## Versions are only `v0.0.0` [semantic versions](https://semver.org/), but only using the "version core" part of the grammar, preceded by a lower-case v:
+
+```
+<valid semver>       ::= "V" <version core>
+<version core>       ::= <major> "." <minor> "." <patch>
+<major>              ::= <numeric identifier>
+<minor>              ::= <numeric identifier>
+<patch>              ::= <numeric identifier>
+<numeric identifier> ::= "0" <positive digit> | <positive digit> <digits>
+<digits>             ::= <digit> | <digit> <digits>
+<digit>              ::= "0" | <positive digit>
+<positive digit>     ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+```
+
+# No Method Modifiers
+
+Imagine this:
+
+```perl
+class Order does Role::VAT, Role::PremiumDiscount {
+   ...
+}
+```
+
+The VAT adds 20% to the order value while the Premium Discount might take €10 off the price of an order in some situations. The total cost of a €100 order would be €108 or €110, depending on the order in which VAT and discount are applied. If the VAT and discount are applied via method modifiers, then the order in which you consume the roles can break your code! This is one of the many problematic behaviors form multiple inheritance and mixins that we're trying to avoid.
+
+Yes, we'll likely have method modifiers in a subsequent RFC, but not for the MVP.
+
+## No Inheritance from non-Corinna classes
+
+We're likely to have special behavior in a new object base class, but if we inherit from, say, `DateTime`, which base class do we get?
+
+To work around this limitation, we can do this:
+
+```
+has $created :handles(*) = DateTime->now;
+```
+
+The special `handles(*)` syntax says "if I don't have a method for this, try to call it on the `$created` object. If more than one slot has `handles(*)` (thus, simulating MI), we try the slots in the order defined.
+
 # Terminology
 
 Many terms used to describe various OO systems in Perl are overloaded. To
