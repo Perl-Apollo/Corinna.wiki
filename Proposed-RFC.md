@@ -1,3 +1,7 @@
+[Leave feedback here](https://github.com/Ovid/Cor/issues/26).
+
+---
+
 Pursuant to [the new RFC process Perl is experimenting with](https://github.com/Perl/RFCs), we will create an RFC for Corinna.
 
 This is an incomplete WIP that will be worked on as we have time. It is VERY alpha.
