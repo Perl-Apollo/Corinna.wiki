@@ -68,7 +68,9 @@ Here are some restrictions in Corinna:
 
 Single inheritance is much easier to implement and makes MRO heuristic issues go away. OOP code reuse is via roles and delegation.
 
-## Versions are only `v0.0.0` [semantic versions](https://semver.org/), but only using the "version core" part of the grammar, preceded by a lower-case v:
+## Versions are only `v0.0.0`
+
+We will use [semantic versions](https://semver.org/), but only using the "version core" part of the grammar, preceded by a lower-case v:
 
 ```
 <valid semver>       ::= "V" <version core>
@@ -82,7 +84,7 @@ Single inheritance is much easier to implement and makes MRO heuristic issues go
 <positive digit>     ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 ```
 
-# No Method Modifiers
+## No Method Modifiers
 
 Imagine this:
 
