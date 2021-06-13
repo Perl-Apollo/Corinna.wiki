@@ -26,7 +26,7 @@ Depending on how you what you call an OOP system, the CPAN appears to have 80+ c
 
 We're trying to solve the ever-present problem with "what OOP system do I use?" coupled with "Perl looks ancient."
 
-Existing syntax is hurting Perl, not helping int. While we don't propose changing or removing `bless`, it's the "assembly language of OO." It allows you to build powerful things on top of it, but every who does is spending time repeating lots of boilerplate code, rewriting the same bugs, and implementing different OO systems with different semantics, making it harder for a developer to learn the quirks.
+Existing syntax is hurting Perl, not helping it. While we don't propose changing or removing `bless`, it's the "assembly language of OO." It allows you to build powerful things on top of it, but every who does is spending time repeating lots of boilerplate code, rewriting the same bugs, and implementing different OO systems with different semantics, making it harder for a developer to learn the quirks.
 
 Of the existing CPAN modules, Moo/se seems to have won, but they have numerous issues, partly due to limitations imposed by the Perl language itself.
 
