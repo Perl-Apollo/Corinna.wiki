@@ -178,6 +178,38 @@ class Cache::LRU v0.1.0 {
 
 Paul "LeoNerd" Evans has been using [Object::Pad](https://metacpan.org/pod/Object::Pad) as a test bed for many of these ideas, though he's included many things we don't intend for V1. However, we understand that Object::Pad is already stable enough that at least [one company is using it in production](https://metacpan.org/pod/Myriad). [Here's an great discussion of they discovered](https://www.reddit.com/r/perl/comments/nyuid5/were_starting_the_rfc_for_bringing_modern_oo_to/h1plagk/).
 
+# Benefits of this approach
+
+## Compile-time failures
+
+In Moo/se and alternatives, calling `$self->{feild}` is often a silent failure leading to mysterious bugs. Calling `$self->feild` is a runtime failure. In Corinna, accessing an non-existent `$feild` is a compile-time failure:
+
+```perl
+has $field;
+
+method foo () {
+    say $feild; # compile-time failure, baby!
+}
+```
+
+## Encapsulation
+
+No more getting a 3AM phone call because a batch job failed due to some dev writing `$object->{sekret}->do_stuff`. In Corinna, class and instance data is _fully_ encapsulated unless you choose to explicitly make it public.
+
+## Less Code
+
+Every code example I've written in Corinna is much smaller than raw Perl or even Moo/se. The production company above mentioned that their classes appear to be 10% smaller with Object::Pad.
+
+Because Corinna is largely declarative and requires writing less code, almost by definition, you write fewer bugs. And that makes it easier to understand, too.
+
+## Cleaner Interfaces
+
+In Moo/se, it's hard to create attributes in such a way that you don't publicly expose them in same way. This means that they become part of your contract and if you need to change them later, too bad. In Corinna, we expose _no_ attributes by default. You have to explicitly do that. This is because, unlike Moo/se's `has`, the `has` in Corinna declares the slot and nothing else.
+
+## No MRO Pain
+
+Due to single inheritance, MRO complications go away. Paul Evans has already reported that it's easier to implement with single inheritance and this implies there will be fewer bugs.
+
 # FAQ
 
 ## Why not Moo/se or alternatives in the core?
