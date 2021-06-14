@@ -243,6 +243,7 @@ There are numerous things we could do in the future.
 * Types (focused on correctness and readability, but this is a cross-cutting concern)
 * Declare Authority (`class Foo authority cpan:OVID { ... }`)
 * Nested classes
+* Anonymous classes
 * Multidispatch
 * Etc.
 
