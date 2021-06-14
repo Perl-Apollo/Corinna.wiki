@@ -24,7 +24,7 @@ It's time to bring modern OOP to the Perl core, but we still plan to keep Perl b
 
 I'm going to be blunt, and then I'll move on.
 
-> Inside the #perl echo chamber: "It's so easy to do X in Perl that there's no need to add X to core."
+> Inside the echo chamber: "It's so easy to do X in Perl that there's no need to add X to core."
 > 
 > Outside the echo chamber: "Perl's missing many features that modern languages need."
 
