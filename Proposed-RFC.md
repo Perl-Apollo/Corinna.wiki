@@ -28,7 +28,7 @@ I'm going to be blunt, and then I'll move on.
 > 
 > Outside the echo chamber: "Perl's missing many features that modern languages need."
 
-The above points of view are not attracting people to the Perl language. We're losing more developers than we gain. It's time to turn that around.
+The above points of view are not attracting people to the Perl language. I believe we're losing more developers than we gain. It's time to turn that around.
 
 Moving along ...
 
