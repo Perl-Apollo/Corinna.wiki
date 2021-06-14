@@ -115,10 +115,6 @@ class Example {
 
 But first, small steps. Small steps.
 
-# Try/Catch/Finally
-
-This really needs to be core.
-
 # Exceptions
 
 Having a proper, standard exception syntax will stop the ad-hoc proliferation of exception systems.
