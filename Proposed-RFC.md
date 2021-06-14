@@ -224,7 +224,7 @@ We actually find [Zydeco](https://metacpan.org/pod/Zydeco) and [Dios](https://me
 
 # Open Issues
 
-The astute reader that between this and the [Overview](https://github.com/Ovid/Cor/wiki/Corinna-Overview) (MVP) document, there are quite a few things that are not specified. For example, while we have an [extremely detailed specification for object construction](https://gist.github.com/Ovid/accb0c7c8444bdd150b5c7509809477f), we have not defined objects, classes, or methods. Some terms are so common that repeating definitions everywhere would take months.
+The astute reader will note that that between this and the [Overview](https://github.com/Ovid/Cor/wiki/Corinna-Overview) (MVP) document, there are a few things that are not specified. For example, while we have an [extremely detailed specification for object construction](https://gist.github.com/Ovid/accb0c7c8444bdd150b5c7509809477f), we have not defined objects, classes, or methods. Some terms are so common that repeating definitions everywhere would take months.
 
 Other things, such as the exact nature of the destruction object that `DESTRUCT` takes, or whether or not `DESTRUCT` is even a phaser. We're torn on this.
 
