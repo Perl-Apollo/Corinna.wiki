@@ -22,7 +22,17 @@ It's time to bring modern OOP to the Perl core, but we still plan to keep Perl b
 
 # Motivation
 
-Depending on how you what you call an OOP system, the CPAN appears to have 80+ contenders. It's a bewildering array of buggy, half-implemented systems. Even the best of them have limitations, largely imposed by the Perl language itself. If you've not already done so, I strongly recommend reading [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html). That explains our mess in spades.
+I'm going to be blunt, and then I'll move on.
+
+> Inside the #perl echo chamber: "It's so easy to do X in Perl that there's no need to add X to core."
+> 
+> Outside the echo chamber: "Perl's missing many features that modern languages need."
+
+The above points of view are not attracting people to the Perl language. We're losing more developers than we gain. It's time to turn that around.
+
+Moving along ...
+
+Depending on what you call an OOP system, the CPAN appears to have 80+ contenders. It's a bewildering array of buggy, half-implemented systems. Even the best of them have limitations, largely imposed by the Perl language itself. If you've not already done so, I strongly recommend reading [The Lisp Curse](http://winestockwebdesign.com/Essays/Lisp_Curse.html). That explains our mess in spades.
 
 We're trying to solve the ever-present problem with "what OOP system do I use?" coupled with "Perl looks ancient."
 
