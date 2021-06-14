@@ -156,8 +156,7 @@ class Cache::LRU v0.1.0 {
     method get($key) {
         if ( $cache->exists($key) ) {
             my $value = $cache->get($key);
-            $cache->delete($key);
-            $cache->set( $key, $value );    # new values in front
+            $self->set( $key, $value );  # put it at the front
             return $value;
         }
         return;
