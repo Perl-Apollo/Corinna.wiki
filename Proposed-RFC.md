@@ -181,6 +181,40 @@ We want the specification to be detailed enough that P5P can make a decision, bu
 
 So we're hoping to get approval for an iterative, agile approach. With the great feedback from so many people, we've gotten most of those beaten into a solid shape and we're comfortable with it, but no matter how careful we are, we're going to make mistakes and we don't want to go down the waterfall approach of specifying everything to the nth degree and committing ourselves to a bad design.
 
+# Scope for future work
+
+Corinna v.0.1.0 is intended to be "the simplest thing that can possibly work." By "possibly work," we mean "is useful enough for a production environment." However, it the list of things we _could_ add to Corinna is extensive and should likely be guided by the new RFC process after the initial exposure to Corinna gives people an idea of how modern OO can be.
+
+There are numerous things we could do in the future.
+
+* Create a native Object type (OV?) instead of using a blessed array reference (performance)
+* Ability to declare individual classes and methods as `final` (performance. See also, [sealed lexicals](https://www.sunstarsys.com/essays/perl7-sealed-lexicals))
+* Types (focused on correctness and readability, but this is a cross-cutting concern)
+* Declare Authority (`class Foo authority cpan:OVID { ... }`)
+* Nested classes
+* Multidispatch
+* Etc.
+
+# Contributors
+
+The following people, listed in alphabetical order, have all contributed to the design of Corinna. My apologies to anyone left out.
+
+Particular thanks to Damian Conway who spotted many issues with the earlier drafts and offered detailed suggestions on alternative approaches.
+
+* Al Newkirk (alnk)
+* Chris Prather (perigrin)
+* Dagfinn Ilmari Mannsåker (ilmari)
+* Damian Conway (dconway)
+* Darren Duncan (duncand)
+* Graham Knop (haarg)
+* Dan Book (Grinnz)
+* Joel Berger (jberger)
+* Jonathan Worthington (jnthn)
+* Matt S Trout (mst)
+* Paul Evans (LeoNerd)
+* Sawyer X
+* Stevan Little (stvn)
+
 # Copyright
 
 Copyright (C) 2021, Curtis "Ovid" Poe
