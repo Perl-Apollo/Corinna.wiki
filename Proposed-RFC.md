@@ -130,10 +130,10 @@ class Cache::LRU v0.1.0 {
     use Hash::Ordered;
     use Carp 'croak';
 
-    common $num_caches :reader       = 0;
-    has    $cache                    = Hash::Ordered->new;
-    has    $max_size   :new  :reader = 20;
-    has    $created    :reader       = time;
+    common $num_caches :reader                     = 0;
+    has    $cache      :handles(qw/exists delete/) = Hash::Ordered->new;
+    has    $max_size   :new  :reader               = 20;
+    has    $created    :reader                     = time;
 
     ADJUST { # called after new()
         $num_caches++;
@@ -144,8 +144,8 @@ class Cache::LRU v0.1.0 {
     DESTRUCT ($destruction) { $num_caches-- }
 
     method set ( $key, $value ) {
-        if ( $cache->exists($key) ) {
-            $cache->delete($key);
+        if ( $self->exists($key) ) {
+            $self->delete($key);
         }
         elsif ( $cache->keys > $max_size ) {
             $cache->shift;
@@ -154,7 +154,7 @@ class Cache::LRU v0.1.0 {
     }
 
     method get($key) {
-        if ( $cache->exists($key) ) {
+        if ( $self->exists($key) ) {
             my $value = $cache->get($key);
             $self->set( $key, $value );  # put it at the front
             return $value;
