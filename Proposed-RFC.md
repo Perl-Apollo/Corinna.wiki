@@ -131,7 +131,7 @@ class Cache::LRU v0.1.0 {
     use Carp 'croak';
 
     common $num_caches :reader       = 0;
-    has    $cache      :handles(get) = Hash::Ordered->new;
+    has    $cache                    = Hash::Ordered->new;
     has    $max_size   :new  :reader = 20;
     has    $created    :reader       = time;
 
@@ -151,6 +151,16 @@ class Cache::LRU v0.1.0 {
             $cache->shift;
         }
         $cache->set( $key, $value );  # new values in front
+    }
+
+    method get($key) {
+        if ( $cache->exists($key) ) {
+            my $value = $cache->get($key);
+            $cache->delete($key);
+            $cache->set( $key, $value );    # new values in front
+            return $value;
+        }
+        return;
     }
 }
 ```
