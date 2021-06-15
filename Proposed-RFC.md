@@ -117,7 +117,19 @@ $ perl -e 'class Foo { has $x }'
 Can't call method "has" on an undefined value at -e line 1.
 ```
 
-In a pathological case, you use `strict` but you have an empty class or role body, you will also get errors due to indirect object syntax because Perl will think the block delimiters, `{ ... }` are a hashref and not a block.
+In an unlikely case, you use `strict` but you have an empty class or role body, you will also get errors due to indirect object syntax because Perl will think the block delimiters, `{ ... }` are a hashref and not a block.
+
+In an edge case, if have `class Foo { ... }` and you _already_ have a class by that name defined (and loaded) elsewhere, then Perl will try an indirect object method call and that might succeed, leading to strange errors:
+
+```perl
+package Foo {
+    sub class { print "darn it\n" }
+};
+
+class Foo {}  # prints "darn it"
+```
+
+Note that we also intend for the block to have strict and warnings, along for disabling indirect method calls. Because those pragmas are file scoped without a block, requiring a block limits the damage, so to speak.
 
 As for tooling, we hope that [`B::Deparse`](https://metacpan.org/pod/B::Deparse), [`Devel::Cover`](https://metacpan.org/pod/Devel::Cover), and [`Devel::NYTProf`](https://metacpan.org/pod/Devel::NYTProf), won't be impacted too strongly. However, this has not yet been tested.
 
