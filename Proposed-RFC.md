@@ -135,7 +135,7 @@ As for tooling, we hope that [`B::Deparse`](https://metacpan.org/pod/B::Deparse)
 
 [`PPI`](https://metacpan.org/pod/PPI) (and thus [`Perl::Critic`](https://metacpan.org/pod/Perl::Critic) and friends) will be impacted, but we have defined a regular grammar for Corinna, making parsing much easier.
 
-Paul "LeoNerd" Evans intends to release `Syntax::Keyword::Class`. That would allow Corinna to be accessible to Perls as old as v5.14.0 (when pluggable keyword syntax became a thing).
+Paul "LeoNerd" Evans intends to release `Feature::Compat::Class` along the same lines as [`Feature::Compat::Try`](https://metacpan.org/pod/Feature::Compat::Try). That would allow Corinna to be accessible to Perls as old as v5.18.0 (the earliest Perl version that supports Object::Pad).
 
 # Security Implications
 
