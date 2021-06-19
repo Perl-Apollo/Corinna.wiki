@@ -129,7 +129,7 @@ package Foo {
 class Foo {}  # prints "darn it"
 ```
 
-Note that we also intend for the block to have strict and warnings, along for disabling indirect method calls. Because those pragmas are file scoped without a block, requiring a block limits the damage, so to speak.
+Note that we also intend for the block to have strict and warnings, along with disabling indirect method calls. Because those pragmas are file scoped without a block, requiring a block limits the damage, so to speak.
 
 As for tooling, we hope that [`B::Deparse`](https://metacpan.org/pod/B::Deparse), [`Devel::Cover`](https://metacpan.org/pod/Devel::Cover), and [`Devel::NYTProf`](https://metacpan.org/pod/Devel::NYTProf), won't be impacted too strongly. However, this has not yet been tested.
 
@@ -216,7 +216,7 @@ Because Corinna is largely declarative and requires writing less code, almost by
 
 ## Cleaner Interfaces
 
-In Moo/se, it's hard to create attributes in such a way that you don't publicly expose them in same way. This means that they become part of your contract and if you need to change them later, too bad. In Corinna, we expose _no_ attributes by default. You have to explicitly do that. This is because, unlike Moo/se's `has`, the `has` in Corinna declares the slot and nothing else.
+In Moo/se, it's hard to create attributes in such a way that you don't publicly expose them in some way. This means that they become part of your contract and if you need to change them later, too bad. In Corinna, we expose _no_ attributes by default. You have to explicitly do that. This is because, unlike Moo/se's `has`, the `has` in Corinna declares the slot and nothing else.
 
 ## No MRO Pain
 
@@ -236,7 +236,7 @@ We actually find [Zydeco](https://metacpan.org/pod/Zydeco) and [Dios](https://me
 
 # Open Issues
 
-The astute reader will note that that between this and the [Overview](https://github.com/Ovid/Cor/wiki/Corinna-Overview) (MVP) document, there are a few things that are not specified. For example, while we have an [extremely detailed specification for object construction](https://gist.github.com/Ovid/accb0c7c8444bdd150b5c7509809477f), we have not defined objects, classes, or methods. Some terms are so common that repeating definitions everywhere would take months.
+The astute reader will note that between this and the [Overview](https://github.com/Ovid/Cor/wiki/Corinna-Overview) (MVP) document, there are a few things that are not specified. For example, while we have an [extremely detailed specification for object construction](https://gist.github.com/Ovid/accb0c7c8444bdd150b5c7509809477f), we have not defined objects, classes, or methods. Some terms are so common that repeating definitions everywhere would take months.
 
 Other things, such as the exact nature of the destruction object that `DESTRUCT` takes, or whether or not `DESTRUCT` is even a phaser. We're torn on this.
 
