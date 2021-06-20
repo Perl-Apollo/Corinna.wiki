@@ -11,7 +11,7 @@ This is an incomplete WIP that will be worked on as we have time. It is VERY alp
 # Preamble
 
     Author:  Curtis "Ovid" Poe <curtis.poe@gmail.com>
-    Sponsor:
+    Sponsor: Paul "LeoNerd" Evans
     ID:      OVID
     Status:  Proposal
     Title:   Corinna—Bring Effective Object-Oriented Programming (OOP) to the Perl core
