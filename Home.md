@@ -9,8 +9,7 @@ understand the overall approach here.
 
 # Corinna
 
-Corinna, previously called “Cor” is nothing less than an attempt to not only
-bring modern OO to the Perl core, but to _leapfrog_ the capabilities of most
+Corinna, previously called “Cor” is an attempt to bring effective OO to the Perl core and _leapfrog_ the capabilities of many
 OO languages today.
 
 It is important to note that Corinna must not simply be better than Perl's current OO.
