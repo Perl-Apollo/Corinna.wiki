@@ -14,11 +14,11 @@ This is an incomplete WIP that will be worked on as we have time. It is VERY alp
     Sponsor:
     ID:      OVID
     Status:  Proposal
-    Title:   Corinna—Bring Modern Object-Oriented Programming (OOP) to the Perl core
+    Title:   Corinna—Bring Effective Object-Oriented Programming (OOP) to the Perl core
 
 # Abstract
 
-It's time to bring modern OOP to the Perl core, but we still plan to keep Perl being Perl.
+It's time to bring effective OOP to the Perl core, but we still plan to keep Perl being Perl.
 
 # Motivation
 
@@ -246,7 +246,7 @@ So we're hoping to get approval for an iterative, agile approach. With the great
 
 # Scope for future work
 
-Corinna v.0.1.0 is intended to be "the simplest thing that can possibly work." By "possibly work," we mean "is useful enough for a production environment." However, it the list of things we _could_ add to Corinna is extensive and should likely be guided by the new RFC process after the initial exposure to Corinna gives people an idea of how modern OO can be.
+Corinna v.0.1.0 is intended to be "the simplest thing that can possibly work." By "possibly work," we mean "is useful enough for a production environment." However, it the list of things we _could_ add to Corinna is extensive and should likely be guided by the new RFC process after the initial exposure to Corinna gives people an idea of how effective OO can be.
 
 There are numerous things we could do in the future.
 
