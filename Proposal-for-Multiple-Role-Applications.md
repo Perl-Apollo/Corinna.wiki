@@ -38,7 +38,7 @@ via `splice`.
 However, we still have structural issues. For example:
 
 ```perl
-sub is_control_break {
+sub control_break {
     my $self = $_[0];
     if ($_[1]) {
         $self->{control_break} = $_[1];
