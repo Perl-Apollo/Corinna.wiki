@@ -27,7 +27,7 @@ MODIFIER   ::= 'has' | 'private' | 'overrides' | 'multi' | 'abstract' | 'common'
 This means that more than one modifier might be present:
 
 ```perl
-shared private method next_id () { ... }
+common private method next_id () { ... }
 ```
 
 # Instance Methods
@@ -135,7 +135,8 @@ Private methods are prefixed with `private`:
 private method do_not_touch () { ... }
 ```
 
-Private methods may only be called inside the class they're declared in.
+Private methods may only be called inside the class or role they're declared in.
+If a class consumes a role, neither may access the other's private methods.
 
 **Note**: for those who want Java-style "protected" methods that aren't
 available outside the class but _may_ be called in a subclass, we don't
