@@ -8,6 +8,7 @@ Their names are listed in alphabetical order.
 * Dagfinn Ilmari Mannsåker (ilmari)
 * Damian Conway (dconway)
 * Darren Duncan (duncand)
+* Harald Jörg (haj)
 * Graham Knop (haarg)
 * Dan Book (Grinnz)
 * Joel Berger (jberger)
