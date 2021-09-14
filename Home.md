@@ -1,3 +1,8 @@
+[Please see the main page of the repo for the actual
+RFC](https://github.com/Ovid/Cor). As it states there:
+
+> Anything in the Wiki should be considered "rough drafts."
+
 # Motto
 
 "Good enough" is not good enough.

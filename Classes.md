@@ -1,3 +1,8 @@
+[Please see the main page of the repo for the actual
+RFC](https://github.com/Ovid/Cor). As it states there:
+
+> Anything in the Wiki should be considered "rough drafts."
+
 [Click here to provide feedback](https://github.com/Ovid/Cor/issues/5).
 
 **Note**: this is very rough and written in a pre-coffee morning haze while enjoying the luxury of coronavirus (which I don't have) confinement in southern France. Be gentle!

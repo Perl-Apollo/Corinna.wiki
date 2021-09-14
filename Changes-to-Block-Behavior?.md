@@ -1,3 +1,8 @@
+[Please see the main page of the repo for the actual
+RFC](https://github.com/Ovid/Cor). As it states there:
+
+> Anything in the Wiki should be considered "rough drafts."
+
 **Note**: The proposal has been rescinded.
 
 [Use this ticket to provide feedback](https://github.com/Ovid/Cor/issues/25).
