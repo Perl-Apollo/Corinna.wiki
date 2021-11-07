@@ -289,9 +289,14 @@ writer methods, though these can still be overridden on a case-by-case basis.
 
 The writer creates a method called `set_$name` to avoid overloading the
 meaning of the method name, and will return the invocant. Setting
-`:reader($name)` and `:writer($name)` to the same `$name` would be an error.
-This is in part because Corinna would need to special case that and have to write
-more complicated internal code.
+`:reader($name)` and `:writer($name)` to the same `$name` would have been an
+error.  This is in part because Corinna would need to special case that and
+have to write more complicated internal code.  As mentioned in the [actual
+RFC](https://github.com/Ovid/Cor), the wiki is here for historical interest
+and should not be relied upon as the canonical description.
+
+However, we now plan to reluctantly special-case this. Again, everything in
+the Wiki is a draft. 
 
 See [Custom Writers](https://github.com/Ovid/Cor/wiki/Cookbook#attributes-custom-writers) for more explanation.
 
