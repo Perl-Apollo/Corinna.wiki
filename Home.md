@@ -37,7 +37,7 @@ The "canonical" description of Corinna is at [Corinna Overview](https://github.c
 * [Constructors](https://github.com/Ovid/Cor/wiki/Constructors)
 * [Destructors](https://github.com/Ovid/Cor/wiki/Destructors)
 * [Methods](https://github.com/Ovid/Cor/wiki/Methods)
-* [UNIVERSAL::Corinna base class](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Corinna)
+* [UNIVERSAL::Corinna base class](https://github.com/Ovid/Cor/wiki/UNIVERSAL::Cor)
 * [Class Data and Methods](https://github.com/Ovid/Cor/wiki/Class-Data-and-Methods)
 * [Roles (WIP)](https://github.com/Ovid/Cor/wiki/Roles)
 * [Cookbook (WIP)](https://github.com/Ovid/Cor/wiki/Cookbook)
