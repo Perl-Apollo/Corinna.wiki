@@ -8,6 +8,7 @@ In order to ensure that we can focus on pushing this forward, some companies and
 |---|---|
 | [Oetiker+Partner AG](https://www.oetiker.ch/en/) | 1000 CFH |
 | [Perl-Verein Schweiz](https://www.perl-workshop.ch) | 3000 CHF |
+| [Deriv](http://deriv.com) | Ongoing |
 
 # Contact
 
