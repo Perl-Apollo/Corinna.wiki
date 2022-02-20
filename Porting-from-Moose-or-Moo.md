@@ -162,6 +162,8 @@ ADJUST {
 
 With this approach, any builders you want overridden are called explicitly in the `ADJUST` phaser (called after construction, but before the object is returned). A subclass can easily override `_build_cache`.
 
+However, _don't_ do this by default. Do it on a case-by-case basis where you have no choice in the matter. It's much safer that way. The common Moo/se `builder` idiom is sometimes useful, but we should use it only when needed, not just because it's easy.
+
 Note that this is one of the many features we may revisit after the MVP.
 
 ## Class Attributes
