@@ -101,7 +101,7 @@ Corinna:
 field $private;
 ```
 
-Note that the Corinna version is really private. The Moose version still lets you call `$object->_private`.   
+Note that the Corinna version is really private. The Moose version still lets you call `$object->_private`. If you really don't want the method in Moose, you can set `is => 'bare'` (which we won't go into here), but the developer can still use `$object->{_private}` to get at the data. This is not possible in Corinna (though the developer can jump through a few hoops using the MOP to get at that data).
 
 ### Non-constructor attributes
 
