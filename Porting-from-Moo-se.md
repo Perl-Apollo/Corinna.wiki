@@ -1,8 +1,8 @@
 # Preface
 
-This is a work in progress.
+This is a work in progress. Some of this won't be _exact_ mirrors of one another because I don't want to keep repeating some core assumptions of Corinna (such as true encapsulation).
 
-For those new to Corinna, they'll want a guide on how to convert from Moose or Moo (Moo/se) to Corinna. We will cover some of the basics.
+For those new to Corinna, here's a quick guide on how to convert from Moose or Moo (Moo/se) to Corinna. We will cover some of the basics.
 
 Assume all Corinna examples begin with:
 
