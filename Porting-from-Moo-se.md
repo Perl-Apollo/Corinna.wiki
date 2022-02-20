@@ -1,0 +1,162 @@
+# Preface
+
+This is a work in progress.
+
+For those new to Corinna, they'll want a guide on how to convert from Moose or Moo (Moo/se) to Corinna. We will cover some of the basics.
+
+Assume all Corinna examples begin with:
+
+```perl
+use feature 'class';
+```
+
+Assume all Moose examples end with:
+
+```
+__PACKAGE->meta->make_immutable;
+```
+
+Internally, that makes the Moose class definition immutable, not the object itself. However, it has the benefit of a significant performance improvement. There is no analog to `make_immutable` in Corinna because it is not necessary (it's also not necessary in Moo, but it's supported for those who wish to make it easier to upgrade from Moo to Moose.
+
+
+# Attributes
+
+## Instance Attributes
+
+In Moo/se, [object attributes](https://metacpan.org/dist/Moose/view/lib/Moose/Manual/Attributes.pod) hold state for the object. In Corinna, they are called 'fields' and are declared with the `field` keyword.
+
+An attribute in Corinna is declared with the `field` keyword. Inside the class, you can access its value directly in methods:
+
+```perl
+class Point {
+    field ( $x, $y ) :param;
+
+    sub  move_x ($dx) {
+        $x += $dx; # no method call needed
+    }
+
+    sub  move_y ($dy) {
+        $y += $dy; # no method call needed
+    }
+}
+````
+
+### Read-write attributes
+
+Using the first example from the Moose attribute POD:
+
+```perl
+package Person;
+ 
+use Moose;
+ 
+has 'first_name' => ( is => 'rw' );
+```
+
+In Corinna, that would be:
+
+```perl
+class Person {
+    field $first_name :reader :writer :param;
+}
+```
+
+`field $first_name` simply declared an instance variable. By default, they are not exposed outside the class without a `:reader` or `:writer` attribute (or both).
+
+`:reader` allows one to call `$person->first_name` to get the first name.
+
+`:writer` allows one to set the first name via `$person->set_first_name("Bob");` The "writer" is `set_first_name`, not `first_name` (this may change). Because Perl does not, at the present time, allow multimethods, we have preferred to not build in a special case for this.
+
+Again, this may change.
+
+`:param` says "you can pass this value as a parameter to the constructor."
+
+### Read-only attributes
+
+Moose:
+
+```perl
+has name => ( is => 'ro' );
+```
+
+Corinna:
+
+```perl
+field $name :reader :param;
+```
+
+### Private attributes
+
+Moose:
+
+```perl
+# you can also use `is => 'bare'`, but in practice, no one
+# does because it's painful to use
+has _private => ( is => 'rw' );
+```
+
+Corinna:
+
+```perl
+field $private;
+```
+
+Note that the Corinna version is really private. The Moose version still lets you call `$object->_private`.   
+
+### Non-constructor attributes
+
+You may wish to declare instance data that cannot be set via the constructor. By default, with Moo/se, everything can be set via the constructor and you must _ask_ with `init_arg` for it not to be set.
+
+Moose:
+
+```perl
+has some_data => {
+    is       => 'ro',
+    init_arg => undef, # not set via constructor
+);
+```
+
+Corinna:
+
+Simply omit the `:param` modifier.
+
+```perl
+field $some_data :reader;
+```
+
+### Default values
+
+In Moose, you set a default value via the `default` setting in the `has` option list, or via a `builder` (there are a number of ways of doing this, but we'll use a common case):
+
+```perl
+has _cache => (
+    is      => 'ro',
+    builder => '_build__cache',
+);
+
+sub _build__cache {
+    return Some::Cache->new;
+}
+```
+
+Corinna:
+
+```perl
+has $cache { Some::Cache->new };
+```
+
+## Class Attributes
+
+# Object Construction
+
+## Arguments
+
+## `BUILD`
+
+## `BUILDARGS`
+
+# Methods
+
+# Inheritance
+
+# Roles
