@@ -126,12 +126,13 @@ field $some_data :reader;
 
 ### Default values
 
-In Moose, you set a default value via the `default` setting in the `has` option list, or via a `builder` (there are a number of ways of doing this, but we'll use a common case):
+In Moose, you set a default value via the `default` setting in the `has` option list, or via a `builder` (there are a number of ways of doing this, but we'll use a common idiom):
 
 ```perl
 has _cache => (
-    is      => 'ro',
-    builder => '_build__cache',
+    is       => 'ro',
+    init_arg => undef,
+    builder  => '_build__cache',
 );
 
 sub _build__cache {
@@ -144,6 +145,24 @@ Corinna:
 ```perl
 has $cache { Some::Cache->new };
 ```
+
+Note that one significant difference between these two styles is in in Moo/se, a subclass can override `_build__cache` and provide a different value. That is not the case for Corinna. [I explain why here](https://ovid.github.io/articles/the-problem-with-builder.html).
+
+That being said, sometimes you _do_ want to make it easy to override a parent's "build" method for an attribute. For the first version of Corinna, a common approach would be this:
+
+```perl
+has $cache;
+
+method _build_cache () { Some::Cache->new }
+
+ADJUST {
+    $cache = $self->_build_cache;
+}
+```
+
+With this approach, any builders you want overridden are called explicitly in the `ADJUST` phaser (called after construction, but before the object is returned). A subclass can easily override `_build_cache`.
+
+Note that this is one of the many features we may revisit after the MVP.
 
 ## Class Attributes
 
