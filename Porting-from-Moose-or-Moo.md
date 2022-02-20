@@ -146,7 +146,7 @@ Corinna:
 has $cache { Some::Cache->new };
 ```
 
-Note that one significant difference between these two styles is in in Moo/se, a subclass can override `_build__cache` and provide a different value. That is not the case for Corinna. [I explain why here](https://ovid.github.io/articles/the-problem-with-builder.html).
+Note that one significant difference between these two styles is in in Moo/se, a subclass can override `_build__cache` and provide a different value. That is not the case for Corinna. [I explain why here](https://ovid.github.io/articles/the-problem-with-builder.html). If Perl had a decent type system, this would be safer, but for now, it does not.
 
 That being said, sometimes you _do_ want to make it easy to override a parent's "build" method for an attribute. For the first version of Corinna, a common approach would be this:
 
