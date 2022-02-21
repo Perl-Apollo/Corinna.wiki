@@ -1,3 +1,5 @@
+[Please leave feedback here](https://github.com/Ovid/Cor/issues/58).
+
 # Preface
 
 This is a work in progress. Some of this won't be _exact_ mirrors of one another because I don't want to keep repeating some core assumptions of Corinna (such as true encapsulation). Also, for now, we'll try to stick with features which will be in released in the early versions of Corinna, not the full spec. Further, for now, this document is woefully incomplete.
