@@ -18,7 +18,7 @@ Assume all Moose examples end with:
 __PACKAGE->meta->make_immutable;
 ```
 
-Internally, that makes the Moose class definition immutable, not the object itself. However, it has the benefit of a significant performance improvement. There is no analog to `make_immutable` in Corinna because it is not necessary (it's also not necessary in Moo, but it's supported for those who wish to make it easier to upgrade from Moo to Moose.
+Internally, that makes the Moose metaclass definition immutable, not the object itself. However, it has the benefit of a significant performance improvement. There is no analog to `make_immutable` in Corinna because it is not necessary (it's also not necessary in Moo, but it's supported for those who wish to make it easier to upgrade from Moo to Moose.
 
 
 # Attributes
