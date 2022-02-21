@@ -1,6 +1,6 @@
 # Preface
 
-This is a work in progress. Some of this won't be _exact_ mirrors of one another because I don't want to keep repeating some core assumptions of Corinna (such as true encapsulation).
+This is a work in progress. Some of this won't be _exact_ mirrors of one another because I don't want to keep repeating some core assumptions of Corinna (such as true encapsulation). Also, for now, we'll try to stick with features which will be in released in the early versions of Corinna, not the full spect.
 
 For those new to Corinna, here's a quick guide on how to convert from Moose or Moo (Moo/se) to Corinna. We will cover some of the basics.
 
@@ -168,6 +168,31 @@ Note that this is one of the many features we may revisit after the MVP.
 
 ## Class Attributes
 
+Class data is shared across all instances of a class. If it's changed, it's changed for all instances of a class. As such, it's "global" to that class. For this reason, its use is generally discouraged. However, if you need it ...
+
+Moose:
+
+```perl
+package My::Class;
+ 
+use Moose;
+use MooseX::ClassAttribute;
+ 
+class_has 'Cache' => (
+    is      => 'rw',
+    isa     => 'HashRef',
+    default => sub { My::Cache->new },
+); 
+```
+
+For Corinna, use the `:common` modifier:
+
+```perl
+class My::Class {
+    field $cache :common { My::Cache->new };
+}
+```
+
 # Object Construction
 
 ## Arguments
@@ -175,6 +200,8 @@ Note that this is one of the many features we may revisit after the MVP.
 ## `BUILD`
 
 ## `BUILDARGS`
+
+## MooseX::StrictConstructor
 
 # Methods
 
