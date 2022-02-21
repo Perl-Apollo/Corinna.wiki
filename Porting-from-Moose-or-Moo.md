@@ -145,7 +145,7 @@ sub _build__cache {
 Corinna:
 
 ```perl
-has $cache { Some::Cache->new };
+field $cache { Some::Cache->new };
 ```
 
 Note that one significant difference between these two styles is in in Moo/se, a subclass can override `_build__cache` and provide a different value. That is not the case for Corinna. [I explain why here](https://ovid.github.io/articles/the-problem-with-builder.html). If Perl had a decent type system, this would be safer, but for now, it does not.
@@ -153,7 +153,7 @@ Note that one significant difference between these two styles is in in Moo/se, a
 That being said, sometimes you _do_ want to make it easy to override a parent's "build" method for an attribute. For the first version of Corinna, a common approach would be this:
 
 ```perl
-has $cache { $self->_build_cache };
+field $cache { $self->_build_cache };
 
 method _build_cache () { Some::Cache->new }
 ```
@@ -370,9 +370,9 @@ package Customer {
 
 ```perl
 class Customer {
-    has name         :param :reader;
-    has country_code :param :reader;
-    has ssn          :param :reader;
+    field name         :param :reader;
+    field country_code :param :reader;
+    field ssn          :param :reader;
 
     sub BUILD {
         if ( $country_code eq 'us' ) {
