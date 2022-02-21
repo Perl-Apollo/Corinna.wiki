@@ -370,9 +370,9 @@ package Customer {
 
 ```perl
 class Customer {
-    field name         :param :reader;
-    field country_code :param :reader;
-    field ssn          :param :reader;
+    field $name         :param :reader;
+    field $country_code :param :reader;
+    field $ssn          :param :reader;
 
     sub BUILD {
         if ( $country_code eq 'us' ) {
