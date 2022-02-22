@@ -253,8 +253,8 @@ my $cust1 = Customer->new( name => 'bob' );
 my $cust2 = Customer->new( { name => 'bob' } );
 ```
 
-Note that in Corinna, we also test that the list is really even-sized and if
-when converted to a hash, we verify that the keys are really valid strings and
+Note that in Corinna, we also test that the list is really even-sized and,
+when treated as a hash, we verify that the keys are valid strings and
 not references. We try to have a standard, safe syntax.
 
 ## Required and Optional Arguments
