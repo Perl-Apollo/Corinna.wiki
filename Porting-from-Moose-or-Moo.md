@@ -2,7 +2,7 @@
 
 # Preface
 
-This is a work in progress. Some of this won't be _exact_ mirrors of one another because I don't want to keep repeating some core assumptions of Corinna (such as true encapsulation). Also, for now, we'll try to stick with features which will be in released in the early versions of Corinna, not the full spec. Further, for now, this document is woefully incomplete.
+This is a work in progress. Some of the examples won't be _exact_ mirrors of one another because I don't want to keep repeating some core assumptions of Corinna (such as true encapsulation). Also, for now, we'll try to stick with features which will be in released in the early versions of Corinna, not the full spec. Further, for now, this document is woefully incomplete.
 
 For those new to Corinna, here's a quick guide on how to convert from Moose or Moo (Moo/se) to Corinna. We will cover some of the basics.
 
@@ -368,6 +368,8 @@ package Customer {
 }
 ```
 
+In Corinna, `BUILD` is named `ADJUST`.
+
 ```perl
 class Customer {
     field $name         :param :reader;
@@ -382,8 +384,6 @@ class Customer {
     }
 }
 ```
-
-In Corinna, `BUILD` is named `ADJUST`.
 
 ## `BUILDARGS`
 
