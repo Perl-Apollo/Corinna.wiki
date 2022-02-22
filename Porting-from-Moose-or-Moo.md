@@ -330,7 +330,7 @@ package Customer {
 my $cust1 = Customer->new( name => 'bob', age => 26 );
 ```
 
-By contrast, with Corinna, any unknown argument to the constructor are fatal,
+By contrast, with Corinna, any unknown arguments to the constructor are fatal,
 even if there is a corresponding field.
 
 ```perl
