@@ -374,7 +374,7 @@ class Customer {
     field $country_code :param :reader;
     field $ssn          :param :reader;
 
-    sub BUILD {
+    ADJUST {
         if ( $country_code eq 'us' ) {
             die 'All US residents must have an SSN'
                 unless $ssn;
