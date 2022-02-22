@@ -417,6 +417,8 @@ package Box {
         return $class->$orig(@args);
     };
 }
+
+my $cube = Box->new(3);
 ```
 
 Here's that code in Corinna using an alternate constructor:
